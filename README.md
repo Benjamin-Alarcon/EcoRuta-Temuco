@@ -192,7 +192,7 @@ El proyecto consulta la API de clima **Open-Meteo**:
 
 - Endpoint: `https://api.open-meteo.com/v1/forecast`
 - Parámetros: `latitude`, `longitude`, `current=temperature_2m,wind_speed_10m,weather_code` y `timezone=America/Santiago`.
-- Se usa para mostrar temperatura, velocidad del viento y condición del cielo en las tarjetas de rutas.
+- Muestra temperatura, viento, condición del cielo y un aviso en las tarjetas del catálogo estático y en las tarjetas de Inicio y Rutas de React. En React se agrupan las cinco coordenadas en una consulta y se reutiliza la respuesta durante 15 minutos. Estas tarjetas se muestran cuando los datos de rutas están disponibles desde la API propia local.
 
 ### API externa de mapas (OpenStreetMap / Nominatim)
 
