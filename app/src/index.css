@@ -1140,8 +1140,24 @@ body{
 .formulario .boton {
   justify-self: start;
   margin-top: 8px;
-  background: #ffffff;
+  background: #176b2c;
+  color: #ffffff;
   cursor: pointer;
+}
+
+.formulario .boton:hover:not(:disabled) {
+  background: #125522;
+}
+
+.formulario .boton:focus-visible {
+  outline: 3px solid #f9a826;
+  outline-offset: 3px;
+}
+
+.formulario .boton:disabled {
+  background: #587a60;
+  cursor: not-allowed;
+  transform: none;
 }
 
 .formulario select:focus-visible,
