@@ -657,8 +657,8 @@ body{
         margin: 0;
     }
 
-    #menu-toggle:checked ~ #nav-lista{
-        display: flex;
+    #menu-boton[aria-expanded="true"] + #nav-lista {
+    display: flex;
     }
 
     .boton-nav a{
@@ -1234,4 +1234,32 @@ body{
   background: #fff4ce;
   color: #513600;
   line-height: 1.5;
+}
+
+#menu-boton {
+    background: transparent;
+    border: 0;
+    padding: 6px;
+}
+
+#menu-boton:focus-visible,
+.boton-nav a:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+}
+
+.salto-contenido {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 200;
+    padding: 8px 12px;
+    background: #fff;
+    color: #1b4721;
+    transform: translateY(calc(-100% - 24px));
+}
+
+.salto-contenido:focus {
+    transform: none;
+    outline: 3px solid #1b4721;
 }
