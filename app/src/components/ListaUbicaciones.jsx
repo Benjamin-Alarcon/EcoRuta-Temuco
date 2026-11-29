@@ -1,8 +1,13 @@
 import TarjetaUbicacion from "./TarjetaUbicacion.jsx";
 
-export default function ListaUbicaciones({ ubicaciones, titulo = "Rutas destacadas" }) {
+export default function ListaUbicaciones({ ubicaciones, titulo = "Rutas destacadas", nivel = 2, ariaLabelledBy }) {
   return (
-    <section id="experiencias" className="tours" aria-label={titulo}>
+    <section
+      id="experiencias"
+      className="tours"
+      aria-labelledby={ariaLabelledBy}
+      aria-label={ariaLabelledBy ? undefined : titulo}
+    >
       {ubicaciones.map((ubicacion) => (
         <TarjetaUbicacion
           key={ubicacion.id}
@@ -14,6 +19,7 @@ export default function ListaUbicaciones({ ubicaciones, titulo = "Rutas destacad
           etiqueta={ubicacion.etiqueta}
           varianteEtiqueta={ubicacion.varianteEtiqueta}
           duracion={ubicacion.duracion}
+          nivel={nivel}
         />
       ))}
     </section>

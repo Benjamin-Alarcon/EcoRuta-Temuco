@@ -9,6 +9,7 @@ export default function TarjetaUbicacion({
   etiqueta,
   varianteEtiqueta,
   duracion,
+  nivel = 2,
 }) {
   return (
     <article className="tarjeta">
@@ -21,9 +22,9 @@ export default function TarjetaUbicacion({
         <span className="etiqueta etiqueta-duracion">{duracion}</span>
       </div>
       <div className="tarjeta-texto">
-        <h2>{nombre}</h2>
+        {nivel === 3 ? <h3>{nombre}</h3> : <h2>{nombre}</h2>}
         <p>{tipo} · {duracion}</p>
-        <Link to={`/rutas/${id}`}>Ver</Link>
+        <Link to={`/rutas/${id}`}>Ver {nombre}</Link>
       </div>
     </article>
   );
