@@ -23,7 +23,9 @@ export default function AdministracionEmprendimientos() {
         <GestionEmprendimientos actualizar={version} />
       </section>
 
-      <SolicitudesEmprendimiento />
+      <SolicitudesEmprendimiento
+        onAprobada={() => setVersion((actual) => actual + 1)}
+      />
       <ListaMensajes />
     </div>
   );

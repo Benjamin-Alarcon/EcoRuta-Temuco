@@ -145,6 +145,7 @@ Ejemplo:
 | `correo` | string | Obligatorio. |
 | `descripcion` | string | Obligatorio. |
 | `numero` | number | Obligatorio. |
+| `solicitudId` | number | Opcional. Identifica la solicitud que originó una publicación aprobada. |
 
 Ejemplo:
 
@@ -199,7 +200,7 @@ Las propuestas recibidas desde el formulario de `/nosotros` quedan pendientes en
 | `numero` | string | Teléfono de contacto; se conserva como texto. |
 | `fecha` | string | Fecha y hora ISO 8601; la genera el frontend. |
 
-Al aprobar, Administración copia los datos a `emprendimientos` y elimina la solicitud pendiente. Rechazar elimina la solicitud sin publicarla.
+Al aprobar, Administración comprueba si ya existe un emprendimiento con ese `solicitudId`; si no existe, publica la propuesta y registra el vínculo. Luego elimina la solicitud pendiente. Si el borrado falla y se reintenta, el vínculo evita crear un duplicado. Rechazar elimina la solicitud sin publicarla.
 
 ### Endpoints de la API propia
 
@@ -208,7 +209,7 @@ Al aprobar, Administración copia los datos a `emprendimientos` y elimina la sol
 | GET | `/rutas` | Nada | Arreglo de rutas | 200 | `Inicio.jsx`, `Rutas.jsx` |
 | GET | `/rutas/:id` | Nada | Una ruta | 200 o 404 | `DetalleRuta.jsx` |
 | GET | `/emprendimientos` | Nada | Arreglo de emprendimientos | 200 | `Emprendimientos.jsx`, `GestionEmprendimientos.jsx` |
-| POST | `/emprendimientos` | `nombre`, `correo`, `descripcion`, `numero` | Emprendimiento creado con su `id` | 201 | `FormularioEmprendimiento.jsx` |
+| POST | `/emprendimientos` | `nombre`, `correo`, `descripcion`, `numero` y opcionalmente `solicitudId` | Emprendimiento creado con su `id` | 201 | `FormularioEmprendimiento.jsx`, `SolicitudesEmprendimiento.jsx` |
 | DELETE | `/emprendimientos/:id` | Nada | `{}` | 200 o 404 | `GestionEmprendimientos.jsx` |
 | GET | `/mensajes` | Nada | Arreglo de mensajes | 200 | `ListaMensajes.jsx` en Administración |
 | POST | `/mensajes` | `nombre`, `correo`, `asunto`, `contenido`, `fecha` | Mensaje creado con su `id` | 201 | `Nosotros.jsx` |

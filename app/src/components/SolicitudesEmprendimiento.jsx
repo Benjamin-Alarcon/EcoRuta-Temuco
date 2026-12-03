@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { API_URL } from "../api.js";
 
-export default function SolicitudesEmprendimiento() {
+export default function SolicitudesEmprendimiento({ onAprobada }) {
   const [solicitudes, setSolicitudes] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [ocupadaId, setOcupadaId] = useState(null);
-  const [error, setError] = useState("");
+  const [errorCarga, setErrorCarga] = useState("");
+  const [errorAccion, setErrorAccion] = useState("");
   const [mensaje, setMensaje] = useState("");
 
   useEffect(() => {
@@ -18,7 +19,9 @@ export default function SolicitudesEmprendimiento() {
         const datos = await respuesta.json();
         if (activo) setSolicitudes(Array.isArray(datos) ? datos : []);
       } catch {
-        if (activo) setError("No se pudieron cargar las solicitudes. ¿Está corriendo la API?");
+        if (activo) {
+          setErrorCarga("No se pudieron cargar las solicitudes. ¿Está corriendo la API?");
+        }
       } finally {
         if (activo) setCargando(false);
       }
@@ -31,48 +34,56 @@ export default function SolicitudesEmprendimiento() {
   }, []);
 
   async function aprobar(solicitud) {
-    setError("");
+    setErrorAccion("");
     setMensaje("");
     setOcupadaId(solicitud.id);
 
     try {
-      const publicacion = await fetch(`${API_URL}/emprendimientos`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          nombre: solicitud.nombre,
-          correo: solicitud.correo,
-          descripcion: solicitud.descripcion,
-          numero: solicitud.numero,
-        }),
-      });
-      if (publicacion.status !== 201) {
-        throw new Error(`La API respondió ${publicacion.status} al publicar`);
+      const consulta = await fetch(
+        `${API_URL}/emprendimientos?solicitudId=${encodeURIComponent(solicitud.id)}`,
+      );
+      if (!consulta.ok) {
+        throw new Error(`La API respondió ${consulta.status} al comprobar la publicación`);
+      }
+      const publicaciones = await consulta.json();
+
+      if (!Array.isArray(publicaciones) || publicaciones.length === 0) {
+        const publicacion = await fetch(`${API_URL}/emprendimientos`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            nombre: solicitud.nombre,
+            correo: solicitud.correo,
+            descripcion: solicitud.descripcion,
+            numero: solicitud.numero,
+            solicitudId: solicitud.id,
+          }),
+        });
+        if (publicacion.status !== 201) {
+          throw new Error(`La API respondió ${publicacion.status} al publicar`);
+        }
       }
 
       const borrado = await fetch(
         `${API_URL}/solicitudesEmprendimiento/${solicitud.id}`,
         { method: "DELETE" },
       );
-      if (!borrado.ok) {
-        setSolicitudes((actuales) => actuales.filter((item) => item.id !== solicitud.id));
-        setMensaje(
-          `"${solicitud.nombre}" ya se publicó, pero no se pudo retirar su solicitud. Revisa la lista antes de volver a aprobarla.`,
-        );
-        return;
-      }
+      if (!borrado.ok) throw new Error(`La API respondió ${borrado.status} al retirar la solicitud`);
 
       setSolicitudes((actuales) => actuales.filter((item) => item.id !== solicitud.id));
       setMensaje(`"${solicitud.nombre}" se publicó correctamente.`);
+      if (typeof onAprobada === "function") onAprobada();
     } catch {
-      setError(`No se pudo aprobar "${solicitud.nombre}".`);
+      setErrorAccion(
+        `No se pudo completar la aprobación de "${solicitud.nombre}". Puedes reintentar; el sistema comprobará si ya se publicó.`,
+      );
     } finally {
       setOcupadaId(null);
     }
   }
 
   async function rechazar(solicitud) {
-    setError("");
+    setErrorAccion("");
     setMensaje("");
     setOcupadaId(solicitud.id);
 
@@ -85,7 +96,7 @@ export default function SolicitudesEmprendimiento() {
       setSolicitudes((actuales) => actuales.filter((item) => item.id !== solicitud.id));
       setMensaje(`Se eliminó la solicitud de "${solicitud.nombre}".`);
     } catch {
-      setError(`No se pudo eliminar la solicitud de "${solicitud.nombre}".`);
+      setErrorAccion(`No se pudo eliminar la solicitud de "${solicitud.nombre}".`);
     } finally {
       setOcupadaId(null);
     }
@@ -96,14 +107,15 @@ export default function SolicitudesEmprendimiento() {
       <h3 id="titulo-solicitudes">Solicitudes de emprendimientos</h3>
 
       {cargando && <p className="estado" role="status">Cargando solicitudes…</p>}
-      {error && <p className="estado error" role="alert">{error}</p>}
+      {errorCarga && <p className="estado error" role="alert">{errorCarga}</p>}
+      {errorAccion && <p className="estado error" role="alert">{errorAccion}</p>}
       {mensaje && <p className="estado" role="status">{mensaje}</p>}
 
-      {!cargando && !error && solicitudes.length === 0 && (
+      {!cargando && !errorCarga && solicitudes.length === 0 && (
         <p>No hay solicitudes pendientes.</p>
       )}
 
-      {!cargando && !error && solicitudes.length > 0 && (
+      {!cargando && !errorCarga && solicitudes.length > 0 && (
         <ul>
           {solicitudes.map((solicitud) => (
             <li key={solicitud.id} className="emprendimiento-admin">
