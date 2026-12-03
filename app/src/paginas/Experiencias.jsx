@@ -1,10 +1,12 @@
 import { Link } from "react-router";
 
+const BASE_URL = import.meta.env.BASE_URL;
+
 const EXPERIENCIAS = [
   {
     id: "camping",
     nombre: "Camping Los Lingues",
-    imagen: "/img/images.jpg",
+    imagen: `${BASE_URL}img/images.jpg`,
     alt: "Lago y paisaje natural",
     tipo: "Naturaleza",
     descripcion:
@@ -14,7 +16,7 @@ const EXPERIENCIAS = [
   {
     id: "llaima",
     nombre: "Entorno del volcán Llaima",
-    imagen: "/img/llaima-volcano-642125.webp",
+    imagen: `${BASE_URL}img/llaima-volcano-642125.webp`,
     alt: "Volcán Llaima rodeado de bosque",
     tipo: "Montaña",
     descripcion:
@@ -25,12 +27,45 @@ const EXPERIENCIAS = [
   {
     id: "canopy",
     nombre: "Canopy",
-    imagen: "/img/experiencia-canopy.jpg",
+    imagen: `${BASE_URL}img/experiencia-canopy.jpg`,
     alt: "Persona practicando canopy con casco y arnés",
     tipo: "Aventura",
     descripcion:
       "Una forma de observar el bosque desde otra perspectiva. Consulta condiciones, equipamiento y requisitos directamente con operadores habilitados.",
     detalle: "Actividad sujeta a condiciones del lugar y del clima.",
+  },
+  {
+    id: "rafting",
+    nombre: "Rafting",
+    imagen: `${BASE_URL}img/experiencia-rafting.jpg`,
+    alt: "Grupo practicando rafting en un río",
+    tipo: "Agua",
+    descripcion:
+      "Explora la posibilidad de recorrer los ríos de la región acompañado por guías y con equipo apropiado.",
+    detalle:
+      "Verifica el nivel del río, las medidas de seguridad y la operación local.",
+  },
+  {
+    id: "familia",
+    nombre: "Cabalgatas",
+    imagen: `${BASE_URL}img/experiencia-cabalgatas.jpg`,
+    alt: "Persona a caballo por un sendero de montaña",
+    tipo: "Familia",
+    descripcion:
+      "Conoce senderos y paisajes rurales a otro ritmo. Busca recorridos adecuados para la experiencia de cada integrante del grupo.",
+    detalle:
+      "Confirma acompañamiento, duración y cuidados de los animales con cada operador.",
+  },
+  {
+    id: "paintball",
+    nombre: "Paintball",
+    imagen: `${BASE_URL}img/experiencia-paintball.jpg`,
+    alt: "Jugadores de paintball con máscaras de protección en un bosque",
+    tipo: "Grupos",
+    descripcion:
+      "Una alternativa recreativa para salir en grupo. Revisa las reglas, la protección requerida y la edad mínima con el recinto elegido.",
+    detalle:
+      "Actividad mencionada por el proyecto; no hay un proveedor publicado.",
   },
 ];
 
@@ -81,11 +116,20 @@ export default function Experiencias() {
             </div>
           </article>
         ))}
-
-        {/* TODO (segunda mitad): agregar las tarjetas de Rafting, Cabalgatas y Paintball. */}
       </section>
 
-      {/* TODO (segunda mitad): agregar la sección "Planifica con información actualizada" y el botón a /packs. */}
+      <section className="mensaje" aria-labelledby="experiencias-planifica">
+        <h2 id="experiencias-planifica">Planifica con información actualizada</h2>
+        <p>
+          Estas actividades son ideas para explorar la región. Las fotos ilustran
+          cada actividad, pero no acreditan proveedores ni cupos disponibles.
+          EcoRuta Temuco aún no publica precios ni reservas para ellas. Confirma
+          condiciones con cada recinto u operador antes de viajar.
+        </p>
+        <Link to="/packs" className="boton">
+          Ver ideas de packs
+        </Link>
+      </section>
     </div>
   );
 }
