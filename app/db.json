@@ -74,6 +74,16 @@
       "numero": 900000003
     }
   ],
+  "solicitudesEmprendimiento": [
+    {
+      "nombre": "rutitas",
+      "correo": "rutitas@gmail.com",
+      "descripcion": "hacemos rutitas",
+      "numero": "999999999",
+      "fecha": "2026-12-03T22:05:29",
+      "id": 1
+    }
+  ],
   "mensajes": [
     {
       "id": 1,

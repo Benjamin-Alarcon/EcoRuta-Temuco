@@ -2,6 +2,7 @@ import { useState } from "react";
 import FormularioEmprendimiento from "../components/FormularioEmprendimiento.jsx";
 import GestionEmprendimientos from "../components/GestionEmprendimientos.jsx";
 import ListaMensajes from "../components/ListaMensajes.jsx";
+import SolicitudesEmprendimiento from "../components/SolicitudesEmprendimiento.jsx";
 
 export default function AdministracionEmprendimientos() {
   const [version, setVersion] = useState(0);
@@ -12,8 +13,8 @@ export default function AdministracionEmprendimientos() {
         <span className="presentacion-lugar">EcoRuta Temuco</span>
         <h1 id="titulo-administracion">Administración</h1>
         <p>
-          Crea y elimina emprendimientos usando la API propia. Los cambios se
-          guardan en el servidor y se reflejan en el listado.
+          Revisa solicitudes, administra los emprendimientos publicados y consulta
+          los mensajes recibidos.
         </p>
       </section>
 
@@ -22,6 +23,9 @@ export default function AdministracionEmprendimientos() {
         <GestionEmprendimientos actualizar={version} />
       </section>
 
+      <SolicitudesEmprendimiento
+        onAprobada={() => setVersion((actual) => actual + 1)}
+      />
       <ListaMensajes />
     </div>
   );
