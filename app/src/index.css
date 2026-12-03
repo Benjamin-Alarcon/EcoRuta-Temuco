@@ -657,8 +657,8 @@ body{
         margin: 0;
     }
 
-    #menu-toggle:checked ~ #nav-lista{
-        display: flex;
+    #menu-boton[aria-expanded="true"] + #nav-lista {
+    display: flex;
     }
 
     .boton-nav a{
@@ -1055,6 +1055,229 @@ body{
 .filtros button[aria-pressed="true"] {
   font-weight: bold;
   outline: 2px solid currentColor;
+}
+
+/* ---------- API propia (semana 12, integrador) ---------- */
+.estado {
+  color: #33443a;
+}
+
+.estado.error {
+  color: #a3261b;
+  font-weight: 700;
+}
+
+.tarjeta.detalle {
+  max-width: 640px;
+}
+
+.gestion-emprendimientos {
+  max-width: 640px;
+  margin-top: 24px;
+}
+
+.gestion-emprendimientos h3 {
+  font-size: 20px;
+  color: #1f5e3b;
+  margin-bottom: 12px;
+}
+
+.gestion-emprendimientos ul {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.emprendimiento-admin {
+  padding: 12px 14px;
+  border: 1px solid #e3e8e3;
+  border-radius: 10px;
+}
+
+.emprendimiento-admin span {
+  color: #b7791f;
+}
+
+.borrar {
+  margin-top: 6px;
+  padding: 4px 10px;
+  border: 1.5px solid #a3261b;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #a3261b;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.formulario {
+  display: grid;
+  gap: 6px;
+  padding: 16px;
+  border-radius: 10px;
+  background: #f2f7f3;
+}
+
+.formulario h4 {
+  font-size: 17px;
+  margin-bottom: 4px;
+}
+
+.formulario label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.formulario input,
+.formulario select,
+.formulario textarea {
+  padding: 8px 10px;
+  border: 1px solid #b9c7bc;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.formulario .boton {
+  justify-self: start;
+  margin-top: 8px;
+  background: #176b2c;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.formulario .boton:hover:not(:disabled) {
+  background: #125522;
+}
+
+.formulario .boton:focus-visible {
+  outline: 3px solid #f9a826;
+  outline-offset: 3px;
+}
+
+.formulario .boton:disabled {
+  background: #587a60;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.formulario select:focus-visible,
+.formulario textarea:focus-visible {
+  outline: 3px solid #f9a826;
+  outline-offset: 2px;
+}
+
+.formulario .estado {
+  min-height: 1.4em;
+  font-size: 14px;
+}
+
+.puntos-osm {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.busqueda-destino {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.busqueda-destino label {
+  font-weight: 600;
+}
+
+.busqueda-destino select {
+  min-width: min(100%, 280px);
+  padding: 10px 12px;
+  border: 1px solid #b9c7bc;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.busqueda-destino .boton {
+  border: 0;
+  cursor: pointer;
+}
+
+.busqueda-destino .boton:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.tarjeta-osm .tarjeta-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.tarjeta-osm h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: #1f3d2b;
+}
+
+.tarjeta-osm p {
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.puntos-osm-coords {
+  font-weight: 700;
+}
+
+.tarjeta-osm a {
+  margin-top: auto;
+  color: #1b5c22;
+  font-weight: 700;
+}
+
+.puntos-osm-atribucion {
+  margin: 12px 0 0;
+  color: #5a6b60;
+  font-size: 0.8rem;
+}
+
+/* ---------- API externa y publicación (semana 13) ---------- */
+.aviso-publicacion {
+  margin: 1rem auto;
+  width: min(calc(100% - 2rem), 70rem);
+  padding: 0.875rem 1rem;
+  border: 1px solid #d6a447;
+  border-radius: 0.625rem;
+  background: #fff4ce;
+  color: #513600;
+  line-height: 1.5;
+}
+
+#menu-boton {
+    background: transparent;
+    border: 0;
+    padding: 6px;
+}
+
+#menu-boton:focus-visible,
+.boton-nav a:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+}
+
+.salto-contenido {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 200;
+    padding: 8px 12px;
+    background: #fff;
+    color: #1b4721;
+    transform: translateY(calc(-100% - 24px));
+}
+
+.salto-contenido:focus {
+    transform: none;
+    outline: 3px solid #1b4721;
 }
 
 .detalle-navegacion {
