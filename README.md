@@ -186,6 +186,21 @@ Ejemplo:
 
 Al crear un mensaje, el frontend envía `nombre`, `correo`, `asunto`, `contenido` y `fecha`. No envía `id`; lo genera el servidor.
 
+#### `solicitudesEmprendimiento`
+
+Las propuestas recibidas desde el formulario de `/nosotros` quedan pendientes en esta colección. No aparecen en el catálogo público hasta que se aprueban desde `/administracion`.
+
+| Campo | Tipo | Notas |
+|---|---|---|
+| `id` | number | Lo genera el servidor. |
+| `nombre` | string | Nombre del emprendimiento o responsable. |
+| `correo` | string | Correo de contacto. |
+| `descripcion` | string | Descripción del emprendimiento. |
+| `numero` | string | Teléfono de contacto; se conserva como texto. |
+| `fecha` | string | Fecha y hora ISO 8601; la genera el frontend. |
+
+Al aprobar, Administración copia los datos a `emprendimientos` y elimina la solicitud pendiente. Rechazar elimina la solicitud sin publicarla.
+
 ### Endpoints de la API propia
 
 | Método | Endpoint | Envía el frontend | Responde la API | Código | Vista o componente |
@@ -197,6 +212,9 @@ Al crear un mensaje, el frontend envía `nombre`, `correo`, `asunto`, `contenido
 | DELETE | `/emprendimientos/:id` | Nada | `{}` | 200 o 404 | `GestionEmprendimientos.jsx` |
 | GET | `/mensajes` | Nada | Arreglo de mensajes | 200 | `ListaMensajes.jsx` en Administración |
 | POST | `/mensajes` | `nombre`, `correo`, `asunto`, `contenido`, `fecha` | Mensaje creado con su `id` | 201 | `Nosotros.jsx` |
+| GET | `/solicitudesEmprendimiento` | Nada | Arreglo de solicitudes | 200 | `SolicitudesEmprendimiento.jsx` |
+| POST | `/solicitudesEmprendimiento` | `nombre`, `correo`, `descripcion`, `numero`, `fecha` | Solicitud creada con su `id` | 201 | `Nosotros.jsx` |
+| DELETE | `/solicitudesEmprendimiento/:id` | Nada | `{}` | 200 o 404 | `SolicitudesEmprendimiento.jsx` |
 
 Las lecturas usan `fetch` dentro de `useEffect` con `API_URL`. No se implementó
 `DELETE /mensajes` porque el contrato no lo define. Tampoco se usan los recursos
@@ -210,8 +228,9 @@ laboratorio pero no pertenecen a este proyecto.
 - `AdministracionEmprendimientos.jsx` integra el formulario y la gestión de
   emprendimientos. Al crear uno, `onCreado` incrementa un estado que recarga el
   listado; la ruta `/administracion` se enlaza desde el pie de página.
-- `/nosotros` envía `POST /mensajes` con `nombre`, `correo`, `asunto`, `contenido` y
-  `fecha`; `/administracion` muestra los mensajes con `GET /mensajes`.
+- `/nosotros` permite elegir entre enviar un mensaje (`POST /mensajes`) y proponer
+  un emprendimiento (`POST /solicitudesEmprendimiento`). `/administracion` muestra
+  los mensajes y permite revisar, aprobar o rechazar propuestas.
 - `app/db.json` conserva los datos originales; las pruebas de escritura se hacen
   con respaldo y restauración.
 

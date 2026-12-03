@@ -1,31 +1,42 @@
 import { useState } from "react";
 import { API_URL } from "../api.js";
 
-const VACIO = { nombre: "", correo: "", asunto: "", contenido: "" };
+const VACIO = {
+  nombre: "",
+  correo: "",
+  asunto: "",
+  contenido: "",
+  descripcion: "",
+  numero: "",
+};
 
 export default function Nosotros() {
+  const [tipo, setTipo] = useState("mensaje");
   const [formulario, setFormulario] = useState(VACIO);
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState("");
-  const [mensaje, setMensaje] = useState("");
+  const [confirmacion, setConfirmacion] = useState("");
 
   function actualizar(evento) {
     const { name, value } = evento.target;
     setFormulario((actual) => ({ ...actual, [name]: value }));
   }
 
+  function cambiarTipo(evento) {
+    setTipo(evento.target.value);
+    setError("");
+    setConfirmacion("");
+  }
+
   async function enviar(evento) {
     evento.preventDefault();
     setError("");
-    setMensaje("");
+    setConfirmacion("");
 
     const nombre = formulario.nombre.trim();
     const correo = formulario.correo.trim();
-    const asunto = formulario.asunto.trim();
-    const contenido = formulario.contenido.trim();
-
-    if (!nombre || !correo || !asunto || !contenido) {
-      setError("Todos los campos son obligatorios.");
+    if (!nombre || !correo) {
+      setError("Completa tu nombre y correo.");
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) {
@@ -33,27 +44,56 @@ export default function Nosotros() {
       return;
     }
 
-    setEnviando(true);
-    try {
-      const respuesta = await fetch(`${API_URL}/mensajes`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+    const esEmprendimiento = tipo === "emprendimiento";
+    const asunto = formulario.asunto.trim();
+    const contenido = formulario.contenido.trim();
+    const descripcion = formulario.descripcion.trim();
+    const numero = formulario.numero.trim();
+
+    if (esEmprendimiento && (!descripcion || !numero)) {
+      setError("Completa la descripción y el teléfono de tu emprendimiento.");
+      return;
+    }
+    if (!esEmprendimiento && (!asunto || !contenido)) {
+      setError("Completa el asunto y el contenido del mensaje.");
+      return;
+    }
+
+    const endpoint = esEmprendimiento ? "solicitudesEmprendimiento" : "mensajes";
+    const datos = esEmprendimiento
+      ? {
+          nombre,
+          correo,
+          descripcion,
+          numero,
+          fecha: new Date().toISOString().slice(0, 19),
+        }
+      : {
           nombre,
           correo,
           asunto,
           contenido,
           fecha: new Date().toISOString().slice(0, 19),
-        }),
+        };
+
+    setEnviando(true);
+    try {
+      const respuesta = await fetch(`${API_URL}/${endpoint}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(datos),
       });
       if (respuesta.status !== 201) {
         throw new Error(`La API respondió ${respuesta.status}`);
       }
-      const creado = await respuesta.json();
       setFormulario(VACIO);
-      setMensaje(`Mensaje enviado con el id ${creado.id}.`);
+      setConfirmacion(
+        esEmprendimiento
+          ? "Solicitud recibida. El equipo la revisará antes de publicarla."
+          : "Mensaje enviado correctamente.",
+      );
     } catch {
-      setError("No se pudo enviar el mensaje. ¿Está corriendo la API?");
+      setError("No se pudo enviar. Revisa que la API esté funcionando e inténtalo de nuevo.");
     } finally {
       setEnviando(false);
     }
@@ -71,62 +111,91 @@ export default function Nosotros() {
       </section>
 
       <form className="formulario" onSubmit={enviar} aria-labelledby="titulo-form-mensaje">
-        <h4 id="titulo-form-mensaje">Envíanos un mensaje</h4>
+        <h4 id="titulo-form-mensaje">
+          {tipo === "mensaje" ? "Contáctanos" : "Presenta tu emprendimiento"}
+        </h4>
 
-        <label htmlFor="msg-nombre">Nombre</label>
+        <label htmlFor="tipo-contacto">¿Qué deseas hacer?</label>
+        <select id="tipo-contacto" value={tipo} onChange={cambiarTipo}>
+          <option value="mensaje">Enviar un mensaje</option>
+          <option value="emprendimiento">Presentar un emprendimiento</option>
+        </select>
+
+        <label htmlFor="contacto-nombre">{tipo === "mensaje" ? "Nombre" : "Nombre del emprendimiento o responsable"}</label>
         <input
-          id="msg-nombre"
+          id="contacto-nombre"
           name="nombre"
           type="text"
+          autoComplete="name"
           value={formulario.nombre}
           onChange={actualizar}
           required
         />
 
-        <label htmlFor="msg-correo">Correo</label>
+        <label htmlFor="contacto-correo">Correo electrónico</label>
         <input
-          id="msg-correo"
+          id="contacto-correo"
           name="correo"
           type="email"
+          autoComplete="email"
           value={formulario.correo}
           onChange={actualizar}
           required
         />
 
-        <label htmlFor="msg-asunto">Asunto</label>
-        <input
-          id="msg-asunto"
-          name="asunto"
-          type="text"
-          value={formulario.asunto}
-          onChange={actualizar}
-          required
-        />
+        {tipo === "mensaje" ? (
+          <>
+            <label htmlFor="contacto-asunto">Asunto</label>
+            <input
+              id="contacto-asunto"
+              name="asunto"
+              type="text"
+              value={formulario.asunto}
+              onChange={actualizar}
+              required
+            />
 
-        <label htmlFor="msg-contenido">Contenido</label>
-        <textarea
-          id="msg-contenido"
-          name="contenido"
-          rows="4"
-          value={formulario.contenido}
-          onChange={actualizar}
-          required
-        />
+            <label htmlFor="contacto-contenido">Contenido</label>
+            <textarea
+              id="contacto-contenido"
+              name="contenido"
+              rows="4"
+              value={formulario.contenido}
+              onChange={actualizar}
+              required
+            />
+          </>
+        ) : (
+          <>
+            <label htmlFor="contacto-telefono">Teléfono de contacto</label>
+            <input
+              id="contacto-telefono"
+              name="numero"
+              type="tel"
+              autoComplete="tel"
+              value={formulario.numero}
+              onChange={actualizar}
+              required
+            />
+
+            <label htmlFor="contacto-descripcion">Descripción del emprendimiento</label>
+            <textarea
+              id="contacto-descripcion"
+              name="descripcion"
+              rows="4"
+              value={formulario.descripcion}
+              onChange={actualizar}
+              required
+            />
+          </>
+        )}
 
         <button className="boton" type="submit" disabled={enviando}>
-          {enviando ? "Enviando…" : "Enviar mensaje"}
+          {enviando ? "Enviando…" : tipo === "mensaje" ? "Enviar mensaje" : "Enviar solicitud"}
         </button>
 
-        {error && (
-          <p className="estado error" role="alert">
-            {error}
-          </p>
-        )}
-        {mensaje && (
-          <p className="estado" role="status">
-            {mensaje}
-          </p>
-        )}
+        {error && <p className="estado error" role="alert">{error}</p>}
+        {confirmacion && <p className="estado" role="status">{confirmacion}</p>}
       </form>
     </div>
   );

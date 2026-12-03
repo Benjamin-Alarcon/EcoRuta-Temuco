@@ -91,8 +91,8 @@ export default function Emprendimientos() {
           Si tienes un taller, cooperativa o pyme en La Araucanía y quieres sumarte a
           EcoRuta Temuco, revisa el estado de nuestro canal de contacto.
         </p>
-        <Link to="/contacto" className="boton">
-          Ver Contacto
+        <Link to="/nosotros" className="boton">
+          presentar mi emprendimiento
         </Link>
       </section>
     </div>
