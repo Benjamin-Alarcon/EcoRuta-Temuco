@@ -46,7 +46,7 @@ export default function DetalleRuta() {
 
   if (cargando) {
     return (
-      <p className="lista estado" role="status">
+      <p className="detalle-aviso" role="status">
         Cargando ruta…
       </p>
     );
@@ -54,46 +54,61 @@ export default function DetalleRuta() {
 
   if (error) {
     return (
-      <p className="lista estado error" role="alert">
-        {error}
-      </p>
+      <section className="contenido">
+        <p className="detalle-aviso estado error" role="alert">
+          {error}
+        </p>
+        <Link to="/rutas" className="boton">
+          Volver a rutas
+        </Link>
+      </section>
     );
   }
 
   if (noEncontrada || !ruta) {
     return (
-      <p className="lista" role="status">
-        Ruta no encontrada
-      </p>
+      <section className="contenido">
+        <p className="detalle-aviso" role="status">
+          Ruta no encontrada
+        </p>
+        <Link to="/rutas" className="boton">
+          Volver a rutas
+        </Link>
+      </section>
     );
   }
 
   return (
-    <article className="tarjeta detalle">
-      <div className="tarjeta-img">
+    <section className="contenido detalle-ruta">
+      <nav className="detalle-navegacion">
+        <Link to="/rutas" className="boton-volver">
+          ← Volver a rutas
+        </Link>
+      </nav>
+
+      <div className="detalle-imagen-destacada">
         <img
           src={`/${String(ruta.imagen).replace(/^\//, "")}`}
           alt={ruta.alt}
         />
-        <div className="tarjeta-etiquetas">
-          <span className="etiqueta etiqueta-tipo">Dificultad {ruta.dificultad}</span>
-          <span className="etiqueta etiqueta-destacada">
-            {ruta.accesible ? "Accesible" : "No accesible"}
-          </span>
-        </div>
-        <span className="etiqueta etiqueta-duracion">{ruta.distanciaKm} km</span>
       </div>
-      <div className="tarjeta-texto">
-        <h1>{ruta.nombre}</h1>
-        <p>
-          {ruta.distanciaKm} km · Dificultad {ruta.dificultad} ·{" "}
-          {ruta.accesible ? "Accesible" : "No accesible"}
-        </p>
-        <p>{ruta.descripcion}</p>
-        <Link to="/rutas" className="boton">
-          Volver a rutas
-        </Link>
-      </div>
-    </article>
+
+      <h1 className="detalle-titulo">{ruta.nombre}</h1>
+
+      <p className="detalle-descripcion">{ruta.descripcion}</p>
+
+      <dl className="detalle-datos">
+        <dt>Distancia</dt>
+        <dd>{ruta.distanciaKm} km</dd>
+        <dt>Dificultad</dt>
+        <dd>{ruta.dificultad}</dd>
+        <dt>Accesibilidad</dt>
+        <dd>{ruta.accesible ? "Accesible" : "No accesible"}</dd>
+      </dl>
+
+      <Link to="/rutas" className="boton">
+        Volver a rutas
+      </Link>
+    </section>
   );
 }
