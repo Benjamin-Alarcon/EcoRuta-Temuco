@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import ClimaRuta from "./ClimaRuta.jsx";
 
 export default function TarjetaUbicacion({
   id,
@@ -24,6 +25,7 @@ export default function TarjetaUbicacion({
       <div className="tarjeta-texto">
         {nivel === 3 ? <h3>{nombre}</h3> : <h2>{nombre}</h2>}
         <p>{tipo} · {duracion}</p>
+        <ClimaRuta key={id} rutaId={id} nombre={nombre} />
         <Link to={`/rutas/${id}`}>Ver {nombre}</Link>
       </div>
     </article>

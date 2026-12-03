@@ -17,8 +17,18 @@ import NoEncontrada from "./paginas/NoEncontrada.jsx";
 function App() {
   return (
     <>
+      <a
+        className="salto-contenido"
+        href="#contenido-principal"
+        onClick={(evento) => {
+          evento.preventDefault();
+          document.getElementById("contenido-principal")?.focus();
+        }}
+      >
+        Saltar al contenido
+      </a>
       <Encabezado />
-      <main>
+      <main id="contenido-principal" tabIndex={-1}>
         <AvisoPublicacion />
         <Routes>
           <Route path="/" element={<Inicio />} />

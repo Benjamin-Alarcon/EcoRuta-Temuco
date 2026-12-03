@@ -662,8 +662,8 @@ body{
         margin: 0;
     }
 
-    #menu-toggle:checked ~ #nav-lista{
-        display: flex;
+    #menu-boton[aria-expanded="true"] + #nav-lista {
+    display: flex;
     }
 
     .boton-nav a{
@@ -1145,8 +1145,24 @@ body{
 .formulario .boton {
   justify-self: start;
   margin-top: 8px;
-  background: #ffffff;
+  background: #176b2c;
+  color: #ffffff;
   cursor: pointer;
+}
+
+.formulario .boton:hover:not(:disabled) {
+  background: #125522;
+}
+
+.formulario .boton:focus-visible {
+  outline: 3px solid #f9a826;
+  outline-offset: 3px;
+}
+
+.formulario .boton:disabled {
+  background: #587a60;
+  cursor: not-allowed;
+  transform: none;
 }
 
 .formulario select:focus-visible,
@@ -1239,4 +1255,32 @@ body{
   background: #fff4ce;
   color: #513600;
   line-height: 1.5;
+}
+
+#menu-boton {
+    background: transparent;
+    border: 0;
+    padding: 6px;
+}
+
+#menu-boton:focus-visible,
+.boton-nav a:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+}
+
+.salto-contenido {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 200;
+    padding: 8px 12px;
+    background: #fff;
+    color: #1b4721;
+    transform: translateY(calc(-100% - 24px));
+}
+
+.salto-contenido:focus {
+    transform: none;
+    outline: 3px solid #1b4721;
 }

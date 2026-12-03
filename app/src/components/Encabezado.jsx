@@ -1,5 +1,6 @@
 import { Link, NavLink } from "react-router";
 import logoEcoruta from "../assets/logoEcoruta.png";
+import { useState } from "react";
 
 const enlaces = [
   { texto: "Inicio", ruta: "/" },
@@ -12,6 +13,14 @@ const enlaces = [
   { texto: "Contacto", ruta: "/contacto" },
 ];
 export default function Encabezado() {
+  const [menuAbierto, setMenuAbierto] = useState(false);
+
+  function seleccionarEnlace() {
+    if (menuAbierto) {
+      setMenuAbierto(false);
+      document.getElementById("contenido-principal")?.focus();
+    }
+  }
   return (
     <header>
       <nav id="cont-nav" aria-label="Navegación principal">
@@ -19,23 +28,23 @@ export default function Encabezado() {
           <img src={logoEcoruta} alt="Logo EcoRuta Temuco" id="logo" />
         </Link>
 
-        <input type="checkbox" id="menu-toggle" hidden />
-
-        <label
-          htmlFor="menu-toggle"
+        <button
+          type="button"
           id="menu-boton"
-          role="button"
-          aria-label="Abrir menú de navegación"
+          aria-label={menuAbierto ? "Cerrar menú" : "Abrir menú"}
+          aria-expanded={menuAbierto}
           aria-controls="nav-lista"
+          onClick={() => setMenuAbierto((abierto) => !abierto)}
         >
-          &#9776;
-        </label>
+          <span aria-hidden="true">☰</span>
+        </button>
 
         <ul id="nav-lista" role="list">
           {enlaces.map((enlace) => (
             <li key={enlace.ruta} className="boton-nav">
               <NavLink
                 to={enlace.ruta}
+                onClick={seleccionarEnlace}
                 end={enlace.ruta === "/"}
                 className={({ isActive }) => (isActive ? "activo" : "")}
               >
