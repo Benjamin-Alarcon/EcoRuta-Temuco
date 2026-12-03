@@ -10,6 +10,11 @@ const VACIO = {
   numero: "",
 };
 
+function crearSolicitudKey() {
+  if (globalThis.crypto?.randomUUID) return globalThis.crypto.randomUUID();
+  return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+}
+
 export default function Nosotros() {
   const [tipo, setTipo] = useState("mensaje");
   const [formulario, setFormulario] = useState(VACIO);
@@ -66,6 +71,7 @@ export default function Nosotros() {
           correo,
           descripcion,
           numero,
+          solicitudKey: crearSolicitudKey(),
           fecha: new Date().toISOString().slice(0, 19),
         }
       : {

@@ -39,8 +39,28 @@ export default function SolicitudesEmprendimiento({ onAprobada }) {
     setOcupadaId(solicitud.id);
 
     try {
+      let { solicitudKey } = solicitud;
+      if (!solicitudKey) {
+        solicitudKey = globalThis.crypto?.randomUUID?.()
+          ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+        const actualizacion = await fetch(
+          `${API_URL}/solicitudesEmprendimiento/${solicitud.id}`,
+          {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ solicitudKey }),
+          },
+        );
+        if (!actualizacion.ok) {
+          throw new Error(`La API respondió ${actualizacion.status} al guardar la clave`);
+        }
+        setSolicitudes((actuales) => actuales.map((item) => (
+          item.id === solicitud.id ? { ...item, solicitudKey } : item
+        )));
+      }
+
       const consulta = await fetch(
-        `${API_URL}/emprendimientos?solicitudId=${encodeURIComponent(solicitud.id)}`,
+        `${API_URL}/emprendimientos?solicitudKey=${encodeURIComponent(solicitudKey)}`,
       );
       if (!consulta.ok) {
         throw new Error(`La API respondió ${consulta.status} al comprobar la publicación`);
@@ -56,7 +76,7 @@ export default function SolicitudesEmprendimiento({ onAprobada }) {
             correo: solicitud.correo,
             descripcion: solicitud.descripcion,
             numero: solicitud.numero,
-            solicitudId: solicitud.id,
+            solicitudKey,
           }),
         });
         if (publicacion.status !== 201) {
