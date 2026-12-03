@@ -40,33 +40,31 @@ export default function Inicio() {
     cargarRutas();
   }, []);
 
-  if (cargando) {
-    return (
-      <p className="lista estado" role="status">
-        Cargando rutas…
-      </p>
-    );
-  }
-
-  if (error) {
-    return (
-      <p className="lista estado error" role="alert">
-        {error}
-      </p>
-    );
-  }
-
   return (
     <div className="contenido">
       <TarjetaBienvenida />
 
-      <section aria-labelledby="titulo-destacados">
-        <h2 id="titulo-destacados">Lugares destacados</h2>
-        <ListaUbicaciones ubicaciones={rutas.slice(0, 3).map(rutaParaTarjeta)} />
-        <Link to="/rutas" className="boton">
-          Ver todas las rutas
-        </Link>
-      </section>
+      {cargando ? (
+        <p className="lista estado" role="status">
+          Cargando rutas…
+        </p>
+      ) : error ? (
+        <p className="lista estado error" role="alert">
+          {error}
+        </p>
+      ) : (
+        <>
+          <h2 id="titulo-destacados">Lugares destacados</h2>
+          <ListaUbicaciones
+            ubicaciones={rutas.slice(0, 3).map(rutaParaTarjeta)}
+            ariaLabelledBy="titulo-destacados"
+            nivel={3}
+          />
+          <Link to="/rutas" className="boton">
+            Ver todas las rutas
+          </Link>
+        </>
+      )}
     </div>
   );
 }
