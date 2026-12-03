@@ -57,6 +57,35 @@ También puede usarse `npm ci` en lugar de `npm install` si se respeta el lockfi
 
 Enlace al tablero: https://trello.com/invite/b/6a7e001cb03b372969548e75/ATTI488fd198bc13e40aa1591f922210981411B034AB/ecoruta
 
+## Estructura de carpetas
+
+```text
+EcoRuta-Temuco/
+├── .github/       # Plantilla para reportar hallazgos de QA
+├── index.html     # Portada del sitio estático
+├── html/          # Páginas internas del sitio estático
+├── css/           # Hojas de estilo del sitio estático
+├── script/        # JavaScript del sitio estático
+├── img/           # Imágenes del sitio estático
+├── app/           # Código fuente de la aplicación React
+├── aplicacion/    # Versión compilada de React para GitHub Pages
+└── README.md      # Documentación del proyecto
+```
+
+Para archivos nuevos del sitio estático, usamos minúsculas, sin espacios ni
+tildes y con guiones entre palabras, como `img/cerro-nielol.jpg`. Las rutas
+relativas respetan el nombre exacto de cada archivo existente.
+
+### Evidencia del laboratorio de Semana 5
+
+- [PR #2](https://github.com/Benjamin-Alarcon/EcoRuta-Temuco/pull/2): trasladó
+  `index.html` a la raíz y ajustó las rutas relativas.
+- [PR #3](https://github.com/Benjamin-Alarcon/EcoRuta-Temuco/pull/3): incorporó
+  la URL pública de GitHub Pages al README.
+- [PR #4](https://github.com/Benjamin-Alarcon/EcoRuta-Temuco/pull/4) y
+  [PR #6](https://github.com/Benjamin-Alarcon/EcoRuta-Temuco/pull/6): quitaron
+  el índice duplicado y corrigieron enlaces de navegación del sitio estático.
+
 ## Enlace de despliegue
 
 https://benjamin-alarcon.github.io/EcoRuta-Temuco/
