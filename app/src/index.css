@@ -898,6 +898,23 @@ body{
     line-height: 1.45;
 }
 
+.tarjeta-experiencia .tarjeta-img img {
+    height: 220px;
+    object-fit: cover;
+}
+
+.tarjeta-cuerpo > p.detalle-experiencia {
+    margin: auto 0 0;
+    padding-top: 8px;
+    border-top: 1px solid #c5dbb3;
+    font-size: 0.92rem;
+}
+
+.detalle-experiencia a {
+    color: #1b5c22;
+    font-weight: 600;
+}
+
 .ficha {
     display: grid;
     gap: 6px;
