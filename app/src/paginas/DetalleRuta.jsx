@@ -104,7 +104,26 @@ export default function DetalleRuta() {
         <dd>{ruta.dificultad}</dd>
         <dt>Accesibilidad</dt>
         <dd>{ruta.accesible ? "Accesible" : "No accesible"}</dd>
+        {ruta.duracion && (
+          <><dt>Duración</dt><dd>{ruta.duracion}</dd></>
+        )}
+        {ruta.acceso && (
+          <><dt>Condiciones de acceso</dt><dd>{ruta.acceso}</dd></>
+        )}
       </dl>
+
+      {ruta.seguridad && (
+        <p className="aviso-seguridad"><strong>Seguridad:</strong> {ruta.seguridad}</p>
+      )}
+
+      {ruta.creditoImagen && (
+        <p>
+          <small>
+            Foto de <a href={ruta.creditoImagen.fuente}>{ruta.creditoImagen.autor}</a>
+            {" · "}<a href={ruta.creditoImagen.urlLicencia}>{ruta.creditoImagen.licencia}</a>
+          </small>
+        </p>
+      )}
 
       <Link to="/rutas" className="boton">
         Volver a rutas

@@ -8,7 +8,10 @@
       "distanciaKm": 4.5,
       "dificultad": "baja",
       "accesible": true,
-      "descripcion": "Sendero interpretativo con bosque nativo y mirador hacia Temuco. Ideal para caminatas cortas en familia."
+      "descripcion": "Sendero interpretativo con bosque nativo y mirador hacia Temuco. Ideal para caminatas cortas en familia.",
+      "duracion": "2 h",
+      "acceso": "Acceso: Liberado; confirmar horario en CONAF",
+      "seguridad": "usa calzado antideslizante, lleva agua, no salgas del sendero y evita visitarlo cuando no haya luz natural."
     },
     {
       "id": 2,
@@ -18,7 +21,10 @@
       "distanciaKm": 12,
       "dificultad": "media",
       "accesible": true,
-      "descripcion": "Ruta Los Lagos, con lagunas andinas y bosques de araucarias. Uno de los senderos clásicos de La Araucanía."
+      "descripcion": "Ruta Los Lagos, con lagunas andinas y bosques de araucarias. Uno de los senderos clásicos de La Araucanía.",
+      "duracion": "5-6 h",
+      "acceso": "Entrada: desde $4.000 adulto nacional (tarifa referencial CONAF)",
+      "seguridad": "revisa el pronóstico, lleva abrigo y agua, registra tu ingreso y no te bañes en los lagos sin supervisión."
     },
     {
       "id": 3,
@@ -28,7 +34,10 @@
       "distanciaKm": 8,
       "dificultad": "alta",
       "accesible": true,
-      "descripcion": "Sendero Sierra Nevada entre escoriales volcánicos y bosques de araucaria, con vistas al volcán Llaima."
+      "descripcion": "Sendero Sierra Nevada entre escoriales volcánicos y bosques de araucaria, con vistas al volcán Llaima.",
+      "duracion": "5 h",
+      "acceso": "Entrada: desde $4.000 adulto nacional (tarifa referencial CONAF)",
+      "seguridad": "el terreno es irregular y pedregoso. Se recomienda guía, protección solar, agua abundante y respetar los senderos demarcados."
     },
     {
       "id": 4,
@@ -38,7 +47,10 @@
       "distanciaKm": 12,
       "dificultad": "alta",
       "accesible": false,
-      "descripcion": "Ascenso al cráter por la ruta Rucapillán. Exige buena condición física y equipo técnico para nieve y hielo."
+      "descripcion": "Ascenso al cráter por la ruta Rucapillán. Exige buena condición física y equipo técnico para nieve y hielo.",
+      "duracion": "8-10 h",
+      "acceso": "Precio: tours desde $85.000 por persona (valor referencial)",
+      "seguridad": "sube únicamente con guía certificado y equipo adecuado. Revisa la alerta volcánica de SERNAGEOMIN y suspende la salida con mal clima."
     },
     {
       "id": 5,
@@ -48,7 +60,15 @@
       "distanciaKm": 10.8,
       "dificultad": "alta",
       "accesible": true,
-      "descripcion": "Sendero exigente de alta montaña en Melipeuco, con vistas a la caldera y al glaciar del volcán Sollipulli."
+      "descripcion": "Sendero exigente de alta montaña en Melipeuco, con vistas a la caldera y al glaciar del volcán Sollipulli.",
+      "duracion": "3,5 h de ida",
+      "seguridad": "revisa el pronóstico y confirma las condiciones del sendero con CONAF antes de salir.",
+      "creditoImagen": {
+        "autor": "Pelayorc4",
+        "fuente": "https://commons.wikimedia.org/wiki/File:Glaciar_Crater_Nevados_de_Sollipulli.jpg",
+        "licencia": "CC BY-SA 3.0",
+        "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
     }
   ],
   "emprendimientos": [
