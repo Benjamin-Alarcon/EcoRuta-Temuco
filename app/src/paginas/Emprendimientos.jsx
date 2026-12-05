@@ -79,6 +79,22 @@ export default function Emprendimientos() {
                 <div>
                   <dt>Número:</dt> <dd>{emprendimiento.numero}</dd>
                 </div>
+                {emprendimiento.sitio && (
+                  <div>
+                    <dt>Sitio web:</dt>{" "}
+                    <dd><a href={emprendimiento.sitio.url}>{emprendimiento.sitio.nombre}</a></dd>
+                  </div>
+                )}
+                {emprendimiento.rutaVinculada && (
+                  <div>
+                    <dt>Ruta vinculada:</dt>{" "}
+                    <dd>
+                      <Link to={emprendimiento.rutaVinculada.id ? `/rutas/${emprendimiento.rutaVinculada.id}` : "/rutas"}>
+                        {emprendimiento.rutaVinculada.nombre}
+                      </Link>
+                    </dd>
+                  </div>
+                )}
               </dl>
             </div>
           </article>

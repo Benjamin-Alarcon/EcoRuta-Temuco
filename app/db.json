@@ -77,21 +77,44 @@
       "nombre": "Textilería Yovana Morales Huenchuman",
       "correo": "ejemplo1@ejemplo.cl",
       "descripcion": "Prendas y artículos decorativos en lana de oveja teñida con productos naturales. Cuenta con el Sello Manos Campesinas de INDAP.",
-      "numero": 900000001
+      "numero": 900000001,
+      "sitio": {
+        "nombre": "Mercado INDAP Araucanía",
+        "url": "http://www.mercadoindaparaucania.cl/"
+      },
+      "rutaVinculada": {
+        "nombre": "Cerro Ñielol",
+        "id": 1
+      }
     },
     {
       "id": 2,
       "nombre": "Cooperativa Taiñ Pewman",
       "correo": "ejemplo2@ejemplo.cl",
       "descripcion": "Agrupación de artesanas textiles de Toltén que trabaja el telar y los tintes naturales, comercializando sus creaciones de forma colectiva.",
-      "numero": 900000002
+      "numero": 900000002,
+      "sitio": {
+        "nombre": "Artesanías de Chile",
+        "url": "https://artesaniasdechile.cl/"
+      },
+      "rutaVinculada": {
+        "nombre": "Circuitos de La Araucanía"
+      }
     },
     {
       "id": 3,
       "nombre": "La Rueka Gestión Creativa",
       "correo": "ejemplo3@ejemplo.cl",
       "descripcion": "Agrupación que acompaña a mujeres artesanas del textil de Pucón, Villarrica y Loncoche con formación, catálogos y difusión de sus obras.",
-      "numero": 900000003
+      "numero": 900000003,
+      "sitio": {
+        "nombre": "La Rueka",
+        "url": "https://larueka.com/"
+      },
+      "rutaVinculada": {
+        "nombre": "Parque Nacional Huerquehue",
+        "id": 2
+      }
     }
   ],
   "solicitudesEmprendimiento": [
