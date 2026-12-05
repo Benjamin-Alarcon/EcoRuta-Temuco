@@ -1,6 +1,11 @@
 import { useEffect, useState } from "react";
 import { API_URL } from "../api.js";
 
+function crearSolicitudKey() {
+  if (globalThis.crypto?.randomUUID) return globalThis.crypto.randomUUID();
+  return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+}
+
 export default function SolicitudesEmprendimiento({ onAprobada }) {
   const [solicitudes, setSolicitudes] = useState([]);
   const [cargando, setCargando] = useState(true);
@@ -41,8 +46,7 @@ export default function SolicitudesEmprendimiento({ onAprobada }) {
     try {
       let { solicitudKey } = solicitud;
       if (!solicitudKey) {
-        solicitudKey = globalThis.crypto?.randomUUID?.()
-          ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+        solicitudKey = crearSolicitudKey();
         const actualizacion = await fetch(
           `${API_URL}/solicitudesEmprendimiento/${solicitud.id}`,
           {
