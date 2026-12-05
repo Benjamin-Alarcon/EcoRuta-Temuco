@@ -1,6 +1,11 @@
 import { useEffect, useState } from "react";
 import { API_URL } from "../api.js";
 
+function crearSolicitudKey() {
+  if (globalThis.crypto?.randomUUID) return globalThis.crypto.randomUUID();
+  return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+}
+
 export default function SolicitudesEmprendimiento({ onAprobada }) {
   const [solicitudes, setSolicitudes] = useState([]);
   const [cargando, setCargando] = useState(true);
@@ -41,8 +46,7 @@ export default function SolicitudesEmprendimiento({ onAprobada }) {
     try {
       let { solicitudKey } = solicitud;
       if (!solicitudKey) {
-        solicitudKey = globalThis.crypto?.randomUUID?.()
-          ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+        solicitudKey = crearSolicitudKey();
         const actualizacion = await fetch(
           `${API_URL}/solicitudesEmprendimiento/${solicitud.id}`,
           {
@@ -66,8 +70,12 @@ export default function SolicitudesEmprendimiento({ onAprobada }) {
         throw new Error(`La API respondió ${consulta.status} al comprobar la publicación`);
       }
       const publicaciones = await consulta.json();
+      const yaPublicado = Array.isArray(publicaciones)
+        && publicaciones.some((emprendimiento) => (
+          emprendimiento.solicitudKey === solicitudKey
+        ));
 
-      if (!Array.isArray(publicaciones) || publicaciones.length === 0) {
+      if (!yaPublicado) {
         const publicacion = await fetch(`${API_URL}/emprendimientos`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -93,6 +101,7 @@ export default function SolicitudesEmprendimiento({ onAprobada }) {
       setSolicitudes((actuales) => actuales.filter((item) => item.id !== solicitud.id));
       setMensaje(`"${solicitud.nombre}" se publicó correctamente.`);
       if (typeof onAprobada === "function") onAprobada();
+      window.dispatchEvent(new Event("ecoruta:emprendimientos-actualizados"));
     } catch {
       setErrorAccion(
         `No se pudo completar la aprobación de "${solicitud.nombre}". Puedes reintentar; el sistema comprobará si ya se publicó.`,
