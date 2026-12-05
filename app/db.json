@@ -72,14 +72,6 @@
       "correo": "ejemplo3@ejemplo.cl",
       "descripcion": "Agrupación que acompaña a mujeres artesanas del textil de Pucón, Villarrica y Loncoche con formación, catálogos y difusión de sus obras.",
       "numero": 900000003
-    },
-    {
-      "nombre": "ejemplo",
-      "correo": "1ejemplo@gmail.com",
-      "descripcion": "1 ejemplo",
-      "numero": "222222222",
-      "solicitudKey": "7f066de9-866e-408e-9886-3679e856749b",
-      "id": 4
     }
   ],
   "solicitudesEmprendimiento": [
