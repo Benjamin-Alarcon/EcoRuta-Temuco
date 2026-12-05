@@ -8,23 +8,37 @@ export default function Emprendimientos() {
   const [error, setError] = useState("");
 
   useEffect(() => {
+    let activo = true;
+
     async function cargarEmprendimientos() {
       try {
-        const respuesta = await fetch(`${API_URL}/emprendimientos`);
+        setCargando(true);
+        setError("");
+        const respuesta = await fetch(`${API_URL}/emprendimientos`, {
+          cache: "no-store",
+        });
         if (!respuesta.ok) {
           throw new Error(`La API respondió ${respuesta.status}`);
         }
         const datos = await respuesta.json();
-        setEmprendimientos(Array.isArray(datos) ? datos : []);
+        if (activo) setEmprendimientos(Array.isArray(datos) ? datos : []);
       } catch {
-        setError(
-          "No se pudieron cargar los emprendimientos. ¿Está corriendo la API?",
-        );
+        if (activo) {
+          setError(
+            "No se pudieron cargar los emprendimientos. ¿Está corriendo la API?",
+          );
+        }
       } finally {
-        setCargando(false);
+        if (activo) setCargando(false);
       }
     }
+
     cargarEmprendimientos();
+    window.addEventListener("ecoruta:emprendimientos-actualizados", cargarEmprendimientos);
+    return () => {
+      activo = false;
+      window.removeEventListener("ecoruta:emprendimientos-actualizados", cargarEmprendimientos);
+    };
   }, []);
 
   if (cargando) {
@@ -91,7 +105,7 @@ export default function Emprendimientos() {
           Si tienes un taller, cooperativa o pyme en La Araucanía y quieres sumarte a
           EcoRuta Temuco, revisa el estado de nuestro canal de contacto.
         </p>
-        <Link to="/nosotros" className="boton">
+        <Link to="/contacto" className="boton">
           presentar mi emprendimiento
         </Link>
       </section>
