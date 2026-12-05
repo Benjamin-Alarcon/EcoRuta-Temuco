@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoRuta Temuco</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav id="cont-nav" aria-label="Navegación principal">
+            <a href="inicio-estatico.html" id="logo-link">
+                <img src="img/logoEcoruta.png" alt="Logo EcoRuta Temuco" id="logo">
+            </a>
+
+            <input type="checkbox" id="menu-toggle" aria-label="Mostrar menú de navegación" aria-controls="nav-lista">
+
+            <label for="menu-toggle" id="menu-boton" aria-hidden="true">&#9776; Menú</label>
+
+            <ul id="nav-lista" role="list">
+                <li class="boton-nav"><a href="#inicio" aria-current="page">Inicio</a></li>
+                <li class="boton-nav"><a href="html/rutas.html">Rutas</a></li>
+                <li class="boton-nav"><a href="html/destinos.html">Destinos</a></li>
+                <li class="boton-nav"><a href="html/experiencias.html">Experiencias</a></li>
+                <li class="boton-nav"><a href="html/emprendimientos.html">Emprendimientos</a></li>
+                <li class="boton-nav"><a href="html/packs.html">Packs</a></li>
+                <li class="boton-nav"><a href="html/nosotros.html">Nosotros</a></li>
+                <li class="boton-nav"><a href="html/contacto.html">Contacto</a></li>
+                <li class="boton-nav"><a href="aplicacion/">Aplicación</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="contenido">
+
+        <section id="inicio" class="portada" aria-labelledby="titulo-inicio">
+            <h1 id="titulo-inicio">Vive la Araucania<br>de una forma diferente</h1>
+            <p>Canopy, rafting, cabalgatas, paintball y más experiencias <br> en pucon, villarica, temuco y alrededores</p>
+            <a href="html/experiencias.html" class="boton">Explorar experiencias</a>
+        </section>
+
+        <section class="datos" aria-label="EcoRuta en números">
+            <div class="caja">
+                <strong>4.800+</strong>
+                <span>Usuarios</span>
+            </div>
+            <div class="caja">
+                <strong>38</strong>
+                <span>Destinos activos</span>
+            </div>
+            <div class="caja">
+                <strong>12</strong>
+                <span>Guías certificados</span>
+            </div>
+            <div class="caja">
+                <strong>9,2</strong>
+                <span>Puntuación media</span>
+            </div>
+        </section>
+
+        <section id="experiencias" class="tours" aria-label="Tours destacados">
+            <article class="tarjeta">
+                <div class="tarjeta-img">
+                    <img src="img/images.jpg" alt="Camping junto a un lago">
+                    <div class="tarjeta-etiquetas">
+                        <span class="etiqueta etiqueta-tipo">Camping</span>
+                        <span class="etiqueta etiqueta-destacada">Popular</span>
+                    </div>
+                    <span class="etiqueta etiqueta-duracion">1-3 días</span>
+                </div>
+                <div class="tarjeta-texto">
+                    <h2><a href="html/experiencias.html#camping">Camping Los Lingues</a></h2>
+                    <p>Camping · 1-3 días</p>
+                </div>
+            </article>
+
+            <article class="tarjeta">
+                <div class="tarjeta-img">
+                    <img src="img/llaima-volcano-642125.webp" alt="Volcán rodeado de bosque">
+                    <div class="tarjeta-etiquetas">
+                        <span class="etiqueta etiqueta-tipo">Volcán</span>
+                    </div>
+                    <span class="etiqueta etiqueta-duracion">1 día</span>
+                </div>
+                <div class="tarjeta-texto">
+                    <h2><a href="html/experiencias.html#llaima">Volcán Llaima</a></h2>
+                    <p>Volcán · 1 día</p>
+                </div>
+            </article>
+        </section>
+
+        <aside class="lateral" aria-labelledby="titulo-explorador">
+            <h2 id="titulo-explorador">Explorador</h2>
+            <ul class="menu-explorar" role="list">
+                <li><a href="#">Hoteles</a></li>
+                <li><a href="#">Restaurantes</a></li>
+                <li><a href="#">Guías</a></li>
+                <li><a href="#">Temuco</a></li>
+                <li><a href="html/rutas.html">Rutas</a></li>
+            </ul>
+
+            <section id="packs" class="promo" aria-labelledby="packs-titulo">
+                <h3 id="packs-titulo">Ideas para grupos y familias</h3>
+                <p>Combina actividades de La Araucanía y arma un recorrido a tu ritmo.</p>
+                <a href="html/packs.html" class="boton">Explorar packs</a>
+            </section>
+        </aside>
+    </main>
+
+    <footer id="contacto" class="pie">
+        <div class="pie-contenedor">
+            <nav class="pie-columna" aria-label="Redes sociales">
+                <h2>Contáctanos</h2>
+                <ul role="list">
+                    <li>
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+                            <img src="img/instagram.jpg" alt="Instagram" class="icono-red"> Instagram
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">
+                            <img src="img/facebook.jpg" alt="Facebook" class="icono-red"> Facebook
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <nav class="pie-columna" aria-label="Enlaces del sitio">
+                <h2>Explora</h2>
+                <ul role="list">
+                    <li><a href="html/rutas.html">Rutas</a></li>
+                    <li><a href="html/rutas.html">Senderos</a></li>
+                    <li><a href="html/experiencias.html#familia">Familia</a></li>
+                    <li><a href="html/experiencias.html#camping">Camping</a></li>
+                    <li><a href="html/emprendimientos.html">Emprendimientos</a></li>
+                </ul>
+            </nav>
+        </div>
+        <p class="copyright">EcoRuta Temuco</p>
+    </footer>
+</body>
+</html>
