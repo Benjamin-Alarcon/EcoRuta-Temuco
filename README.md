@@ -62,7 +62,8 @@ Enlace al tablero: https://trello.com/invite/b/6a7e001cb03b372969548e75/ATTI488f
 ```text
 EcoRuta-Temuco/
 ├── .github/       # Plantilla para reportar hallazgos de QA
-├── index.html     # Portada del sitio estático
+├── index.html     # Entrada pública a la aplicación React
+├── inicio-estatico.html # Portada del sitio estático
 ├── html/          # Páginas internas del sitio estático
 ├── css/           # Hojas de estilo del sitio estático
 ├── script/        # JavaScript del sitio estático
@@ -90,6 +91,18 @@ relativas respetan el nombre exacto de cada archivo existente.
 
 https://benjamin-alarcon.github.io/EcoRuta-Temuco/
 
+La entrada pública abre React en `aplicacion/`. Para actualizar esa versión,
+ejecuta `npm run build` dentro de `app` y sube el resultado de `aplicacion/`.
+
+Sin una API de producción configurada, la aplicación publicada muestra las rutas
+y los emprendimientos públicos incluidos en la compilación. OpenStreetMap y
+Open-Meteo se consultan por separado. Los mensajes, las solicitudes y sus datos
+privados quedan fuera de la compilación.
+
+Para habilitar envíos en producción, define `VITE_API_URL` con la URL HTTPS
+del backend antes de compilar. El backend debe permitir el origen del sitio y
+proteger la lectura de mensajes y solicitudes y las operaciones de administración.
+El panel de Administración sigue disponible desde la aplicación local.
 
 ## Contrato de API
 

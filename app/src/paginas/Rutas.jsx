@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { API_URL } from "../api.js";
+import { cargarCatalogo, imagenRuta } from "../api.js";
 import ListaUbicaciones from "../components/ListaUbicaciones.jsx";
 
 const DIFICULTADES = ["todas", "baja", "media", "alta"];
@@ -8,7 +8,7 @@ function rutaParaTarjeta(ruta) {
   return {
     id: ruta.id,
     nombre: ruta.nombre,
-    imagen: `/${String(ruta.imagen).replace(/^\//, "")}`,
+    imagen: imagenRuta(ruta),
     alt: ruta.alt,
     tipo: ruta.dificultad,
     etiqueta: ruta.accesible ? "Accesible" : "No accesible",
@@ -26,11 +26,7 @@ export default function Rutas() {
   useEffect(() => {
     async function cargarRutas() {
       try {
-        const respuesta = await fetch(`${API_URL}/rutas`);
-        if (!respuesta.ok) {
-          throw new Error(`La API respondió ${respuesta.status}`);
-        }
-        const datos = await respuesta.json();
+        const datos = await cargarCatalogo("rutas");
         setRutas(Array.isArray(datos) ? datos : []);
       } catch {
         setError("No se pudieron cargar las rutas. ¿Está corriendo la API?");

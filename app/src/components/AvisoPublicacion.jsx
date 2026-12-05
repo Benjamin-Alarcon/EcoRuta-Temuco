@@ -1,14 +1,13 @@
-import { EN_PUBLICACION } from "../api.js";
+import { API_URL, EN_PUBLICACION } from "../api.js";
 
 export default function AvisoPublicacion() {
-  if (!EN_PUBLICACION) return null;
+  if (!EN_PUBLICACION || API_URL) return null;
 
   return (
     <aside className="aviso-publicacion" role="note" aria-label="Versión publicada">
-      <strong>Estás viendo la versión publicada.</strong> Las rutas, los
-      emprendimientos y los mensajes de la API propia están disponibles al
-      ejecutar la aplicación en local. En Destinos puedes consultar ubicaciones
-      en OpenStreetMap.
+      <strong>Estás viendo la versión publicada.</strong> Puedes consultar el catálogo y
+      buscar ubicaciones en OpenStreetMap. El envío de mensajes y solicitudes aún
+      no está disponible.
     </aside>
   );
 }

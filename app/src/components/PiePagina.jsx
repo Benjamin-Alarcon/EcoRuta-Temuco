@@ -1,3 +1,4 @@
+import { EN_PUBLICACION } from "../api.js";
 import { Link } from "react-router";
 import instagram from "../assets/instagram.jpg";
 import facebook from "../assets/facebook.jpg";
@@ -38,7 +39,9 @@ export default function PiePagina() {
             <li><Link to="/experiencias#familia">Familia</Link></li>
             <li><Link to="/experiencias#camping">Camping</Link></li>
             <li><Link to="/emprendimientos">Emprendimientos</Link></li>
-            <li><Link to="/administracion">Administración</Link></li>
+            {!EN_PUBLICACION && (
+              <li><Link to="/administracion">Administración</Link></li>
+            )}
           </ul>
         </nav>
       </div>

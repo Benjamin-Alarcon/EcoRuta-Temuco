@@ -1,3 +1,4 @@
+import { EN_PUBLICACION } from "../api.js";
 import { useState } from "react";
 import FormularioEmprendimiento from "../components/FormularioEmprendimiento.jsx";
 import GestionEmprendimientos from "../components/GestionEmprendimientos.jsx";
@@ -6,6 +7,15 @@ import SolicitudesEmprendimiento from "../components/SolicitudesEmprendimiento.j
 
 export default function AdministracionEmprendimientos() {
   const [version, setVersion] = useState(0);
+
+  if (EN_PUBLICACION) {
+    return (
+      <section className="contenido mensaje">
+        <h1>Administración</h1>
+        <p>La administración está disponible en la aplicación local.</p>
+      </section>
+    );
+  }
 
   return (
     <div className="contenido">

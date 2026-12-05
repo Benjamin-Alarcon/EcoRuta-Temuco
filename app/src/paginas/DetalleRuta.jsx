@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
-import { API_URL } from "../api.js";
+import { cargarCatalogo, imagenRuta } from "../api.js";
 
 export default function DetalleRuta() {
   const { id } = useParams();
@@ -18,17 +18,11 @@ export default function DetalleRuta() {
         setError("");
         setNoEncontrada(false);
 
-        const respuesta = await fetch(`${API_URL}/rutas/${id}`);
-        if (respuesta.status === 404) {
-          if (activo) setNoEncontrada(true);
-          return;
+        const datos = await cargarCatalogo("rutas", id);
+        if (activo) {
+          setRuta(datos);
+          setNoEncontrada(datos === null);
         }
-        if (!respuesta.ok) {
-          throw new Error(`La API respondió ${respuesta.status}`);
-        }
-
-        const datos = await respuesta.json();
-        if (activo) setRuta(datos);
       } catch {
         if (activo) {
           setError("No se pudo cargar la ruta. ¿Está corriendo la API?");
@@ -88,7 +82,7 @@ export default function DetalleRuta() {
 
       <div className="detalle-imagen-destacada">
         <img
-          src={`/${String(ruta.imagen).replace(/^\//, "")}`}
+          src={imagenRuta(ruta)}
           alt={ruta.alt}
         />
       </div>
