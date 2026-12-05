@@ -3,6 +3,8 @@ import { Link } from "react-router";
 const packs = [
   {
     id: "naturaleza",
+    actividad: "camping",
+    enlace: "Explorar camping",
     nombre: "Escapada de naturaleza",
     imagen: "familia-camping.jpg",
     alt: "Familia acampando en un entorno natural",
@@ -15,6 +17,8 @@ const packs = [
   },
   {
     id: "montana",
+    actividad: "llaima",
+    enlace: "Explorar el Llaima",
     nombre: "Montaña y paisaje",
     imagen: "llaima-volcano-642125.webp",
     alt: "Volcán Llaima junto a un bosque",
@@ -27,6 +31,8 @@ const packs = [
   },
   {
     id: "aventura",
+    actividad: "familia",
+    enlace: "Ver actividades",
     nombre: "Aventura en grupo",
     imagen: "experiencia-rafting.jpg",
     alt: "Grupo practicando rafting en un río",
@@ -64,7 +70,7 @@ function TarjetaPack({ pack }) {
           <div><dt>Antes de salir:</dt>{" "}<dd>{pack.antes}
         </dd></div>
         </dl>
-        <Link to="/experiencias" className="boton">Ver experiencias</Link>
+        <Link to={`/experiencias#${pack.actividad}`} className="boton">{pack.enlace}</Link>
       </div>
     </article>
   );

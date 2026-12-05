@@ -1,4 +1,5 @@
-import { Link } from "react-router";
+import { useEffect } from "react";
+import { Link, useLocation } from "react-router";
 
 const BASE_URL = import.meta.env.BASE_URL;
 
@@ -70,6 +71,16 @@ const EXPERIENCIAS = [
 ];
 
 export default function Experiencias() {
+  const { hash, key } = useLocation();
+
+  useEffect(() => {
+    const actividad = hash && document.getElementById(hash.slice(1));
+    if (actividad) {
+      actividad.focus({ preventScroll: true });
+      actividad.scrollIntoView({ block: "start" });
+    }
+  }, [hash, key]);
+
   return (
     <div className="contenido">
       <section
@@ -89,6 +100,7 @@ export default function Experiencias() {
           <article
             key={experiencia.id}
             id={experiencia.id}
+            tabIndex={-1}
             className="tarjeta tarjeta-experiencia"
           >
             <div className="tarjeta-img">

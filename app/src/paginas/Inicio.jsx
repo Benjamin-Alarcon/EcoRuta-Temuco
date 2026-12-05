@@ -44,6 +44,15 @@ export default function Inicio() {
     <div className="contenido">
       <TarjetaBienvenida />
 
+      <section className="mensaje" aria-labelledby="titulo-ideas-inicio">
+        <h2 id="titulo-ideas-inicio">Ideas para tu viaje</h2>
+        <ul>
+          <li><Link to="/experiencias#camping">Camping Los Lingues</Link></li>
+          <li><Link to="/experiencias#llaima">Entorno del volcán Llaima</Link></li>
+          <li><Link to="/packs">Packs para grupos y familias</Link></li>
+        </ul>
+      </section>
+
       {cargando ? (
         <p className="lista estado" role="status">
           Cargando rutas…
