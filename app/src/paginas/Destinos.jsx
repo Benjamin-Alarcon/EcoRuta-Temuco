@@ -70,6 +70,15 @@ export default function Destinos() {
         <span className="presentacion-lugar">La Araucanía, Chile</span>
         <h1 id="titulo-destinos">Destinos y tarifas</h1>
         <p>Compara accesos, tarifas de referencia y recomendaciones para tu visita.</p>
+        <a
+          href="#destino-osm"
+          onClick={(evento) => {
+            evento.preventDefault();
+            document.getElementById("destino-osm")?.focus();
+          }}
+        >
+          Ir al buscador
+        </a>
       </header>
 
       <section className="rejilla" aria-label="Listado de destinos">
