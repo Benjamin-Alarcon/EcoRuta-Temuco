@@ -1,4 +1,5 @@
-import { Routes, Route } from "react-router";
+import { useEffect, useRef } from "react";
+import { Routes, Route, matchPath, useLocation } from "react-router";
 import AvisoPublicacion from "./components/AvisoPublicacion.jsx";
 import Encabezado from "./components/Encabezado.jsx";
 import PiePagina from "./components/PiePagina.jsx";
@@ -14,7 +15,38 @@ import Nosotros from "./paginas/Nosotros.jsx";
 import Contacto from "./paginas/Contacto.jsx";
 import NoEncontrada from "./paginas/NoEncontrada.jsx";
 
+const titulosPorRuta = {
+  "/": "Inicio",
+  "/rutas": "Rutas",
+  "/destinos": "Destinos",
+  "/experiencias": "Experiencias",
+  "/emprendimientos": "Emprendimientos",
+  "/administracion": "Administración",
+  "/packs": "Packs",
+  "/nosotros": "Nosotros",
+  "/contacto": "Contacto",
+};
+
 function App() {
+  const { pathname } = useLocation();
+  const rutaAnterior = useRef(pathname);
+
+  useEffect(() => {
+    const ruta = pathname.toLowerCase().replace(/\/+$/, "") || "/";
+    const titulo =
+      titulosPorRuta[ruta] ??
+      (matchPath("/rutas/:id", ruta)
+        ? "Detalle de ruta"
+        : "Página no encontrada");
+
+    document.title = `${titulo} | EcoRuta Temuco`;
+
+    if (rutaAnterior.current !== pathname) {
+      rutaAnterior.current = pathname;
+      document.getElementById("contenido-principal")?.focus();
+    }
+  }, [pathname]);
+
   return (
     <div className="pagina-interna">
       <a
