@@ -1,4 +1,4 @@
-import { Link, NavLink } from "react-router";
+import { Link, NavLink, useLocation } from "react-router";
 import { useState } from "react";
 
 const logoEcoruta = `${import.meta.env.BASE_URL}img/logoecoruta.svg`;
@@ -15,17 +15,29 @@ const enlaces = [
 ];
 export default function Encabezado() {
   const [menuAbierto, setMenuAbierto] = useState(false);
+  const { pathname } = useLocation();
 
-  function seleccionarEnlace() {
-    if (menuAbierto) {
-      setMenuAbierto(false);
+  function seleccionarEnlace(evento, destino) {
+    if (
+      !menuAbierto ||
+      evento.defaultPrevented ||
+      evento.button !== 0 ||
+      evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey
+    ) {
+      return;
+    }
+
+    setMenuAbierto(false);
+
+    if (pathname === destino) {
       document.getElementById("contenido-principal")?.focus();
     }
   }
+
   return (
     <header>
       <nav id="cont-nav" aria-label="Navegación principal">
-        <Link to="/" id="logo-link">
+        <Link to="/" id="logo-link" onClick={(evento) => seleccionarEnlace(evento, "/")}>
           <img src={logoEcoruta} alt="Logo EcoRuta Temuco" id="logo" />
         </Link>
 
@@ -45,7 +57,7 @@ export default function Encabezado() {
             <li key={enlace.ruta} className="boton-nav">
               <NavLink
                 to={enlace.ruta}
-                onClick={seleccionarEnlace}
+                onClick={(evento) => seleccionarEnlace(evento, enlace.ruta)}
                 end={enlace.ruta === "/"}
                 className={({ isActive }) => (isActive ? "activo" : "")}
               >
