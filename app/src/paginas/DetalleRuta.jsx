@@ -128,8 +128,8 @@ export default function DetalleRuta() {
 
       <section className="detalle-datos detalle-ubicacion">
         <img
-        src={`${import.meta.env.BASE_URL}${ruta.imagen.replace(/^\/+/, "")}`}
-        alt=""
+        src={`${import.meta.env.BASE_URL}${(ruta.imagenUbicacion ?? ruta.imagen).replace(/^\/+/, "")}`}
+        alt={ruta.altUbicacion ?? ""}
         loading="lazy"
         />
 
