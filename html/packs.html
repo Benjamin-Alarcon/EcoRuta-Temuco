@@ -7,11 +7,11 @@
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body class="pagina-interna">
+    <a class="salto-contenido" href="#contenido-principal">Saltar al contenido</a>
     <header>
         <nav id="cont-nav" aria-label="Navegación principal">
             <a href="../index.html" id="logo-link"><img src="../img/logoecoruta.svg" alt="Logo EcoRuta Temuco" id="logo"></a>
-            <input type="checkbox" id="menu-toggle" aria-label="Mostrar menú de navegación" aria-controls="nav-lista">
-            <label for="menu-toggle" id="menu-boton" aria-hidden="true">&#9776; Menú</label>
+        <button type="button" id="menu-boton" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-lista"><span aria-hidden="true">☰</span></button>
             <ul id="nav-lista" role="list">
                 <li class="boton-nav"><a href="../index.html#inicio">Inicio</a></li>
                 <li class="boton-nav"><a href="rutas.html">Rutas</a></li>
@@ -25,7 +25,7 @@
         </nav>
     </header>
 
-    <main class="contenido">
+    <main id="contenido-principal" class="contenido" tabindex="-1">
         <section class="encabezado-pagina" aria-labelledby="titulo-packs">
             <span class="presentacion-lugar">La Araucanía, Chile</span>
             <h1 id="titulo-packs">Packs para inspirar tu viaje</h1>
@@ -45,7 +45,7 @@
                         <div><dt>Ideas:</dt> <dd>Cerro Ñielol, camping y miradores.</dd></div>
                         <div><dt>Antes de salir:</dt> <dd>revisa accesos, horarios y condiciones del tiempo.</dd></div>
                     </dl>
-                    <a href="experiencias.html#camping" class="enlace-tarjeta">Explorar camping</a>
+                    <a href="experiencias.html" class="boton">Ver experiencias</a>
                 </div>
             </article>
             <article class="tarjeta tarjeta-pack">
@@ -58,7 +58,7 @@
                         <div><dt>Ideas:</dt> <dd>entorno del Llaima y senderos de Conguillío.</dd></div>
                         <div><dt>Antes de salir:</dt> <dd>consulta el estado de senderos y las indicaciones de CONAF.</dd></div>
                     </dl>
-                    <a href="experiencias.html#llaima" class="enlace-tarjeta">Explorar el Llaima</a>
+                    <a href="experiencias.html" class="boton">Ver experiencias</a>
                 </div>
             </article>
             <article class="tarjeta tarjeta-pack">
@@ -71,7 +71,7 @@
                         <div><dt>Ideas:</dt> <dd>canopy, rafting, cabalgatas o paintball.</dd></div>
                         <div><dt>Antes de salir:</dt> <dd>verifica requisitos, seguridad y operación con cada proveedor.</dd></div>
                     </dl>
-                    <a href="experiencias.html#familia" class="enlace-tarjeta">Ver actividades</a>
+                    <a href="experiencias.html" class="boton">Ver experiencias</a>
                 </div>
             </article>
         </section>
@@ -82,12 +82,29 @@
         </section>
     </main>
 
-    <footer class="pie">
+    <footer id="contacto" class="pie">
         <div class="pie-contenedor">
-            <div class="pie-columna"><h2>EcoRuta Temuco</h2><p>Ideas para conocer La Araucanía y sus emprendimientos locales.</p></div>
-            <nav class="pie-columna" aria-label="Enlaces del sitio"><h2>Explora</h2><ul role="list"><li><a href="rutas.html">Rutas</a></li><li><a href="experiencias.html#familia">Familia</a></li><li><a href="experiencias.html#camping">Camping</a></li><li><a href="packs.html">Packs</a></li><li><a href="contacto.html">Contacto</a></li></ul></nav>
+            <nav class="pie-columna" aria-label="Redes sociales">
+                <h2>Contáctanos</h2>
+                <ul role="list">
+                    <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><img src="../img/instagram.jpg" alt="" class="icono-red"> Instagram</a></li>
+                    <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><img src="../img/facebook.jpg" alt="" class="icono-red"> Facebook</a></li>
+                </ul>
+            </nav>
+            <nav class="pie-columna" aria-label="Enlaces del sitio">
+                <h2>Explora</h2>
+                <ul role="list">
+                    <li><a href="rutas.html">Rutas</a></li>
+                    <li><a href="rutas.html">Senderos</a></li>
+                    <li><a href="experiencias.html#familia">Familia</a></li>
+                    <li><a href="experiencias.html#camping">Camping</a></li>
+                    <li><a href="emprendimientos.html">Emprendimientos</a></li>
+                    <li><a href="administracion.html">Administración</a></li>
+                </ul>
+            </nav>
         </div>
         <p class="copyright">EcoRuta Temuco</p>
     </footer>
+    <script src="../script/site.js" defer></script>
 </body>
 </html>

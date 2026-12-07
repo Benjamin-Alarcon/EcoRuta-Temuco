@@ -8,15 +8,13 @@
     <script src="../script/clima.js" defer></script>
 </head>
 <body class="pagina-interna">
+    <a class="salto-contenido" href="#contenido-principal">Saltar al contenido</a>
     <header>
         <nav id="cont-nav" aria-label="Navegación principal">
             <a href="../index.html" id="logo-link">
                 <img src="../img/logoecoruta.svg" alt="Logo EcoRuta Temuco" id="logo">
             </a>
-
-            <input type="checkbox" id="menu-toggle" aria-label="Mostrar men&#250; de navegaci&#243;n" aria-controls="nav-lista">
-
-            <label for="menu-toggle" id="menu-boton" aria-hidden="true">&#9776; Men&#250;</label>
+        <button type="button" id="menu-boton" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-lista"><span aria-hidden="true">☰</span></button>
 
             <ul id="nav-lista" role="list">
                 <li class="boton-nav"><a href="../index.html#inicio">Inicio</a></li>
@@ -31,21 +29,18 @@
         </nav>
     </header>
 
-    <main class="contenido">
-        <section class="encabezado-pagina" aria-labelledby="titulo-rutas">
-            <span class="presentacion-lugar">La Araucanía, Chile</span>
-            <h1 id="titulo-rutas">Rutas y senderos</h1>
-            <p>Recorridos reales en Temuco, Pucón, Villarrica y alrededores. Revisa distancia, dificultad y recomendaciones de seguridad antes de salir.</p>
-        </section>
+    <main id="contenido-principal" class="contenido" tabindex="-1">
+        <h1 id="titulo-rutas">Rutas y senderos</h1>
 
         <section class="filtros" aria-label="Filtros de rutas">
             <div class="filtros-grupo" role="group" aria-label="Filtrar por dificultad">
                 <span class="filtros-etiqueta">Dificultad</span>
-                <button type="button" class="filtro activo" data-dificultad="todas">Todas</button>
-                <button type="button" class="filtro" data-dificultad="baja">Baja</button>
-                <button type="button" class="filtro" data-dificultad="media">Media</button>
-                <button type="button" class="filtro" data-dificultad="alta">Alta</button>
+                <button type="button" class="filtro activo" aria-pressed="true" data-dificultad="todas">Todas</button>
+                <button type="button" class="filtro" aria-pressed="false" data-dificultad="baja">Baja</button>
+                <button type="button" class="filtro" aria-pressed="false" data-dificultad="media">Media</button>
+                <button type="button" class="filtro" aria-pressed="false" data-dificultad="alta">Alta</button>
             </div>
+            <span id="contador-rutas" aria-live="polite">5 rutas</span>
 
             <div class="filtros-grupo">
                 <label class="filtros-etiqueta" for="filtro-distancia">Distancia</label>
@@ -62,14 +57,14 @@
 
         <section class="rejilla" aria-label="Listado de rutas">
 
-            <article class="tarjeta tarjeta-ruta" data-dificultad="baja" data-distancia="4.5" data-lat="-38.7236" data-lon="-72.5883">
+            <article class="tarjeta tarjeta-ruta" data-id="1" data-dificultad="baja" data-distancia="4.5" data-lat="-38.7236" data-lon="-72.5883">
                 <div class="tarjeta-img">
                     <img src="../img/cerro-nielol.jpg" alt="Bosque nativo, mirador y postal desde el cerro ñielol">
                     <div class="tarjeta-etiquetas">
-                        <span class="etiqueta etiqueta-tipo">Temuco</span>
-                        <span class="etiqueta etiqueta-destacada">Apta para principiantes</span>
+                        <span class="etiqueta etiqueta-tipo">baja</span>
+                        <span class="etiqueta etiqueta-destacada">Accesible</span>
                     </div>
-                    <span class="etiqueta etiqueta-duracion">2 h</span>
+                    <span class="etiqueta etiqueta-duracion">4.5 km</span>
                 </div>
                 <div class="tarjeta-cuerpo">
                     <h2>Cerro Ñielol</h2>
@@ -101,17 +96,18 @@
                     <p class="aviso-seguridad">
                         <strong>Seguridad:</strong> usa calzado antideslizante, lleva agua, no salgas del sendero y evita visitarlo cuando no haya luz natural.
                     </p>
+                    <a class="boton ruta-ver" href="detalle-ruta.html?id=1">Ver Cerro Ñielol</a>
                 </div>
             </article>
 
-            <article class="tarjeta tarjeta-ruta" data-dificultad="media" data-distancia="12" data-lat="-39.1371" data-lon="-71.6591">
+            <article class="tarjeta tarjeta-ruta" data-id="2" data-dificultad="media" data-distancia="12" data-lat="-39.1371" data-lon="-71.6591">
                 <div class="tarjeta-img">
                     <img src="../img/llaima-volcano-642125.webp" alt="Volcán y bosque de la zona andina">
                     <div class="tarjeta-etiquetas">
-                        <span class="etiqueta etiqueta-tipo">Pucón</span>
-                        <span class="etiqueta etiqueta-oferta">Requiere planificación</span>
+                        <span class="etiqueta etiqueta-tipo">media</span>
+                        <span class="etiqueta etiqueta-destacada">Accesible</span>
                     </div>
-                    <span class="etiqueta etiqueta-duracion">5-6 h</span>
+                    <span class="etiqueta etiqueta-duracion">12 km</span>
                 </div>
                 <div class="tarjeta-cuerpo">
                     <h2>Parque Nacional Huerquehue</h2>
@@ -143,17 +139,18 @@
                     <p class="aviso-seguridad">
                         <strong>Seguridad:</strong> revisa el pronóstico, lleva abrigo y agua, registra tu ingreso y no te bañes en los lagos sin supervisión.
                     </p>
+                    <a class="boton ruta-ver" href="detalle-ruta.html?id=2">Ver Parque Nacional Huerquehue</a>
                 </div>
             </article>
 
-            <article class="tarjeta tarjeta-ruta" data-dificultad="alta" data-distancia="8" data-lat="-38.6551" data-lon="-71.6847">
+            <article class="tarjeta tarjeta-ruta" data-id="3" data-dificultad="alta" data-distancia="8" data-lat="-38.6551" data-lon="-71.6847">
                 <div class="tarjeta-img">
                     <img src="../img/familia-camping.jpg" alt="Bosque y camping en la precordillera">
                     <div class="tarjeta-etiquetas">
-                        <span class="etiqueta etiqueta-tipo">Conguillío</span>
-                        <span class="etiqueta etiqueta-oferta">Terreno volcánico</span>
+                        <span class="etiqueta etiqueta-tipo">alta</span>
+                        <span class="etiqueta etiqueta-destacada">Accesible</span>
                     </div>
-                    <span class="etiqueta etiqueta-duracion">5 h</span>
+                    <span class="etiqueta etiqueta-duracion">8 km</span>
                 </div>
                 <div class="tarjeta-cuerpo">
                     <h2>Parque Nacional Conguillío</h2>
@@ -185,17 +182,18 @@
                     <p class="aviso-seguridad">
                         <strong>Seguridad:</strong> el terreno es irregular y pedregoso. Se recomienda guía, protección solar, agua abundante y respetar los senderos demarcados.
                     </p>
+                    <a class="boton ruta-ver" href="detalle-ruta.html?id=3">Ver Parque Nacional Conguillío</a>
                 </div>
             </article>
 
-            <article class="tarjeta tarjeta-ruta" data-dificultad="alta" data-distancia="12" data-lat="-39.4210" data-lon="-71.9396">
+            <article class="tarjeta tarjeta-ruta" data-id="4" data-dificultad="alta" data-distancia="12" data-lat="-39.4210" data-lon="-71.9396">
                 <div class="tarjeta-img">
                     <img src="../img/volcan-villarrica-ascenso.jpg" alt="Personas haciendo cumbre en el volcán Villarrica">
                     <div class="tarjeta-etiquetas">
-                        <span class="etiqueta etiqueta-tipo">Villarrica</span>
-                        <span class="etiqueta etiqueta-oferta">Solo con guía</span>
+                        <span class="etiqueta etiqueta-tipo">alta</span>
+                        <span class="etiqueta etiqueta-oferta">No accesible</span>
                     </div>
-                    <span class="etiqueta etiqueta-duracion">8-10 h</span>
+                    <span class="etiqueta etiqueta-duracion">12 km</span>
                 </div>
                 <div class="tarjeta-cuerpo">
                     <h2>Volcán Villarrica</h2>
@@ -227,17 +225,18 @@
                     <p class="aviso-seguridad">
                         <strong>Seguridad:</strong> sube únicamente con guía certificado y equipo adecuado. Revisa la alerta volcánica de SERNAGEOMIN y suspende la salida con mal clima.
                     </p>
+                    <a class="boton ruta-ver" href="detalle-ruta.html?id=4">Ver Volcán Villarrica</a>
                 </div>
             </article>
 
-            <article class="tarjeta tarjeta-ruta" data-dificultad="alta" data-distancia="10.8" data-lat="-38.9833" data-lon="-71.5167">
+            <article class="tarjeta tarjeta-ruta" data-id="5" data-dificultad="alta" data-distancia="10.8" data-lat="-38.9833" data-lon="-71.5167">
                 <div class="tarjeta-img">
                     <img src="../img/nevados-sollipulli.jpg" alt="Glaciar dentro de la caldera de los Nevados de Sollipulli" loading="lazy">
                     <div class="tarjeta-etiquetas">
-                        <span class="etiqueta etiqueta-tipo">Melipeuco</span>
-                        <span class="etiqueta etiqueta-oferta">Alta montaña</span>
+                        <span class="etiqueta etiqueta-tipo">alta</span>
+                        <span class="etiqueta etiqueta-destacada">Accesible</span>
                     </div>
-                    <span class="etiqueta etiqueta-duracion">3,5 h de ida</span>
+                    <span class="etiqueta etiqueta-duracion">10.8 km</span>
                 </div>
                 <div class="tarjeta-cuerpo">
                     <h2>Nevados de Sollipulli</h2>
@@ -269,6 +268,7 @@
                         <strong>Seguridad:</strong> revisa el pronóstico y confirma las condiciones del sendero con CONAF antes de salir.
                     </p>
                     <small>Foto de <a href="https://commons.wikimedia.org/wiki/File:Glaciar_Crater_Nevados_de_Sollipulli.jpg">Pelayorc4</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small>
+                    <a class="boton ruta-ver" href="detalle-ruta.html?id=5">Ver Nevados de Sollipulli</a>
                 </div>
             </article>
 
@@ -280,16 +280,8 @@
             <nav class="pie-columna" aria-label="Redes sociales">
                 <h2>Contáctanos</h2>
                 <ul role="list">
-                    <li>
-                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
-                            <img src="../img/instagram.jpg" alt="Instagram" class="icono-red"> Instagram
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">
-                            <img src="../img/facebook.jpg" alt="Facebook" class="icono-red"> Facebook
-                        </a>
-                    </li>
+                    <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><img src="../img/instagram.jpg" alt="" class="icono-red"> Instagram</a></li>
+                    <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><img src="../img/facebook.jpg" alt="" class="icono-red"> Facebook</a></li>
                 </ul>
             </nav>
             <nav class="pie-columna" aria-label="Enlaces del sitio">
@@ -300,6 +292,7 @@
                     <li><a href="experiencias.html#familia">Familia</a></li>
                     <li><a href="experiencias.html#camping">Camping</a></li>
                     <li><a href="emprendimientos.html">Emprendimientos</a></li>
+                    <li><a href="administracion.html">Administración</a></li>
                 </ul>
             </nav>
         </div>
@@ -307,5 +300,6 @@
     </footer>
     <script src="../script/rutas.js"></script>
 
+    <script src="../script/site.js" defer></script>
 </body>
 </html>

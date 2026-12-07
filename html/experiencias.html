@@ -7,11 +7,11 @@
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body class="pagina-interna">
+    <a class="salto-contenido" href="#contenido-principal">Saltar al contenido</a>
     <header>
         <nav id="cont-nav" aria-label="Navegación principal">
             <a href="../index.html" id="logo-link"><img src="../img/logoecoruta.svg" alt="Logo EcoRuta Temuco" id="logo"></a>
-            <input type="checkbox" id="menu-toggle" aria-label="Mostrar menú de navegación" aria-controls="nav-lista">
-            <label for="menu-toggle" id="menu-boton" aria-hidden="true">&#9776; Menú</label>
+        <button type="button" id="menu-boton" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-lista"><span aria-hidden="true">☰</span></button>
             <ul id="nav-lista" role="list">
                 <li class="boton-nav"><a href="../index.html#inicio">Inicio</a></li>
                 <li class="boton-nav"><a href="rutas.html">Rutas</a></li>
@@ -25,7 +25,7 @@
         </nav>
     </header>
 
-    <main class="contenido">
+    <main id="contenido-principal" class="contenido" tabindex="-1">
         <section class="encabezado-pagina" aria-labelledby="titulo-experiencias">
             <span class="presentacion-lugar">La Araucanía, Chile</span>
             <h1 id="titulo-experiencias">Experiencias para descubrir</h1>
@@ -49,7 +49,7 @@
                     <p class="detalle-experiencia">Antes de visitar, revisa información oficial y las <a href="rutas.html">rutas disponibles</a>.</p>
                 </div>
             </article>
-            <article class="tarjeta tarjeta-experiencia">
+            <article class="tarjeta tarjeta-experiencia" id="canopy">
                 <div class="tarjeta-img"><img src="../img/experiencia-canopy.jpg" alt="Persona practicando canopy con casco y arnés" loading="lazy"><span class="tarjeta-etiquetas"><span class="etiqueta etiqueta-tipo">Aventura</span></span></div>
                 <div class="tarjeta-cuerpo">
                     <h2>Canopy</h2>
@@ -57,7 +57,7 @@
                     <p class="detalle-experiencia">Actividad sujeta a condiciones del lugar y del clima.</p>
                 </div>
             </article>
-            <article class="tarjeta tarjeta-experiencia">
+            <article class="tarjeta tarjeta-experiencia" id="rafting">
                 <div class="tarjeta-img"><img src="../img/experiencia-rafting.jpg" alt="Grupo practicando rafting en un río" loading="lazy"><span class="tarjeta-etiquetas"><span class="etiqueta etiqueta-tipo">Agua</span></span></div>
                 <div class="tarjeta-cuerpo">
                     <h2>Rafting</h2>
@@ -73,7 +73,7 @@
                     <p class="detalle-experiencia">Confirma acompañamiento, duración y cuidados de los animales con cada operador.</p>
                 </div>
             </article>
-            <article class="tarjeta tarjeta-experiencia">
+            <article class="tarjeta tarjeta-experiencia" id="paintball">
                 <div class="tarjeta-img"><img src="../img/experiencia-paintball.jpg" alt="Jugadores de paintball con máscaras de protección en un bosque" loading="lazy"><span class="tarjeta-etiquetas"><span class="etiqueta etiqueta-tipo">Grupos</span></span></div>
                 <div class="tarjeta-cuerpo">
                     <h2>Paintball</h2>
@@ -91,12 +91,29 @@
 
     </main>
 
-    <footer class="pie">
+    <footer id="contacto" class="pie">
         <div class="pie-contenedor">
-            <div class="pie-columna"><h2>EcoRuta Temuco</h2><p>Ideas para conocer La Araucanía y sus emprendimientos locales.</p></div>
-            <nav class="pie-columna" aria-label="Enlaces del sitio"><h2>Explora</h2><ul role="list"><li><a href="rutas.html">Rutas</a></li><li><a href="experiencias.html#familia">Familia</a></li><li><a href="experiencias.html#camping">Camping</a></li><li><a href="packs.html">Packs</a></li><li><a href="contacto.html">Contacto</a></li></ul></nav>
+            <nav class="pie-columna" aria-label="Redes sociales">
+                <h2>Contáctanos</h2>
+                <ul role="list">
+                    <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><img src="../img/instagram.jpg" alt="" class="icono-red"> Instagram</a></li>
+                    <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><img src="../img/facebook.jpg" alt="" class="icono-red"> Facebook</a></li>
+                </ul>
+            </nav>
+            <nav class="pie-columna" aria-label="Enlaces del sitio">
+                <h2>Explora</h2>
+                <ul role="list">
+                    <li><a href="rutas.html">Rutas</a></li>
+                    <li><a href="rutas.html">Senderos</a></li>
+                    <li><a href="experiencias.html#familia">Familia</a></li>
+                    <li><a href="experiencias.html#camping">Camping</a></li>
+                    <li><a href="emprendimientos.html">Emprendimientos</a></li>
+                    <li><a href="administracion.html">Administración</a></li>
+                </ul>
+            </nav>
         </div>
         <p class="copyright">EcoRuta Temuco</p>
     </footer>
+    <script src="../script/site.js" defer></script>
 </body>
 </html>

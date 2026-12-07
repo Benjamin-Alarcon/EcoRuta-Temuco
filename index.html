@@ -1,24 +1,23 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es-CL">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explora rutas, naturaleza y experiencias de La Araucanía con EcoRuta Temuco.">
     <title>EcoRuta Temuco</title>
+    <link rel="icon" type="image/svg+xml" href="img/logoecoruta.svg">
     <link rel="stylesheet" href="css/style.css">
+    <script src="script/clima.js" defer></script>
+    <script src="script/site.js" defer></script>
 </head>
-<body>
+<body class="pagina-interna">
+    <a class="salto-contenido" href="#contenido-principal">Saltar al contenido</a>
     <header>
         <nav id="cont-nav" aria-label="Navegación principal">
-            <a href="index.html" id="logo-link">
-                <img src="img/logoecoruta.svg" alt="Logo EcoRuta Temuco" id="logo">
-            </a>
-
-            <input type="checkbox" id="menu-toggle" aria-label="Mostrar menú de navegación" aria-controls="nav-lista">
-
-            <label for="menu-toggle" id="menu-boton" aria-hidden="true">&#9776; Menú</label>
-
+            <a href="index.html" id="logo-link"><img src="img/logoecoruta.svg" alt="Logo EcoRuta Temuco" id="logo"></a>
+            <button type="button" id="menu-boton" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-lista"><span aria-hidden="true">☰</span></button>
             <ul id="nav-lista" role="list">
-                <li class="boton-nav"><a href="#inicio" aria-current="page">Inicio</a></li>
+                <li class="boton-nav"><a href="#inicio">Inicio</a></li>
                 <li class="boton-nav"><a href="html/rutas.html">Rutas</a></li>
                 <li class="boton-nav"><a href="html/destinos.html">Destinos</a></li>
                 <li class="boton-nav"><a href="html/experiencias.html">Experiencias</a></li>
@@ -26,116 +25,37 @@
                 <li class="boton-nav"><a href="html/packs.html">Packs</a></li>
                 <li class="boton-nav"><a href="html/nosotros.html">Nosotros</a></li>
                 <li class="boton-nav"><a href="html/contacto.html">Contacto</a></li>
-                <li class="boton-nav"><a href="aplicacion/">Aplicación</a></li>
             </ul>
         </nav>
     </header>
-
-    <main class="contenido">
-
+    <main id="contenido-principal" class="contenido" tabindex="-1">
         <section id="inicio" class="portada" aria-labelledby="titulo-inicio">
-            <h1 id="titulo-inicio">Vive la Araucania<br>de una forma diferente</h1>
-            <p>Canopy, rafting, cabalgatas, paintball y más experiencias <br> en pucon, villarica, temuco y alrededores</p>
-            <a href="html/experiencias.html" class="boton">Explorar experiencias</a>
+            <h1 id="titulo-inicio"><span>Vive la Araucanía</span><span>de una forma diferente</span></h1>
+            <p>Canopy, rafting, cabalgatas, paintball y más experiencias en Pucón, Villarrica, Temuco y alrededores.</p>
+            <a href="#experiencias" class="boton">Ver todos los tours</a>
         </section>
-
-        <section class="datos" aria-label="EcoRuta en números">
-            <div class="caja">
-                <strong>4.800+</strong>
-                <span>Usuarios</span>
-            </div>
-            <div class="caja">
-                <strong>38</strong>
-                <span>Destinos activos</span>
-            </div>
-            <div class="caja">
-                <strong>12</strong>
-                <span>Guías certificados</span>
-            </div>
-            <div class="caja">
-                <strong>9,2</strong>
-                <span>Puntuación media</span>
-            </div>
-        </section>
-
-        <section id="experiencias" class="tours" aria-label="Tours destacados">
-            <article class="tarjeta">
-                <div class="tarjeta-img">
-                    <img src="img/images.jpg" alt="Camping junto a un lago">
-                    <div class="tarjeta-etiquetas">
-                        <span class="etiqueta etiqueta-tipo">Camping</span>
-                        <span class="etiqueta etiqueta-destacada">Popular</span>
-                    </div>
-                    <span class="etiqueta etiqueta-duracion">1-3 días</span>
-                </div>
-                <div class="tarjeta-texto">
-                    <h2><a href="html/experiencias.html#camping">Camping Los Lingues</a></h2>
-                    <p>Camping · 1-3 días</p>
-                </div>
+        <h2 id="titulo-destacados">Lugares destacados</h2>
+        <section id="experiencias" class="tours" aria-labelledby="titulo-destacados">
+            <article class="tarjeta" data-id="1" data-lat="-38.7236" data-lon="-72.5883">
+                <div class="tarjeta-img"><img src="img/cerro-nielol.jpg" alt="Bosque nativo y mirador del Cerro Ñielol" loading="lazy"><div class="tarjeta-etiquetas"><span class="etiqueta etiqueta-tipo">baja</span><span class="etiqueta etiqueta-destacada">Accesible</span></div><span class="etiqueta etiqueta-duracion">4.5 km</span></div>
+                <div class="tarjeta-texto"><h2>Cerro Ñielol</h2><p>baja · 4.5 km</p><section class="clima" aria-label="Clima en Cerro Ñielol"><h3>Clima en la ruta</h3><p class="clima-estado" role="status">Cargando clima…</p><dl class="clima-datos"><div><dt>Temperatura</dt><dd><strong class="clima-temperatura">--</strong></dd></div><div><dt>Viento</dt><dd><strong class="clima-viento">--</strong></dd></div><div><dt>Cielo</dt><dd><strong class="clima-cielo">--</strong></dd></div></dl><p class="clima-aviso" hidden></p><small>Datos de <a href="https://open-meteo.com/">Open-Meteo</a>.</small></section><a href="html/detalle-ruta.html?id=1">Ver Cerro Ñielol</a></div>
             </article>
-
-            <article class="tarjeta">
-                <div class="tarjeta-img">
-                    <img src="img/llaima-volcano-642125.webp" alt="Volcán rodeado de bosque">
-                    <div class="tarjeta-etiquetas">
-                        <span class="etiqueta etiqueta-tipo">Volcán</span>
-                    </div>
-                    <span class="etiqueta etiqueta-duracion">1 día</span>
-                </div>
-                <div class="tarjeta-texto">
-                    <h2><a href="html/experiencias.html#llaima">Volcán Llaima</a></h2>
-                    <p>Volcán · 1 día</p>
-                </div>
+            <article class="tarjeta" data-id="2" data-lat="-39.1371" data-lon="-71.6591">
+                <div class="tarjeta-img"><img src="img/llaima-volcano-642125.webp" alt="Volcán y bosque de la zona andina" loading="lazy"><div class="tarjeta-etiquetas"><span class="etiqueta etiqueta-tipo">media</span><span class="etiqueta etiqueta-destacada">Accesible</span></div><span class="etiqueta etiqueta-duracion">12 km</span></div>
+                <div class="tarjeta-texto"><h2>Parque Nacional Huerquehue</h2><p>media · 12 km</p><section class="clima" aria-label="Clima en Parque Nacional Huerquehue"><h3>Clima en la ruta</h3><p class="clima-estado" role="status">Cargando clima…</p><dl class="clima-datos"><div><dt>Temperatura</dt><dd><strong class="clima-temperatura">--</strong></dd></div><div><dt>Viento</dt><dd><strong class="clima-viento">--</strong></dd></div><div><dt>Cielo</dt><dd><strong class="clima-cielo">--</strong></dd></div></dl><p class="clima-aviso" hidden></p><small>Datos de <a href="https://open-meteo.com/">Open-Meteo</a>.</small></section><a href="html/detalle-ruta.html?id=2">Ver Parque Nacional Huerquehue</a></div>
+            </article>
+            <article class="tarjeta" data-id="3" data-lat="-38.6551" data-lon="-71.6847">
+                <div class="tarjeta-img"><img src="img/familia-camping.jpg" alt="Bosque y camping en la precordillera" loading="lazy"><div class="tarjeta-etiquetas"><span class="etiqueta etiqueta-tipo">alta</span><span class="etiqueta etiqueta-destacada">Accesible</span></div><span class="etiqueta etiqueta-duracion">8 km</span></div>
+                <div class="tarjeta-texto"><h2>Parque Nacional Conguillío</h2><p>alta · 8 km</p><section class="clima" aria-label="Clima en Parque Nacional Conguillío"><h3>Clima en la ruta</h3><p class="clima-estado" role="status">Cargando clima…</p><dl class="clima-datos"><div><dt>Temperatura</dt><dd><strong class="clima-temperatura">--</strong></dd></div><div><dt>Viento</dt><dd><strong class="clima-viento">--</strong></dd></div><div><dt>Cielo</dt><dd><strong class="clima-cielo">--</strong></dd></div></dl><p class="clima-aviso" hidden></p><small>Datos de <a href="https://open-meteo.com/">Open-Meteo</a>.</small></section><a href="html/detalle-ruta.html?id=3">Ver Parque Nacional Conguillío</a></div>
             </article>
         </section>
-
-        <aside class="lateral" aria-labelledby="titulo-explorador">
-            <h2 id="titulo-explorador">Explorador</h2>
-            <ul class="menu-explorar" role="list">
-                <li><a href="#">Hoteles</a></li>
-                <li><a href="#">Restaurantes</a></li>
-                <li><a href="#">Guías</a></li>
-                <li><a href="#">Temuco</a></li>
-                <li><a href="html/rutas.html">Rutas</a></li>
-            </ul>
-
-            <section id="packs" class="promo" aria-labelledby="packs-titulo">
-                <h3 id="packs-titulo">Ideas para grupos y familias</h3>
-                <p>Combina actividades de La Araucanía y arma un recorrido a tu ritmo.</p>
-                <a href="html/packs.html" class="boton">Explorar packs</a>
-            </section>
-        </aside>
+        <p><a class="boton" href="html/rutas.html">Ver todas las rutas</a></p>
     </main>
-
     <footer id="contacto" class="pie">
         <div class="pie-contenedor">
-            <nav class="pie-columna" aria-label="Redes sociales">
-                <h2>Contáctanos</h2>
-                <ul role="list">
-                    <li>
-                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
-                            <img src="img/instagram.jpg" alt="Instagram" class="icono-red"> Instagram
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">
-                            <img src="img/facebook.jpg" alt="Facebook" class="icono-red"> Facebook
-                        </a>
-                    </li>
-                </ul>
-            </nav>
-            <nav class="pie-columna" aria-label="Enlaces del sitio">
-                <h2>Explora</h2>
-                <ul role="list">
-                    <li><a href="html/rutas.html">Rutas</a></li>
-                    <li><a href="html/rutas.html">Senderos</a></li>
-                    <li><a href="html/experiencias.html#familia">Familia</a></li>
-                    <li><a href="html/experiencias.html#camping">Camping</a></li>
-                    <li><a href="html/emprendimientos.html">Emprendimientos</a></li>
-                </ul>
-            </nav>
-        </div>
-        <p class="copyright">EcoRuta Temuco</p>
+            <nav class="pie-columna" aria-label="Redes sociales"><h2>Contáctanos</h2><ul role="list"><li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><img src="img/instagram.jpg" alt="" class="icono-red"> Instagram</a></li><li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><img src="img/facebook.jpg" alt="" class="icono-red"> Facebook</a></li></ul></nav>
+            <nav class="pie-columna" aria-label="Enlaces del sitio"><h2>Explora</h2><ul role="list"><li><a href="html/rutas.html">Rutas</a></li><li><a href="html/rutas.html">Senderos</a></li><li><a href="html/experiencias.html#familia">Familia</a></li><li><a href="html/experiencias.html#camping">Camping</a></li><li><a href="html/emprendimientos.html">Emprendimientos</a></li><li><a href="html/administracion.html">Administración</a></li></ul></nav>
+        </div><p class="copyright">EcoRuta Temuco</p>
     </footer>
 </body>
 </html>

@@ -116,6 +116,7 @@ body{
     color: #ffffff;
     font-weight: 700;
     text-decoration: none;
+    border: none;
     border-radius: 24px;
     box-shadow: 0 4px 10px rgba(18, 40, 24, 0.3);
     transition: box-shadow 0.2s, transform 0.2s, background-color 0.2s;
@@ -1113,6 +1114,7 @@ body{
 }
 
 .emprendimiento-admin {
+  background-color: white;
   padding: 12px 14px;
   border: 1px solid #e3e8e3;
   border-radius: 10px;
@@ -1127,8 +1129,8 @@ body{
   padding: 4px 10px;
   border: 1.5px solid #a3261b;
   border-radius: 16px;
-  background: #ffffff;
-  color: #a3261b;
+  background: #bb1414;
+  color: white;
   font-weight: 700;
   cursor: pointer;
 }
@@ -1166,6 +1168,7 @@ body{
   background: #176b2c;
   color: #ffffff;
   cursor: pointer;
+  border: none;
 }
 
 .formulario .boton:hover:not(:disabled) {

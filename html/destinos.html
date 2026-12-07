@@ -5,17 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Destinos y Tarifas | EcoRuta Temuco</title>
     <link rel="stylesheet" href="../css/style.css">
+    <script src="../script/destinos.js" defer></script>
 </head>
 <body class="pagina-interna">
+    <a class="salto-contenido" href="#contenido-principal">Saltar al contenido</a>
     <header>
         <nav id="cont-nav" aria-label="Navegación principal">
             <a href="../index.html" id="logo-link">
                 <img src="../img/logoecoruta.svg" alt="Logo EcoRuta Temuco" id="logo">
             </a>
-
-            <input type="checkbox" id="menu-toggle" aria-label="Mostrar men&#250; de navegaci&#243;n" aria-controls="nav-lista">
-
-            <label for="menu-toggle" id="menu-boton" aria-hidden="true">&#9776; Men&#250;</label>
+        <button type="button" id="menu-boton" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-lista"><span aria-hidden="true">☰</span></button>
 
             <ul id="nav-lista" role="list">
                 <li class="boton-nav"><a href="../index.html#inicio">Inicio</a></li>
@@ -30,106 +29,26 @@
         </nav>
     </header>
 
-    <main class="contenido">
-        <section class="encabezado-pagina" aria-labelledby="titulo-destinos">
-            <span class="presentacion-lugar">La Araucanía, Chile</span>
-            <h1 id="titulo-destinos">Destinos y tarifas</h1>
-            <p>Precios de referencia, formas de acceso y datos de seguridad para planificar tu visita a los principales atractivos de la región.</p>
+    <main id="contenido-principal" class="contenido" tabindex="-1">
+        <h1>Destinos</h1>
+        <p>Explora los lugares de La Araucanía y consulta su ubicación en el mapa de OpenStreetMap.</p>
+        <section aria-labelledby="titulo-osm">
+            <h2 id="titulo-osm">Lugares en OpenStreetMap</h2>
+            <div class="busqueda-destino">
+                <label for="destino-osm">Elige un destino público de EcoRuta</label>
+                <select id="destino-osm">
+                    <option>Cerro Ñielol</option>
+                    <option>Parque Nacional Huerquehue</option>
+                    <option>Parque Nacional Conguillío</option>
+                    <option>Volcán Villarrica</option>
+                    <option>Nevados de Sollipulli</option>
+                </select>
+                <button class="boton" id="buscar-destino" type="button">Buscar ubicación</button>
+            </div>
+            <p id="estado-destinos" class="estado" role="status" aria-live="polite"></p>
+            <div id="resultados-destinos" class="puntos-osm" aria-live="polite"></div>
+            <p id="atribucion-osm" class="puntos-osm-atribucion" hidden>Datos © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>, disponibles bajo licencia ODbL.</p>
         </section>
-
-        <section class="rejilla" aria-label="Listado de destinos">
-
-            <article class="tarjeta tarjeta-destino">
-                <div class="tarjeta-img">
-                    <img src="../img/images.jpg" alt="Lago y playa en la zona lacustre">
-                    <div class="tarjeta-etiquetas">
-                        <span class="etiqueta etiqueta-tipo">Pucón</span>
-                        <span class="etiqueta etiqueta-destacada">Acceso gratuito</span>
-                    </div>
-                </div>
-                <div class="tarjeta-cuerpo">
-                    <h2>Playa Grande de Pucón</h2>
-                    <p>Playa urbana sobre el lago Villarrica, con servicios, gastronomía y actividades náuticas durante la temporada estival.</p>
-                    <dl class="ficha">
-                        <div><dt>Precio:</dt> <dd>acceso público gratuito; estacionamientos y servicios tienen costo</dd></div>
-                        <div><dt>Acceso:</dt> <dd>ruta CH-199, a unos 80 km de Temuco</dd></div>
-                        <div><dt>Mejor época:</dt> <dd>diciembre a marzo</dd></div>
-                    </dl>
-                    <p class="aviso-seguridad">
-                        <strong>Seguridad:</strong> báñate solo en zonas habilitadas, respeta las banderas y no ingreses al lago cuando haya viento o marejadas.
-                    </p>
-                </div>
-            </article>
-
-            <article class="tarjeta tarjeta-destino">
-                <div class="tarjeta-img">
-                    <img src="../img/conguillio-national-park.jpg" alt="Bosque de arboles nativo, lago y volcan de fondo">
-                    <div class="tarjeta-etiquetas">
-                        <span class="etiqueta etiqueta-tipo">Conguillío</span>
-                        <span class="etiqueta etiqueta-destacada">Parque Nacional</span>
-                    </div>
-                </div>
-                <div class="tarjeta-cuerpo">
-                    <h2>Parque Nacional Conguillío</h2>
-                    <p>Bosques de araucaria, escoriales volcánicos y vistas al volcán Llaima. Cuenta con senderos y zonas de camping.</p>
-                    <dl class="ficha">
-                        <div><dt>Precio:</dt> <dd>adulto nacional desde $4.000; extranjero desde $8.000; niños desde $1.500 (tarifas referenciales CONAF)</dd></div>
-                        <div><dt>Acceso:</dt> <dd>ruta S-51, a unos 120 km de Temuco</dd></div>
-                        <div><dt>Recomendación:</dt> <dd>vehículo alto y estanque lleno</dd></div>
-                    </dl>
-                    <p class="aviso-seguridad">
-                        <strong>Seguridad:</strong> los caminos son de ripio. Respeta la velocidad, no alimentes a la fauna y revisa el estado de los senderos en CONAF.
-                    </p>
-                </div>
-            </article>
-
-            <article class="tarjeta tarjeta-destino">
-                <div class="tarjeta-img">
-                    <img src="../img/termas-del-huife.jpg" alt="Vista de las termas y personas difrutando de piscinas temperadas">
-                    <div class="tarjeta-etiquetas">
-                        <span class="etiqueta etiqueta-tipo">Pucón</span>
-                        <span class="etiqueta etiqueta-oferta">Reserva previa</span>
-                    </div>
-                </div>
-                <div class="tarjeta-cuerpo">
-                    <h2>Termas de Huife</h2>
-                    <p>Piscinas termales naturales rodeadas de bosque, a pocos kilómetros de Pucón. Ofrece servicios de alimentación y descanso.</p>
-                    <dl class="ficha">
-                        <div><dt>Precio:</dt> <dd>entradas referenciales desde $15.000 por adulto; confirma tarifas vigentes</dd></div>
-                        <div><dt>Acceso:</dt> <dd>camino a Huife, a unos 34 km de Pucón</dd></div>
-                        <div><dt>Mejor época:</dt> <dd>todo el año</dd></div>
-                    </dl>
-                    <p class="aviso-seguridad">
-                        <strong>Seguridad:</strong> respeta los horarios y las indicaciones del recinto. Mantente hidratado y no ingreses a las termas bajo los efectos del alcohol.
-                    </p>
-                </div>
-            </article>
-
-            <article class="tarjeta tarjeta-destino">
-                <div class="tarjeta-img">
-                    <img src="../img/mapa-araucania.png" alt="Mapa de La Araucanía">
-                    <div class="tarjeta-etiquetas">
-                        <span class="etiqueta etiqueta-tipo">Temuco</span>
-                        <span class="etiqueta etiqueta-destacada">Entrada liberada</span>
-                    </div>
-                </div>
-                <div class="tarjeta-cuerpo">
-                    <h2>Museo Regional de La Araucanía</h2>
-                    <p>Espacio de conservación y difusión del patrimonio cultural y arqueológico de la región, con muestras sobre el pueblo mapuche.</p>
-                    <dl class="ficha">
-                        <div><dt>Precio:</dt> <dd>entrada liberada; confirma horarios de atención</dd></div>
-                        <div><dt>Acceso:</dt> <dd>Av. Alemania 84, Temuco</dd></div>
-                        <div><dt>Recomendación:</dt> <dd>visita en horario diurno</dd></div>
-                    </dl>
-                    <p class="aviso-seguridad">
-                        <strong>Seguridad:</strong> recorrido urbano. Usa estacionamientos habilitados y mantén tus pertenencias a la vista en el centro de Temuco.
-                    </p>
-                </div>
-            </article>
-
-        </section>
-
-        <p class="nota-tarifas">Las tarifas son referenciales y pueden cambiar sin aviso. Verifica precios y horarios en los sitios oficiales de CONAF, los recintos y las agencias antes de viajar.</p>
     </main>
 
     <footer id="contacto" class="pie">
@@ -137,16 +56,8 @@
             <nav class="pie-columna" aria-label="Redes sociales">
                 <h2>Contáctanos</h2>
                 <ul role="list">
-                    <li>
-                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
-                            <img src="../img/instagram.jpg" alt="Instagram" class="icono-red"> Instagram
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">
-                            <img src="../img/facebook.jpg" alt="Facebook" class="icono-red"> Facebook
-                        </a>
-                    </li>
+                    <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><img src="../img/instagram.jpg" alt="" class="icono-red"> Instagram</a></li>
+                    <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><img src="../img/facebook.jpg" alt="" class="icono-red"> Facebook</a></li>
                 </ul>
             </nav>
             <nav class="pie-columna" aria-label="Enlaces del sitio">
@@ -157,10 +68,12 @@
                     <li><a href="experiencias.html#familia">Familia</a></li>
                     <li><a href="experiencias.html#camping">Camping</a></li>
                     <li><a href="emprendimientos.html">Emprendimientos</a></li>
+                    <li><a href="administracion.html">Administración</a></li>
                 </ul>
             </nav>
         </div>
         <p class="copyright">EcoRuta Temuco</p>
     </footer>
+    <script src="../script/site.js" defer></script>
 </body>
 </html>

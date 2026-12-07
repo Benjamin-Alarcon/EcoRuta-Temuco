@@ -6,16 +6,14 @@
     <title>Nosotros | EcoRuta Temuco</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
-<body class="pagina-nosotros">
+<body class="pagina-interna">
+    <a class="salto-contenido" href="#contenido-principal">Saltar al contenido</a>
     <header>
         <nav id="cont-nav" aria-label="Navegación principal">
             <a href="../index.html" id="logo-link">
                 <img src="../img/logoecoruta.svg" alt="Logo EcoRuta Temuco" id="logo">
             </a>
-
-            <input type="checkbox" id="menu-toggle" aria-label="Mostrar men&#250; de navegaci&#243;n" aria-controls="nav-lista">
-
-            <label for="menu-toggle" id="menu-boton" aria-hidden="true">&#9776; Men&#250;</label>
+        <button type="button" id="menu-boton" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-lista"><span aria-hidden="true">☰</span></button>
 
             <ul id="nav-lista" role="list">
                 <li class="boton-nav"><a href="../index.html#inicio">Inicio</a></li>
@@ -30,59 +28,23 @@
         </nav>
     </header>
 
-    <main class="contenido">
-        <div class="ventana-paisaje" aria-hidden="true"></div>
-
-        <section class="presentacion presentacion-unificada" aria-labelledby="titulo-nosotros">
-            <div class="presentacion-contenido">
-                <span class="presentacion-lugar">La Araucanía, Chile</span>
-                <h1 id="titulo-nosotros">¿Quiénes somos?</h1>
-                <p>Somos una plataforma de turismo que conecta a viajeros con agencias y emprendimientos de La Araucanía.</p>
-                <p class="presentacion-resumen">Trabajamos con agencias y emprendimientos locales en Pucón, Villarrica, Temuco y alrededores.</p>
-                <a href="experiencias.html" class="boton">Explorar experiencias</a>
-            </div>
+    <main id="contenido-principal" class="contenido contenido-nosotros" tabindex="-1">
+        <section class="encabezado-pagina" aria-labelledby="titulo-nosotros">
+            <span class="presentacion-lugar">EcoRuta Temuco</span>
+            <h1 id="titulo-nosotros">Nosotros</h1>
+            <p>Somos un equipo dedicado a mostrar los caminos, la cultura y los emprendimientos de La Araucanía. Escríbenos y te responderemos.</p>
         </section>
-
-        <article class="fila">
-            <div class="fila-texto">
-                <h2>Misión</h2>
-                <p>Ayudamos tanto a agencias de turismo interesadas en encontrar clientela, 
-                como a los mismos clientes buscando diferentes áreas de turismo dentro de la zona.
-                </p>
-            </div>
-            <figure class="fila-imagen">
-                <img src="../img/mision-nosotros.jpg" alt="Manos juntas de diferentes personas">
-                <figcaption>Unir personas y experiencias</figcaption>
-            </figure>
-        </article>
-
-        <article class="fila">
-            <div class="fila-texto">
-                <h2>Visión</h2>
-                <p>Ser una plataforma unificadora donde turistas de todo tipo y nacionalidades encuentren un lugar único para planificar y gestionar su 
-                próximo viaje dentro de la novena región de La Araucanía de manera sencilla y confiable.</p>
-            </div>
-            <figure class="fila-imagen">
-                <img src="../img/mapa-araucania.png" alt="mapa de Chile">
-                <figcaption>Unidos por Chile y la Región</figcaption>
-            </figure>
-        </article>
-
-        <article class="fila">
-            <div class="fila-texto">
-                <h2>Valores</h2>
-                <p>Solidaridad y respeto con el medio ambiente y los usuarios tanto turistas como emprendedores</p>
-            </div>
-            <figure class="fila-imagen">
-                <img src="../img/familia-camping.jpg" alt="camping familiar en el bosque">
-                <figcaption>Siempre cuidar la naturaleza al viajar</figcaption>
-            </figure>
-        </article>
-
-        <section class="mensaje">
-            <h2>¿Quieres saber más del proyecto?</h2>
-            <p>Conoce el estado del canal de contacto y prepara tu consulta.</p>
-            <a href="contacto.html" class="boton">Ir a Contacto</a>
+        <section class="fila" aria-labelledby="mision">
+            <div class="fila-texto"><h2 id="mision">Misión</h2><p>Ayudamos tanto a agencias de turismo interesadas en encontrar clientela, como a los mismos clientes buscando diferentes áreas de turismo dentro de la zona.</p></div>
+            <figure class="fila-imagen"><img src="../img/mision-nosotros.jpg" alt="Manos juntas de diferentes personas" loading="lazy"><figcaption>Unir personas y experiencias</figcaption></figure>
+        </section>
+        <section class="fila" aria-labelledby="vision">
+            <div class="fila-texto"><h2 id="vision">Visión</h2><p>Ser una plataforma unificadora donde turistas de todo tipo y nacionalidades encuentren un lugar único para planificar y gestionar su próximo viaje dentro de la novena región de La Araucanía de manera sencilla y confiable.</p></div>
+            <figure class="fila-imagen"><img src="../img/mapa-araucania.png" alt="Mapa de Chile" loading="lazy"><figcaption>Unidos por Chile y la Región</figcaption></figure>
+        </section>
+        <section class="fila" aria-labelledby="valores">
+            <div class="fila-texto"><h2 id="valores">Valores</h2><p>Solidaridad y respeto con el medio ambiente y los usuarios, tanto turistas como emprendedores.</p></div>
+            <figure class="fila-imagen"><img src="../img/familia-camping.jpg" alt="Camping familiar en el bosque" loading="lazy"><figcaption>Siempre cuidar la naturaleza al viajar</figcaption></figure>
         </section>
     </main>
 
@@ -91,16 +53,8 @@
             <nav class="pie-columna" aria-label="Redes sociales">
                 <h2>Contáctanos</h2>
                 <ul role="list">
-                    <li>
-                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
-                            <img src="../img/instagram.jpg" alt="Instagram" class="icono-red"> Instagram
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">
-                            <img src="../img/facebook.jpg" alt="Facebook" class="icono-red"> Facebook
-                        </a>
-                    </li>
+                    <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><img src="../img/instagram.jpg" alt="" class="icono-red"> Instagram</a></li>
+                    <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><img src="../img/facebook.jpg" alt="" class="icono-red"> Facebook</a></li>
                 </ul>
             </nav>
             <nav class="pie-columna" aria-label="Enlaces del sitio">
@@ -111,10 +65,12 @@
                     <li><a href="experiencias.html#familia">Familia</a></li>
                     <li><a href="experiencias.html#camping">Camping</a></li>
                     <li><a href="emprendimientos.html">Emprendimientos</a></li>
+                    <li><a href="administracion.html">Administración</a></li>
                 </ul>
             </nav>
         </div>
         <p class="copyright">EcoRuta Temuco</p>
     </footer>
+    <script src="../script/site.js" defer></script>
 </body>
 </html>
