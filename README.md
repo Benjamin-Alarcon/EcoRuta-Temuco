@@ -4,14 +4,15 @@ EcoRuta Temuco / Waylabs
 
 ## Integrantes y roles (Sprint actual)
 
-| Nombre | Rol ágil |
-|---|---|
-| Lucas Villegas | Developer |
-| Elias Cayuqueo | Developer |
-| Piero Soto | Product Owner |
-| Benjamín Alarcón | Scrum Master |
-| Nicolás Calderón | QA/Tester |
-| Lucas Martinez | Developer |
+| Nombre           | Rol ágil      |
+| ---------------- | ------------- |
+| Lucas Martinez   | Scrum Master  |
+| Nicolás Calderón | Product Owner |
+| Benjamín Alarcón | QA/Tester     |
+| Lucas Villegas   | Developer     |
+| Elias Cayuqueo   | Developer     |
+| Piero Soto       | Developer     |
+
 ## Descripción breve
 
 > Sitio Web adaptado para dispositivos moviles y sobremesa con el fin de ayudar a los turistas en su visita a la Región de La Araucania, ofreciendo rutas, puntos de interes, actividades al aire libre y dando a conocer emprendimientos sustentables por la IX Región.
@@ -51,7 +52,7 @@ También puede usarse `npm ci` en lugar de `npm install` si se respeta el lockfi
 ## Estado del proyecto
 
 - Sprint actual: Sprint 3 (Laboratorio 06 · integración de la aplicación con la API propia)
-- Última actualización: 23/11/2026
+- Última actualización: 7/12/2026
 
 ## Tablero Kanban
 
@@ -90,7 +91,6 @@ relativas respetan el nombre exacto de cada archivo existente.
 
 https://benjamin-alarcon.github.io/EcoRuta-Temuco/
 
-
 ## Contrato de API
 
 La API propia se levanta desde `app` con el script `api` definido en `app/package.json`
@@ -110,16 +110,16 @@ modifican `app/db.json`, así que conviene respaldar ese archivo antes de probar
 
 #### `rutas`
 
-| Campo | Tipo | Notas |
-|---|---|---|
-| `id` | number | Lo genera el servidor. |
-| `nombre` | string | Obligatorio. |
-| `imagen` | string | Obligatorio. Ruta relativa al sitio estático, con prefijo `img/`. |
-| `alt` | string | Obligatorio. Texto alternativo de la imagen. |
-| `distanciaKm` | number | Obligatorio, mayor que 0. |
-| `dificultad` | string | Obligatorio: `baja`, `media` o `alta`. |
-| `accesible` | boolean | Obligatorio. |
-| `descripcion` | string | Opcional. |
+| Campo         | Tipo    | Notas                                                             |
+| ------------- | ------- | ----------------------------------------------------------------- |
+| `id`          | number  | Lo genera el servidor.                                            |
+| `nombre`      | string  | Obligatorio.                                                      |
+| `imagen`      | string  | Obligatorio. Ruta relativa al sitio estático, con prefijo `img/`. |
+| `alt`         | string  | Obligatorio. Texto alternativo de la imagen.                      |
+| `distanciaKm` | number  | Obligatorio, mayor que 0.                                         |
+| `dificultad`  | string  | Obligatorio: `baja`, `media` o `alta`.                            |
+| `accesible`   | boolean | Obligatorio.                                                      |
+| `descripcion` | string  | Opcional.                                                         |
 
 Ejemplo:
 
@@ -138,13 +138,13 @@ Ejemplo:
 
 #### `emprendimientos`
 
-| Campo | Tipo | Notas |
-|---|---|---|
-| `id` | number | Lo genera el servidor. |
-| `nombre` | string | Obligatorio. |
-| `correo` | string | Obligatorio. |
-| `descripcion` | string | Obligatorio. |
-| `numero` | number | Obligatorio. |
+| Campo          | Tipo   | Notas                                                                       |
+| -------------- | ------ | --------------------------------------------------------------------------- |
+| `id`           | number | Lo genera el servidor.                                                      |
+| `nombre`       | string | Obligatorio.                                                                |
+| `correo`       | string | Obligatorio.                                                                |
+| `descripcion`  | string | Obligatorio.                                                                |
+| `numero`       | number | Obligatorio.                                                                |
 | `solicitudKey` | string | Opcional. Clave única de la solicitud que originó una publicación aprobada. |
 
 Ejemplo:
@@ -163,14 +163,14 @@ Al crear un emprendimiento, el frontend envía `nombre`, `correo`, `descripcion`
 
 #### `mensajes`
 
-| Campo | Tipo | Notas |
-|---|---|---|
-| `id` | number | Lo genera el servidor. |
-| `nombre` | string | Obligatorio. |
-| `correo` | string | Obligatorio. |
-| `asunto` | string | Obligatorio. |
-| `contenido` | string | Obligatorio. |
-| `fecha` | string | Fecha y hora en formato ISO 8601; la genera el frontend. |
+| Campo       | Tipo   | Notas                                                    |
+| ----------- | ------ | -------------------------------------------------------- |
+| `id`        | number | Lo genera el servidor.                                   |
+| `nombre`    | string | Obligatorio.                                             |
+| `correo`    | string | Obligatorio.                                             |
+| `asunto`    | string | Obligatorio.                                             |
+| `contenido` | string | Obligatorio.                                             |
+| `fecha`     | string | Fecha y hora en formato ISO 8601; la genera el frontend. |
 
 Ejemplo:
 
@@ -191,32 +191,32 @@ Al crear un mensaje, el frontend envía `nombre`, `correo`, `asunto`, `contenido
 
 Las propuestas recibidas desde el formulario de `/nosotros` quedan pendientes en esta colección. No aparecen en el catálogo público hasta que se aprueban desde `/administracion`.
 
-| Campo | Tipo | Notas |
-|---|---|---|
-| `id` | number | Lo genera el servidor. |
-| `nombre` | string | Nombre del emprendimiento o responsable. |
-| `correo` | string | Correo de contacto. |
-| `descripcion` | string | Descripción del emprendimiento. |
-| `numero` | string | Teléfono de contacto; se conserva como texto. |
-| `fecha` | string | Fecha y hora ISO 8601; la genera el frontend. |
+| Campo         | Tipo   | Notas                                         |
+| ------------- | ------ | --------------------------------------------- |
+| `id`          | number | Lo genera el servidor.                        |
+| `nombre`      | string | Nombre del emprendimiento o responsable.      |
+| `correo`      | string | Correo de contacto.                           |
+| `descripcion` | string | Descripción del emprendimiento.               |
+| `numero`      | string | Teléfono de contacto; se conserva como texto. |
+| `fecha`       | string | Fecha y hora ISO 8601; la genera el frontend. |
 
 Cada propuesta recibe una `solicitudKey` única al enviarse. Al aprobar, Administración comprueba si ya existe un emprendimiento con esa clave; si no existe, publica la propuesta y registra el vínculo. Luego elimina la solicitud pendiente. Si el borrado falla y se reintenta, el vínculo evita crear un duplicado sin confundir solicitudes distintas que tengan el mismo `id` generado por json-server. Las solicitudes antiguas sin clave reciben una antes de procesarse. Rechazar elimina la solicitud sin publicarla.
 
 ### Endpoints de la API propia
 
-| Método | Endpoint | Envía el frontend | Responde la API | Código | Vista o componente |
-|---|---|---|---|---|---|
-| GET | `/rutas` | Nada | Arreglo de rutas | 200 | `Inicio.jsx`, `Rutas.jsx` |
-| GET | `/rutas/:id` | Nada | Una ruta | 200 o 404 | `DetalleRuta.jsx` |
-| GET | `/emprendimientos` | Nada | Arreglo de emprendimientos | 200 | `Emprendimientos.jsx`, `GestionEmprendimientos.jsx` |
-| POST | `/emprendimientos` | `nombre`, `correo`, `descripcion`, `numero` y opcionalmente `solicitudKey` | Emprendimiento creado con su `id` | 201 | `FormularioEmprendimiento.jsx`, `SolicitudesEmprendimiento.jsx` |
-| DELETE | `/emprendimientos/:id` | Nada | `{}` | 200 o 404 | `GestionEmprendimientos.jsx` |
-| GET | `/mensajes` | Nada | Arreglo de mensajes | 200 | `ListaMensajes.jsx` en Administración |
-| POST | `/mensajes` | `nombre`, `correo`, `asunto`, `contenido`, `fecha` | Mensaje creado con su `id` | 201 | `Nosotros.jsx` |
-| GET | `/solicitudesEmprendimiento` | Nada | Arreglo de solicitudes | 200 | `SolicitudesEmprendimiento.jsx` |
-| POST | `/solicitudesEmprendimiento` | `nombre`, `correo`, `descripcion`, `numero`, `solicitudKey`, `fecha` | Solicitud creada con su `id` | 201 | `Nosotros.jsx` |
-| PATCH | `/solicitudesEmprendimiento/:id` | `solicitudKey` | Solicitud actualizada | 200 | `SolicitudesEmprendimiento.jsx` (solicitudes antiguas) |
-| DELETE | `/solicitudesEmprendimiento/:id` | Nada | `{}` | 200 o 404 | `SolicitudesEmprendimiento.jsx` |
+| Método | Endpoint                         | Envía el frontend                                                          | Responde la API                   | Código    | Vista o componente                                              |
+| ------ | -------------------------------- | -------------------------------------------------------------------------- | --------------------------------- | --------- | --------------------------------------------------------------- |
+| GET    | `/rutas`                         | Nada                                                                       | Arreglo de rutas                  | 200       | `Inicio.jsx`, `Rutas.jsx`                                       |
+| GET    | `/rutas/:id`                     | Nada                                                                       | Una ruta                          | 200 o 404 | `DetalleRuta.jsx`                                               |
+| GET    | `/emprendimientos`               | Nada                                                                       | Arreglo de emprendimientos        | 200       | `Emprendimientos.jsx`, `GestionEmprendimientos.jsx`             |
+| POST   | `/emprendimientos`               | `nombre`, `correo`, `descripcion`, `numero` y opcionalmente `solicitudKey` | Emprendimiento creado con su `id` | 201       | `FormularioEmprendimiento.jsx`, `SolicitudesEmprendimiento.jsx` |
+| DELETE | `/emprendimientos/:id`           | Nada                                                                       | `{}`                              | 200 o 404 | `GestionEmprendimientos.jsx`                                    |
+| GET    | `/mensajes`                      | Nada                                                                       | Arreglo de mensajes               | 200       | `ListaMensajes.jsx` en Administración                           |
+| POST   | `/mensajes`                      | `nombre`, `correo`, `asunto`, `contenido`, `fecha`                         | Mensaje creado con su `id`        | 201       | `Nosotros.jsx`                                                  |
+| GET    | `/solicitudesEmprendimiento`     | Nada                                                                       | Arreglo de solicitudes            | 200       | `SolicitudesEmprendimiento.jsx`                                 |
+| POST   | `/solicitudesEmprendimiento`     | `nombre`, `correo`, `descripcion`, `numero`, `solicitudKey`, `fecha`       | Solicitud creada con su `id`      | 201       | `Nosotros.jsx`                                                  |
+| PATCH  | `/solicitudesEmprendimiento/:id` | `solicitudKey`                                                             | Solicitud actualizada             | 200       | `SolicitudesEmprendimiento.jsx` (solicitudes antiguas)          |
+| DELETE | `/solicitudesEmprendimiento/:id` | Nada                                                                       | `{}`                              | 200 o 404 | `SolicitudesEmprendimiento.jsx`                                 |
 
 Las lecturas usan `fetch` dentro de `useEffect` con `API_URL`. No se implementó
 `DELETE /mensajes` porque el contrato no lo define. Tampoco se usan los recursos
@@ -259,17 +259,19 @@ El proyecto consulta la API de clima **Open-Meteo**:
 Prueba realizada desde el navegador (consola de la app local con Vite en marcha): la petición devolvió **HTTP 200**, sin errores de CORS (`Access-Control-Allow-Origin: *`), y el `fetch` pudo leer el JSON con 3 resultados:
 
 ```js
-fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=cl&q=Cerro%20%C3%91ielol%2C%20Temuco&limit=3")
+fetch(
+  "https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=cl&q=Cerro%20%C3%91ielol%2C%20Temuco&limit=3",
+)
   .then((respuesta) => respuesta.json())
   .then((datos) => console.log(datos))
   .catch((error) => console.error(error));
 ```
 
-| `display_name` | `lat` | `lon` |
-|---|---|---|
-| Cerro Ñielol, Hacienda Las Mariposas 2, Temuco, Provincia de Cautín, Región de la Araucanía, 4780764, Chile | -38.6998788 | -72.5515808 |
+| `display_name`                                                                                                | `lat`       | `lon`       |
+| ------------------------------------------------------------------------------------------------------------- | ----------- | ----------- |
+| Cerro Ñielol, Hacienda Las Mariposas 2, Temuco, Provincia de Cautín, Región de la Araucanía, 4780764, Chile   | -38.6998788 | -72.5515808 |
 | Cerro Ñielol, Condominio Las Mariposas 3, Temuco, Provincia de Cautín, Región de la Araucanía, 4780764, Chile | -38.6978954 | -72.5488937 |
-| Cerro Ñielol, Hacienda Las Mariposas 1, Temuco, Provincia de Cautín, Región de la Araucanía, 4780764, Chile | -38.6988077 | -72.5499259 |
+| Cerro Ñielol, Hacienda Las Mariposas 1, Temuco, Provincia de Cautín, Región de la Araucanía, 4780764, Chile   | -38.6988077 | -72.5499259 |
 
 Prueba de falla: se bloqueó **solo** `nominatim.openstreetmap.org` en Chrome con `--host-resolver-rules="MAP nominatim.openstreetmap.org 127.0.0.1"`, sin detener Vite ni la API local. La vista `#/destinos` sigue visible con encabezado, título, texto y pie de página; dentro de su sección aparece:
 
