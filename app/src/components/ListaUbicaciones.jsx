@@ -4,7 +4,7 @@ export default function ListaUbicaciones({ ubicaciones, titulo = "Rutas destacad
   return (
     <section
       id="experiencias"
-      className="tours"
+      className="tours tours-rutas"
       aria-labelledby={ariaLabelledBy}
       aria-label={ariaLabelledBy ? undefined : titulo}
     >

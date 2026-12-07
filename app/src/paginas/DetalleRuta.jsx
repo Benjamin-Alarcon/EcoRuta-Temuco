@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 import { API_URL } from "../api.js";
+import ClimaRuta from "../components/ClimaRuta.jsx";
 
 export default function DetalleRuta() {
   const { id } = useParams();
@@ -93,18 +94,59 @@ export default function DetalleRuta() {
         />
       </div>
 
-      <h1 className="detalle-titulo">{ruta.nombre}</h1>
+      <section className="detalle-datos detalle-resumen">
+        <h1 className="detalle-titulo">{ruta.nombre}</h1>
+        <p className="detalle-descripcion">{ruta.descripcion}</p>
 
-      <p className="detalle-descripcion">{ruta.descripcion}</p>
+        <dl className="detalle-ficha">
+          <div>
+            <dt>Distancia</dt>
+            <dd>{ruta.distanciaKm} km</dd>
+          </div>
+          <div>
+            <dt>Dificultad</dt>
+            <dd>{ruta.dificultad}</dd>
+          </div>
+          <div>
+            <dt>Accesibilidad</dt>
+            <dd>{ruta.accesible ? "Accesible" : "No accesible"}</dd>
+          </div>
+        </dl>
+      </section>
 
-      <dl className="detalle-datos">
-        <dt>Distancia</dt>
-        <dd>{ruta.distanciaKm} km</dd>
-        <dt>Dificultad</dt>
-        <dd>{ruta.dificultad}</dd>
-        <dt>Accesibilidad</dt>
-        <dd>{ruta.accesible ? "Accesible" : "No accesible"}</dd>
-      </dl>
+      <div className="detalle-plan">
+        <ClimaRuta key={ruta.id} rutaId={ruta.id} nombre={ruta.nombre} />
+
+        <section className="detalle-datos detalle-visitas">
+          <h2>Visitas guiadas</h2>
+          <p>
+            <strong>Disponibilidad por confirmar.</strong> Consulta con la
+            administración del lugar antes de planificar tu visita.
+          </p>
+        </section>
+      </div>
+
+      <section className="detalle-datos detalle-ubicacion">
+        <img
+        src={`${import.meta.env.BASE_URL}${ruta.imagen.replace(/^\/+/, "")}`}
+        alt=""
+        loading="lazy"
+        />
+
+      <div>
+        <h2>Ubicación</h2>
+        <p>Busca {ruta.nombre} en Google Maps.</p>
+
+        <a
+          className="boton"
+          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+            `${ruta.nombre}, La Araucanía, Chile`
+          )}`}
+          >
+          Abrir en Google Maps
+        </a>
+        </div>
+      </section>
 
       <Link to="/rutas" className="boton">
         Volver a rutas

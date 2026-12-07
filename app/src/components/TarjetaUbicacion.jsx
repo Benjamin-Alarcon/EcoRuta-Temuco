@@ -13,7 +13,7 @@ export default function TarjetaUbicacion({
   nivel = 2,
 }) {
   return (
-    <article className="tarjeta">
+    <article className="tarjeta tarjeta-ruta">
       <div className="tarjeta-img">
         <img src={imagen} alt={alt} />
         <div className="tarjeta-etiquetas">
@@ -25,8 +25,8 @@ export default function TarjetaUbicacion({
       <div className="tarjeta-texto">
         {nivel === 3 ? <h3>{nombre}</h3> : <h2>{nombre}</h2>}
         <p>{tipo} · {duracion}</p>
-        <ClimaRuta key={id} rutaId={id} nombre={nombre} />
-        <Link to={`/rutas/${id}`}>Ver {nombre}</Link>
+        <ClimaRuta key={id} rutaId={id} nombre={nombre} resumen nivel={nivel + 1} />
+        <Link className="boton tarjeta-ruta-enlace" to={`/rutas/${id}`} aria-label={`Ver detalle de ${nombre}`}> Ver detalle </Link>
       </div>
     </article>
   );

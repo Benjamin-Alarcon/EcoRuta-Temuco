@@ -1,7 +1,16 @@
 import { useEffect, useState } from "react";
-import { cargarClima, describirCielo, mostrarAviso } from "../clima.js";
+import {
+  cargarClima,
+  describirCielo,
+  mostrarAviso,
+} from "../clima.js";
 
-export default function ClimaRuta({ rutaId, nombre }) {
+export default function ClimaRuta({
+  rutaId,
+  nombre,
+  resumen = false,
+  nivel = 2,
+}) {
   const [resultado, setResultado] = useState({ estado: "cargando" });
 
   useEffect(() => {
@@ -9,10 +18,14 @@ export default function ClimaRuta({ rutaId, nombre }) {
 
     cargarClima(rutaId).then(
       (clima) => {
-        if (vigente) setResultado({ estado: clima ? "listo" : "sin-datos", clima });
+        if (vigente) {
+          setResultado({ estado: clima ? "listo" : "sin-datos", clima });
+        }
       },
       () => {
-        if (vigente) setResultado({ estado: "error" });
+        if (vigente) {
+          setResultado({ estado: "error" });
+        }
       },
     );
 
@@ -22,26 +35,46 @@ export default function ClimaRuta({ rutaId, nombre }) {
   }, [rutaId]);
 
   const { estado, clima } = resultado;
+  const Titulo = `h${nivel}`;
 
   return (
-    <section className="clima" aria-label={"Clima en " + nombre}>
-      <h3>Clima en la ruta</h3>
+    <section className="clima" aria-label={`Clima en ${nombre}`}>
+      <Titulo className="clima-titulo">Clima en la ruta</Titulo>
+
       <p className="clima-estado" role="status">
         {estado === "cargando" && "Cargando clima…"}
-        {estado === "listo" && "Clima actualizado."}
+        {estado === "listo" && (resumen
+          ? `${clima.temperature_2m} °C · ${describirCielo(clima.weather_code)}`
+          : "Clima actualizado.")}
         {estado === "sin-datos" && "Sin datos de clima para esta ruta."}
         {estado === "error" && "No se pudo cargar el clima."}
       </p>
-      {clima && (
+
+      {clima && !resumen && (
         <>
           <dl className="clima-datos">
-            <div><dt>Temperatura</dt><dd>{clima.temperature_2m} °C</dd></div>
-            <div><dt>Viento</dt><dd>{clima.wind_speed_10m} km/h</dd></div>
-            <div><dt>Cielo</dt><dd>{describirCielo(clima.weather_code)}</dd></div>
+            <div>
+              <dt>Temperatura</dt>
+              <dd>{clima.temperature_2m} °C</dd>
+            </div>
+            <div>
+              <dt>Viento</dt>
+              <dd>{clima.wind_speed_10m} km/h</dd>
+            </div>
+            <div>
+              <dt>Cielo</dt>
+              <dd>{describirCielo(clima.weather_code)}</dd>
+            </div>
           </dl>
+
           <p className="clima-aviso">{mostrarAviso(clima)}</p>
-          <small>Datos de <a href="https://open-meteo.com/">Open-Meteo</a>.</small>
         </>
+      )}
+
+      {clima && (
+        <small>
+          Datos de <a href="https://open-meteo.com/">Open-Meteo</a>.
+        </small>
       )}
     </section>
   );
