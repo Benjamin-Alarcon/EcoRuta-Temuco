@@ -1,6 +1,7 @@
 import { Link, NavLink } from "react-router";
-import logoEcoruta from "../assets/logoEcoruta.png";
 import { useState } from "react";
+
+const logoEcoruta = `${import.meta.env.BASE_URL}img/logoecoruta.svg`;
 
 const enlaces = [
   { texto: "Inicio", ruta: "/" },

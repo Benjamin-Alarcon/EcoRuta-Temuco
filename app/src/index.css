@@ -376,12 +376,6 @@ body{
 }
 /*---------------------------------NOSOTROS-----------------------------------------*/
 
-#contenido-principal:has(> .contenido-nosotros) {
-    background:
-        linear-gradient(rgba(246, 248, 239, 0.42), rgba(246, 248, 239, 0.42)),
-        url("./assets/araucania.jpg") center / cover no-repeat fixed;
-}
-
 .pagina-nosotros::before {
     content: "";
     position: fixed;

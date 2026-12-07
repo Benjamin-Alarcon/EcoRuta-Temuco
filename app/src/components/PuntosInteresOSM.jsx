@@ -10,6 +10,13 @@ const DESTINOS = [
   "Volcán Villarrica",
   "Nevados de Sollipulli",
 ];
+const CONSULTAS_DESTINO = {
+  "Cerro Ñielol": "Monumento Natural Cerro Ñielol, Temuco",
+  "Parque Nacional Huerquehue": "Parque Nacional Huerquehue, Pucón",
+  "Parque Nacional Conguillío": "Parque Nacional Conguillío, La Araucanía",
+  "Volcán Villarrica": "Volcán Villarrica, Pucón",
+  "Nevados de Sollipulli": "Nevados de Sollipulli, Melipeuco",
+};
 const REGLAS_RELEVANCIA = {
   "Cerro Ñielol": {
     centro: [-38.695, -72.552],
@@ -41,8 +48,10 @@ async function buscarDestino(destino, signal) {
   const parametros = new URLSearchParams({
     format: "jsonv2",
     countrycodes: "cl",
-    q: `${destino}, Región de La Araucanía, Chile`,
-    limit: "20",
+    q: `${CONSULTAS_DESTINO[destino] || destino}, Chile`,
+    layer: "poi,natural,manmade",
+    addressdetails: "1",
+    limit: "10",
   });
   const respuesta = await fetch(`${NOMINATIM_URL}/search?${parametros}`, { signal });
   if (!respuesta.ok) throw new Error(`La API respondió ${respuesta.status}`);
@@ -94,17 +103,25 @@ function filtrarLugaresRelevantes(destino, lugares) {
 
     const nombre = normalizar(lugar.name || lugar.display_name?.split(",")[0] || "");
     const direccion = normalizar(lugar.display_name || "");
+    const clase = normalizar(lugar.class || "");
+    const tipo = normalizar(lugar.type || "");
+    const tipoDireccion = normalizar(lugar.addresstype || "");
+
+    // Descarta calles, direcciones y casas aunque su rótulo contenga el nombre del destino.
+    if (clase === "highway" || ["road", "house", "building", "postcode"].includes(tipoDireccion)
+      || ["road", "residential", "tertiary", "service", "house", "building"].includes(tipo)) {
+      return false;
+    }
     const alias = regla?.alias || [destinoNormalizado];
     const coincideDestino = alias.some((termino) =>
       nombre.includes(termino) || direccion.includes(termino));
     // Exige coincidencia textual incluso dentro de la geocerca; reduce falsos positivos locales.
     if (!coincideDestino) return false;
-    // Deduplica el mismo rótulo a menos de 75 m; conserva homónimos espacialmente distintos.
-    if (coordenadasVistas.some((anterior) => anterior.nombre === nombre
-      && distanciaKm(lat, lon, anterior.lat, anterior.lon) < 0.075)) return false;
+    // Nominatim puede repetir el mismo rótulo en distintas direcciones; muestra una sola tarjeta.
+    if (coordenadasVistas.some((anterior) => anterior.nombre === nombre)) return false;
 
     if (idOsm) vistos.add(idOsm);
-    coordenadasVistas.push({ nombre, lat, lon });
+    coordenadasVistas.push({ nombre });
     return true;
   });
 }

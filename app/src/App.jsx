@@ -16,7 +16,7 @@ import NoEncontrada from "./paginas/NoEncontrada.jsx";
 
 function App() {
   return (
-    <>
+    <div className="pagina-interna">
       <a
         className="salto-contenido"
         href="#contenido-principal"
@@ -45,7 +45,7 @@ function App() {
         </Routes>
       </main>
       <PiePagina />
-    </>
+    </div>
   );
 }
 
