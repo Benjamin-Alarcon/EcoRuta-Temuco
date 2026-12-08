@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { API_URL } from "../api.js";
 import ListaUbicaciones from "../components/ListaUbicaciones.jsx";
 import TarjetaBienvenida from "../components/TarjetaBienvenida.jsx";
+import ClimaRuta from "../components/ClimaRuta.jsx";
 
 function rutaParaTarjeta(ruta) {
   return {
@@ -32,7 +33,11 @@ export default function Inicio() {
         const datos = await respuesta.json();
         setRutas(Array.isArray(datos) ? datos : []);
       } catch {
-        setError("No se pudieron cargar las rutas. ¿Está corriendo la API?");
+        setError(
+          import.meta.env.PROD
+            ? "Las rutas requieren la API propia, que no forma parte de esta publicación."
+            : "No se pudieron cargar las rutas. ¿Está corriendo la API?",
+        );
       } finally {
         setCargando(false);
       }
@@ -49,9 +54,13 @@ export default function Inicio() {
           Cargando rutas…
         </p>
       ) : error ? (
-        <p className="lista estado error" role="alert">
-          {error}
-        </p>
+        <>
+          <h2>Clima actual en Temuco</h2>
+          <ClimaRuta rutaId={1} nombre="Temuco" />
+          <p className="lista estado error" role="alert">
+            {error}
+          </p>
+        </>
       ) : (
         <>
           <h2 id="titulo-destacados">Lugares destacados</h2>

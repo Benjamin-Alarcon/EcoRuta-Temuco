@@ -93,22 +93,5 @@
       "id": 2
     }
   ],
-  "mensajes": [
-    {
-      "id": 1,
-      "nombre": "Mensaje de prueba 1",
-      "correo": "prueba1@ejemplo.cl",
-      "asunto": "Prueba del endpoint POST /mensajes",
-      "contenido": "Mensaje de prueba para validar el contrato de la API. No corresponde a un envío real.",
-      "fecha": "2026-11-19T10:00:00"
-    },
-    {
-      "id": 2,
-      "nombre": "Mensaje de prueba 2",
-      "correo": "prueba2@ejemplo.cl",
-      "asunto": "Prueba del listado de mensajes",
-      "contenido": "Segundo mensaje de prueba para comprobar GET /mensajes y POST /mensajes.",
-      "fecha": "2026-11-19T11:30:00"
-    }
-  ]
+  "mensajes": []
 }

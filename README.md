@@ -89,7 +89,7 @@ relativas respetan el nombre exacto de cada archivo existente.
 
 ## Enlace de despliegue
 
-https://benjamin-alarcon.github.io/EcoRuta-Temuco/
+[Aplicación React (GitHub Pages)](https://benjamin-alarcon.github.io/EcoRuta-Temuco/aplicacion/)
 
 ## Contrato de API
 
