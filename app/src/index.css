@@ -1075,9 +1075,124 @@ body{
     }
 }
 
-.filtros button[aria-pressed="true"] {
-  font-weight: bold;
-  outline: 2px solid currentColor;
+.listado-rutas h1 {
+    margin: 0;
+    color: #1f3d2b;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.listado-rutas .tours {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+}
+
+.filtros-rutas {
+    gap: 12px;
+    padding: 12px 16px;
+}
+
+.filtros-rutas .filtro {
+    min-height: 44px;
+    text-transform: capitalize;
+}
+
+.filtros-rutas .filtro[aria-pressed="true"] {
+    color: #fff;
+    background-color: #1b5c22;
+    border-color: #1b5c22;
+}
+
+.rutas-contador {
+    color: #3d5a47;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.tarjeta-ubicacion .tarjeta-img img {
+    height: 200px;
+    object-fit: cover;
+}
+
+.tarjeta-ubicacion .etiqueta {
+    color: #1f3d2b;
+    background-color: #e3efd8;
+}
+
+.tarjeta-ubicacion .etiqueta-oferta {
+    color: #732b24;
+    background-color: #f9e6e2;
+}
+
+.tarjeta-ubicacion .tarjeta-texto {
+    padding: 16px;
+}
+
+.tarjeta-ubicacion .tarjeta-texto > :is(h2, h3) {
+    margin: 0;
+    font-size: 1.125rem;
+}
+
+.tarjeta-ubicacion-datos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 12px 0;
+    padding: 10px 0;
+    border-block: 1px solid #dce7d6;
+}
+
+.tarjeta-ubicacion-datos dt {
+    color: #506555;
+    font-size: 0.875rem;
+}
+
+.tarjeta-ubicacion-datos dd {
+    margin: 0;
+    color: #1f3d2b;
+    font-weight: 700;
+}
+
+.tarjeta-ubicacion-datos div:first-child dd {
+    text-transform: capitalize;
+}
+
+.tarjeta-ubicacion-enlace {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: 12px;
+    padding: 0 14px;
+    border: 1px solid #c5dbb3;
+    border-radius: 10px;
+    color: #1b5c22;
+    background-color: #eef6e8;
+    font-weight: 700;
+    text-underline-offset: 3px;
+}
+
+.tarjeta-ubicacion-enlace:hover {
+    background-color: #d4e7c4;
+}
+
+.filtros-rutas .filtro:focus-visible,
+.tarjeta-ubicacion-enlace:focus-visible {
+    outline: 2px solid #1f3d2b;
+    outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+    .filtros-rutas {
+        padding: 12px;
+    }
+
+    .filtros-rutas .filtros-grupo {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(min-content, 1fr));
+    }
+
+    .filtros-rutas .filtro {
+        padding-inline: 6px;
+    }
 }
 
 /* ---------- API propia (semana 12, integrador) ---------- */
