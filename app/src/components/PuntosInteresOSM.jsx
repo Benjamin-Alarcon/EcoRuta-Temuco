@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const NOMINATIM_URL = (
   import.meta.env.VITE_NOMINATIM_URL || "https://nominatim.openstreetmap.org"
@@ -137,10 +137,23 @@ function filtrarLugaresRelevantes(destino, lugares) {
 export default function PuntosInteresOSM() {
   const [destino, setDestino] = useState(DESTINOS[0]);
   const [busqueda, setBusqueda] = useState(null);
-  const [lugares, setLugares] = useState([]);
-  const [cargando, setCargando] = useState(false);
-  const [error, setError] = useState("");
-  const [destinoMostrado, setDestinoMostrado] = useState("");
+  const [resultado, setResultado] = useState(null);
+  const solicitudEnCurso = useRef(null);
+
+  const cargando = Boolean(busqueda && !resultado);
+  const lugares = resultado?.lugares ?? [];
+  const error = resultado?.error;
+  const sinResultados = Boolean(resultado && !error && lugares.length === 0);
+  let mensajeEstado = "";
+  if (cargando) {
+    mensajeEstado = "Buscando lugares…";
+  } else if (sinResultados) {
+    mensajeEstado = `No se encontraron lugares para ${busqueda.destino}.`;
+  } else if (lugares.length === 1) {
+    mensajeEstado = "Se encontró 1 lugar.";
+  } else if (lugares.length > 1) {
+    mensajeEstado = `Se encontraron ${lugares.length} lugares.`;
+  }
 
   useEffect(() => {
     if (!busqueda) return undefined;
@@ -150,15 +163,17 @@ export default function PuntosInteresOSM() {
 
     buscarDestino(busqueda.destino, controlador.signal)
       .then((datos) => {
-        if (activo) setLugares(datos);
+        if (activo && solicitudEnCurso.current === busqueda) {
+          setResultado({ lugares: datos });
+        }
       })
       .catch((fallo) => {
-        if (activo && fallo.name !== "AbortError") {
-          setError("No se pudieron cargar los lugares de OpenStreetMap.");
+        if (activo && solicitudEnCurso.current === busqueda && fallo.name !== "AbortError") {
+          setResultado({ error: "No se pudieron cargar los lugares de OpenStreetMap." });
         }
       })
       .finally(() => {
-        if (activo) setCargando(false);
+        if (activo && solicitudEnCurso.current === busqueda) solicitudEnCurso.current = null;
       });
 
     return () => {
@@ -168,12 +183,19 @@ export default function PuntosInteresOSM() {
   }, [busqueda]);
 
   function cambiarDestino(evento) {
+    solicitudEnCurso.current = null;
     setDestino(evento.target.value);
     setBusqueda(null);
-    setDestinoMostrado("");
-    setLugares([]);
-    setError("");
-    setCargando(false);
+    setResultado(null);
+  }
+
+  function iniciarBusqueda() {
+    if (cargando || solicitudEnCurso.current) return;
+
+    const solicitud = { destino };
+    solicitudEnCurso.current = solicitud;
+    setResultado(null);
+    setBusqueda(solicitud);
   }
 
   return (
@@ -189,30 +211,22 @@ export default function PuntosInteresOSM() {
         <button
           className="boton"
           type="button"
-          onClick={() => {
-            setError("");
-            setLugares([]);
-            setDestinoMostrado(destino);
-            setCargando(true);
-            setBusqueda({ destino, id: Date.now() });
-          }}
-          disabled={cargando}
+          onClick={iniciarBusqueda}
+          aria-disabled={cargando}
         >
           Buscar ubicación
         </button>
       </div>
 
-      {cargando && (
-        <p className="lista estado" role="status">Buscando lugares…</p>
-      )}
-      {error && <p className="lista estado error" role="alert">{error}</p>}
-      {!cargando && !error && destinoMostrado && lugares.length === 0 && (
-        <p className="sin-resultados" role="status">No se encontraron lugares para {destinoMostrado}.</p>
-      )}
-      {!cargando && !error && lugares.length > 0 && (
+      <div className={sinResultados ? "sin-resultados" : "estado"} role="status">
+        {mensajeEstado}
+      </div>
+      <div className={error ? "lista estado error" : undefined} role="alert">{error}</div>
+      {lugares.length > 0 && (
         <>
           <div className="puntos-osm">
             {lugares.map((lugar) => {
+              const nombre = lugar.name || lugar.display_name?.split(",")[0] || busqueda.destino;
               const lat = Number(lugar.lat);
               const lon = Number(lugar.lon);
               const enlace = lugar.osm_type && lugar.osm_id
@@ -221,9 +235,9 @@ export default function PuntosInteresOSM() {
               return (
                 <article className="tarjeta tarjeta-osm" key={`${lugar.osm_type}-${lugar.osm_id}`}>
                   <div className="tarjeta-texto">
-                    <h3>{lugar.name || lugar.display_name?.split(",")[0]}</h3>
+                    <h3>{nombre}</h3>
                     <p>{lugar.display_name}</p>
-                    <a href={enlace} target="_blank" rel="noreferrer">Ver en OpenStreetMap</a>
+                    <a href={enlace} target="_blank" rel="noreferrer">Ver {nombre} en OpenStreetMap</a>
                   </div>
                 </article>
               );
