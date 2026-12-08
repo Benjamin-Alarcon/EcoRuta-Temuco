@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { obtenerRutas } from "../rutas.js";
 import ListaUbicaciones from "../components/ListaUbicaciones.jsx";
+import ClimaRuta from "../components/ClimaRuta.jsx";
 
 const DIFICULTADES = ["todas", "baja", "media", "alta"];
 
@@ -28,7 +29,11 @@ export default function Rutas() {
       try {
         setRutas(await obtenerRutas());
       } catch {
-        setError("No se pudieron cargar las rutas. ¿Está corriendo la API?");
+        setError(
+          import.meta.env.PROD
+            ? "Las rutas requieren la API propia, que no forma parte de esta publicación."
+            : "No se pudieron cargar las rutas. ¿Está corriendo la API?",
+        );
       } finally {
         setCargando(false);
       }
@@ -56,6 +61,8 @@ export default function Rutas() {
     return (
       <section className="contenido">
         <h1>Rutas y senderos</h1>
+        <h2>Clima actual en Temuco</h2>
+        <ClimaRuta rutaId={1} nombre="Temuco" />
         <p className="lista estado error" role="alert">
           {error}
         </p>

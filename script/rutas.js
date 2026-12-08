@@ -3,6 +3,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const selectDistancia = document.getElementById("filtro-distancia");
     const tarjetas = document.querySelectorAll(".tarjeta-ruta");
     const avisoSinResultados = document.getElementById("sin-resultados");
+    const contador = document.getElementById("contador-rutas");
+    if (!botonesDificultad.length || !selectDistancia || !avisoSinResultados) return;
 
     let dificultadActiva = "todas";
     let distanciaActiva = "todas";
@@ -31,12 +33,19 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         avisoSinResultados.hidden = visibles > 0;
+        if (contador) contador.textContent = `${visibles} ${visibles === 1 ? "ruta" : "rutas"}`;
     };
+
+    aplicarFiltros();
 
     botonesDificultad.forEach((boton) => {
         boton.addEventListener("click", () => {
-            botonesDificultad.forEach((otro) => otro.classList.remove("activo"));
+            botonesDificultad.forEach((otro) => {
+                otro.classList.remove("activo");
+                otro.setAttribute("aria-pressed", "false");
+            });
             boton.classList.add("activo");
+            boton.setAttribute("aria-pressed", "true");
             dificultadActiva = boton.dataset.dificultad;
             aplicarFiltros();
         });
