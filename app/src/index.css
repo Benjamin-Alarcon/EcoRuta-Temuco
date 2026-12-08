@@ -1522,12 +1522,22 @@ body{
 
 .tarjeta-ruta-enlace {
     align-self: flex-start;
-    margin-top: auto;
+    margin-top: 0;
+    background-color: #1b5c22;
+    color: #ffffff;
+    border: 1px solid #1b5c22;
+    text-decoration: none;
+}
+
+.tarjeta-ruta-enlace:hover {
+    background-color: #123f18;
+    border-color: #123f18;
+    color: #ffffff;
 }
 
 .tarjeta-ruta-enlace:focus-visible {
     outline: 3px solid #1b4721;
-    outline-offset: 2px;
+    outline-offset: 3px;
 }
 
 .tours.tours-rutas {
