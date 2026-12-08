@@ -95,7 +95,7 @@ body{
             rgba(20, 45, 33, 0.74) clamp(8rem, 18vw, 13rem),
             rgba(20, 45, 33, 0.86)
         ),
-        url("./assets/araucania.jpg");
+        url("./assets/conguillio.jpg");
     background-size: cover;
     background-position: center top;
     box-shadow: 0 12px 28px rgba(18, 40, 24, 0.45);
@@ -127,6 +127,7 @@ body{
     color: #ffffff;
     font-weight: 700;
     text-decoration: none;
+    border: none;
     border-radius: 24px;
     box-shadow: 0 4px 10px rgba(18, 40, 24, 0.3);
     transition: box-shadow 0.2s, transform 0.2s, background-color 0.2s;
@@ -394,7 +395,7 @@ body{
     z-index: 0;
     pointer-events: none;
     background: linear-gradient(rgba(246, 248, 239, 0.42), rgba(246, 248, 239, 0.42)),
-                url("./assets/araucania.jpg") center / cover no-repeat;
+                url("./assets/conguillio.jpg") center / cover no-repeat;
 }
 
 .pagina-nosotros > header,
@@ -744,7 +745,7 @@ body{
     z-index: 0;
     pointer-events: none;
     background: linear-gradient(rgba(246, 248, 239, 0.55), rgba(246, 248, 239, 0.55)),
-                url("./assets/araucania.jpg") center / cover no-repeat;
+                url("./assets/conguillio.jpg") center / cover no-repeat;
 }
 
 .pagina-interna:has(> main .portada)::before {
@@ -767,7 +768,7 @@ body{
     text-align: center;
     color: #ffffff;
     border-radius: 20px;
-    background-image: linear-gradient(rgba(20, 45, 33, 0.55), rgba(20, 45, 33, 0.78)), url("./assets/araucania.jpg");
+    background-image: linear-gradient(rgba(20, 45, 33, 0.55), rgba(20, 45, 33, 0.78)), url("./assets/conguillio.jpg");
     background-size: cover;
     background-position: center;
     box-shadow: 0 12px 28px rgba(18, 40, 24, 0.45);
@@ -1223,6 +1224,7 @@ body{
 }
 
 .emprendimiento-admin {
+  background-color: white;
   padding: 12px 14px;
   border: 1px solid #e3e8e3;
   border-radius: 10px;
@@ -1237,8 +1239,8 @@ body{
   padding: 4px 10px;
   border: 1.5px solid #a3261b;
   border-radius: 16px;
-  background: #ffffff;
-  color: #a3261b;
+  background: #bb1414;
+  color: white;
   font-weight: 700;
   cursor: pointer;
 }
@@ -1276,6 +1278,7 @@ body{
   background: #176b2c;
   color: #ffffff;
   cursor: pointer;
+  border: none;
 }
 
 .formulario .boton:hover:not(:disabled) {

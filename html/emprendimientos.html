@@ -7,15 +7,13 @@
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body class="pagina-interna">
+    <a class="salto-contenido" href="#contenido-principal">Saltar al contenido</a>
     <header>
         <nav id="cont-nav" aria-label="Navegación principal">
             <a href="../index.html" id="logo-link">
                 <img src="../img/logoecoruta.svg" alt="Logo EcoRuta Temuco" id="logo">
             </a>
-
-            <input type="checkbox" id="menu-toggle" aria-label="Mostrar men&#250; de navegaci&#243;n" aria-controls="nav-lista">
-
-            <label for="menu-toggle" id="menu-boton" aria-hidden="true">&#9776; Men&#250;</label>
+        <button type="button" id="menu-boton" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-lista"><span aria-hidden="true">☰</span></button>
 
             <ul id="nav-lista" role="list">
                 <li class="boton-nav"><a href="../index.html#inicio">Inicio</a></li>
@@ -30,78 +28,18 @@
         </nav>
     </header>
 
-    <main class="contenido">
+    <main id="contenido-principal" class="contenido" tabindex="-1">
         <section class="encabezado-pagina" aria-labelledby="titulo-emprendimientos">
             <span class="presentacion-lugar">La Araucanía, Chile</span>
             <h1 id="titulo-emprendimientos">Emprendimientos locales</h1>
             <p>Artesanía, textiles y oficios de la región. Apoya a talleres y cooperativas que mantienen viva la cultura de La Araucanía.</p>
         </section>
-
-        <section class="rejilla" aria-label="Listado de emprendimientos">
-
-            <article class="tarjeta tarjeta-emprendimiento">
-                <div class="tarjeta-img">
-                    <img src="../img/mision-nosotros.jpg" alt="Manos trabajando en un taller artesanal">
-                    <div class="tarjeta-etiquetas">
-                        <span class="etiqueta etiqueta-tipo">Textilería</span>
-                        <span class="etiqueta etiqueta-destacada">Temuco</span>
-                    </div>
-                </div>
-                <div class="tarjeta-cuerpo">
-                    <h2>Textilería Yovana Morales Huenchuman</h2>
-                    <p>Prendas y artículos decorativos en lana de oveja teñida con productos naturales. Cuenta con el Sello Manos Campesinas de INDAP.</p>
-                    <dl class="ficha">
-                        <div><dt>Ubicación:</dt> <dd>sector Monteverde, Temuco</dd></div>
-                        <div><dt>Contacto:</dt> <dd><a href="http://www.mercadoindaparaucania.cl/" target="_blank" rel="noopener noreferrer">Mercado INDAP Araucanía</a></dd></div>
-                        <div><dt>Ruta vinculada:</dt> <dd><a href="rutas.html">Cerro Ñielol</a></dd></div>
-                    </dl>
-                </div>
-            </article>
-
-            <article class="tarjeta tarjeta-emprendimiento">
-                <div class="tarjeta-img">
-                    <img src="../img/tainpewman.jpg" alt="Logo representativo del emprendimiento tainpewman">
-                    <div class="tarjeta-etiquetas">
-                        <span class="etiqueta etiqueta-tipo">Cooperativa</span>
-                        <span class="etiqueta etiqueta-destacada">Toltén</span>
-                    </div>
-                </div>
-                <div class="tarjeta-cuerpo">
-                    <h2>Cooperativa Taiñ Pewman</h2>
-                    <p>Agrupación de artesanas textiles de Toltén que trabaja el telar y los tintes naturales, comercializando sus creaciones de forma colectiva.</p>
-                    <dl class="ficha">
-                        <div><dt>Ubicación:</dt> <dd>comuna de Toltén</dd></div>
-                        <div><dt>Contacto:</dt> <dd><a href="https://artesaniasdechile.cl/" target="_blank" rel="noopener noreferrer">Artesanías de Chile</a>, sede Araucanía</dd></div>
-                        <div><dt>Ruta vinculada:</dt> <dd><a href="rutas.html">circuitos de La Araucanía</a></dd></div>
-                    </dl>
-                </div>
-            </article>
-
-            <article class="tarjeta tarjeta-emprendimiento">
-                <div class="tarjeta-img">
-                    <img src="../img/la-rueca.jpg" alt="Personas posando con artesania local">
-                    <div class="tarjeta-etiquetas">
-                        <span class="etiqueta etiqueta-tipo">Gestión creativa</span>
-                        <span class="etiqueta etiqueta-destacada">Pucón</span>
-                    </div>
-                </div>
-                <div class="tarjeta-cuerpo">
-                    <h2>La Rueka Gestión Creativa</h2>
-                    <p>Agrupación que acompaña a mujeres artesanas del textil de Pucón, Villarrica y Loncoche con formación, catálogos y difusión de sus obras.</p>
-                    <dl class="ficha">
-                        <div><dt>Ubicación:</dt> <dd>Pucón, Villarrica y Loncoche</dd></div>
-                        <div><dt>Contacto:</dt> <dd><a href="https://larueka.com/" target="_blank" rel="noopener noreferrer">larueka.com</a></dd></div>
-                        <div><dt>Ruta vinculada:</dt> <dd><a href="rutas.html">Parque Nacional Huerquehue</a></dd></div>
-                    </dl>
-                </div>
-            </article>
-
-        </section>
-
+        <section class="filtros" aria-label="Resumen de emprendimientos"><span id="contador-emprendimientos" aria-live="polite">Cargando emprendimientos…</span></section>
+        <section id="lista-emprendimientos" class="rejilla" aria-label="Listado de emprendimientos"></section>
         <section class="mensaje">
             <h2>¿Tienes un emprendimiento local?</h2>
             <p>Si tienes un taller, cooperativa o pyme en La Araucanía y quieres sumarte a EcoRuta Temuco, revisa el estado de nuestro canal de contacto.</p>
-            <a href="contacto.html" class="boton">Ver Contacto</a>
+            <a href="contacto.html" class="boton">Presentar mi emprendimiento</a>
         </section>
     </main>
 
@@ -110,16 +48,8 @@
             <nav class="pie-columna" aria-label="Redes sociales">
                 <h2>Contáctanos</h2>
                 <ul role="list">
-                    <li>
-                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
-                            <img src="../img/instagram.jpg" alt="Instagram" class="icono-red"> Instagram
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">
-                            <img src="../img/facebook.jpg" alt="Facebook" class="icono-red"> Facebook
-                        </a>
-                    </li>
+                    <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><img src="../img/instagram.jpg" alt="" class="icono-red"> Instagram</a></li>
+                    <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><img src="../img/facebook.jpg" alt="" class="icono-red"> Facebook</a></li>
                 </ul>
             </nav>
             <nav class="pie-columna" aria-label="Enlaces del sitio">
@@ -130,10 +60,14 @@
                     <li><a href="experiencias.html#familia">Familia</a></li>
                     <li><a href="experiencias.html#camping">Camping</a></li>
                     <li><a href="emprendimientos.html">Emprendimientos</a></li>
+                    <li><a href="administracion.html">Administración</a></li>
                 </ul>
             </nav>
         </div>
         <p class="copyright">EcoRuta Temuco</p>
     </footer>
+    <script src="../script/datos-estaticos.js" defer></script>
+    <script src="../script/emprendimientos.js" defer></script>
+    <script src="../script/site.js" defer></script>
 </body>
 </html>
