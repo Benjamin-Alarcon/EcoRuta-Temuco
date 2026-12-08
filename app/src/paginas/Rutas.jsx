@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { API_URL } from "../api.js";
+import { obtenerRutas } from "../rutas.js";
 import ListaUbicaciones from "../components/ListaUbicaciones.jsx";
 import ClimaRuta from "../components/ClimaRuta.jsx";
 
@@ -9,7 +9,7 @@ function rutaParaTarjeta(ruta) {
   return {
     id: ruta.id,
     nombre: ruta.nombre,
-    imagen: `/${String(ruta.imagen).replace(/^\//, "")}`,
+    imagen: `${import.meta.env.BASE_URL}${String(ruta.imagen).replace(/^\//, "")}`,
     alt: ruta.alt,
     tipo: ruta.dificultad,
     etiqueta: ruta.accesible ? "Accesible" : "No accesible",
@@ -27,12 +27,7 @@ export default function Rutas() {
   useEffect(() => {
     async function cargarRutas() {
       try {
-        const respuesta = await fetch(`${API_URL}/rutas`);
-        if (!respuesta.ok) {
-          throw new Error(`La API respondió ${respuesta.status}`);
-        }
-        const datos = await respuesta.json();
-        setRutas(Array.isArray(datos) ? datos : []);
+        setRutas(await obtenerRutas());
       } catch {
         setError(
           import.meta.env.PROD
@@ -76,22 +71,26 @@ export default function Rutas() {
   }
 
   return (
-    <section className="contenido">
+    <section className="contenido listado-rutas">
       <h1>Rutas y senderos</h1>
 
-      <div className="filtros">
-        {DIFICULTADES.map((opcion) => (
-          <button
-            key={opcion}
-            type="button"
-            className={`filtro${dificultad === opcion ? " activo" : ""}`}
-            aria-pressed={dificultad === opcion}
-            onClick={() => setDificultad(opcion)}
-          >
-            {opcion}
-          </button>
-        ))}
-        <span aria-live="polite">{visibles.length} rutas</span>
+      <div className="filtros filtros-rutas">
+        <div className="filtros-grupo" role="group" aria-label="Filtrar por dificultad">
+          {DIFICULTADES.map((opcion) => (
+            <button
+              key={opcion}
+              type="button"
+              className="filtro"
+              aria-pressed={dificultad === opcion}
+              onClick={() => setDificultad(opcion)}
+            >
+              {opcion}
+            </button>
+          ))}
+        </div>
+        <span className="rutas-contador" role="status">
+          {visibles.length} {visibles.length === 1 ? "ruta" : "rutas"}
+        </span>
       </div>
 
       <ListaUbicaciones

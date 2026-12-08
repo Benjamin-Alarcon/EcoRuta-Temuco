@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { API_URL } from "../api.js";
+import { obtenerRutas } from "../rutas.js";
 import ListaUbicaciones from "../components/ListaUbicaciones.jsx";
 import TarjetaBienvenida from "../components/TarjetaBienvenida.jsx";
 import ClimaRuta from "../components/ClimaRuta.jsx";
@@ -9,7 +9,7 @@ function rutaParaTarjeta(ruta) {
   return {
     id: ruta.id,
     nombre: ruta.nombre,
-    imagen: `/${String(ruta.imagen).replace(/^\//, "")}`,
+    imagen: `${import.meta.env.BASE_URL}${String(ruta.imagen).replace(/^\//, "")}`,
     alt: ruta.alt,
     tipo: ruta.dificultad,
     etiqueta: ruta.accesible ? "Accesible" : "No accesible",
@@ -26,12 +26,7 @@ export default function Inicio() {
   useEffect(() => {
     async function cargarRutas() {
       try {
-        const respuesta = await fetch(`${API_URL}/rutas`);
-        if (!respuesta.ok) {
-          throw new Error(`La API respondió ${respuesta.status}`);
-        }
-        const datos = await respuesta.json();
-        setRutas(Array.isArray(datos) ? datos : []);
+        setRutas(await obtenerRutas());
       } catch {
         setError(
           import.meta.env.PROD

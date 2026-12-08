@@ -242,7 +242,8 @@ El proyecto consulta la API de clima **Open-Meteo**:
 
 - Endpoint: `https://api.open-meteo.com/v1/forecast`
 - Parámetros: `latitude`, `longitude`, `current=temperature_2m,wind_speed_10m,weather_code` y `timezone=America/Santiago`.
-- Muestra temperatura, viento, condición del cielo y un aviso en las tarjetas del catálogo estático y en las tarjetas de Inicio y Rutas de React. En React se agrupan las cinco coordenadas en una consulta y se reutiliza la respuesta durante 15 minutos. Estas tarjetas se muestran cuando los datos de rutas están disponibles desde la API propia local.
+- Muestra temperatura, viento, condición del cielo y un aviso en las tarjetas del catálogo estático y en las tarjetas de Inicio y Rutas de React. En React se agrupan las cinco coordenadas en una consulta y se reutiliza la respuesta durante 15 minutos.
+- En local, React carga las rutas desde JSON Server. Al ejecutar `npm run build`, Vite incluye solo los campos públicos del catálogo de rutas de `app/db.json` para que Inicio, Rutas y el detalle estén disponibles en GitHub Pages, sin JSON Server. El clima se consulta desde el navegador y, si Open-Meteo no responde, las tarjetas siguen disponibles con un mensaje.
 
 ### API externa de mapas (OpenStreetMap / Nominatim)
 

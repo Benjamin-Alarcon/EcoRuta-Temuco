@@ -1,10 +1,30 @@
+import { readFileSync } from 'node:fs'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
+function obtenerRutasPublicadas() {
+  const { rutas } = JSON.parse(readFileSync(new URL('./db.json', import.meta.url), 'utf8'))
+
+  // Solo estos campos del catálogo se incluyen en el sitio público.
+  return rutas.map(({ id, nombre, imagen, alt, distanciaKm, dificultad, accesible, descripcion }) => ({
+    id,
+    nombre,
+    imagen,
+    alt,
+    distanciaKm,
+    dificultad,
+    accesible,
+    descripcion,
+  }))
+}
+
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   base: './',
   plugins: [react()],
+  define: command === 'build'
+    ? { 'import.meta.env.RUTAS_PUBLICADAS': JSON.stringify(obtenerRutasPublicadas()) }
+    : {},
   build: {
     outDir: '../aplicacion',
     emptyOutDir: true,
@@ -20,4 +40,4 @@ export default defineConfig({
       },
     },
   },
-})
+}))
