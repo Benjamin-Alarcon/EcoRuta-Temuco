@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
-import { API_URL } from "../api.js";
+import { obtenerRuta } from "../rutas.js";
 
 export default function DetalleRuta() {
   const { id } = useParams();
@@ -18,16 +18,11 @@ export default function DetalleRuta() {
         setError("");
         setNoEncontrada(false);
 
-        const respuesta = await fetch(`${API_URL}/rutas/${id}`);
-        if (respuesta.status === 404) {
+        const datos = await obtenerRuta(id);
+        if (!datos) {
           if (activo) setNoEncontrada(true);
           return;
         }
-        if (!respuesta.ok) {
-          throw new Error(`La API respondió ${respuesta.status}`);
-        }
-
-        const datos = await respuesta.json();
         if (activo) setRuta(datos);
       } catch {
         if (activo) {
@@ -88,7 +83,7 @@ export default function DetalleRuta() {
 
       <div className="detalle-imagen-destacada">
         <img
-          src={`/${String(ruta.imagen).replace(/^\//, "")}`}
+          src={`${import.meta.env.BASE_URL}${String(ruta.imagen).replace(/^\//, "")}`}
           alt={ruta.alt}
         />
       </div>
