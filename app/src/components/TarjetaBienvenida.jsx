@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 export default function TarjetaBienvenida(){
     return (
         <section id="inicio" className="portada" aria-labelledby="titulo-inicio">
@@ -6,7 +7,9 @@ export default function TarjetaBienvenida(){
                 <span>de una forma diferente</span>
             </h1>
             <p>Canopy, rafting, cabalgatas, paintball y más experiencias en Pucón, Villarrica, Temuco y alrededores</p>
-            <a href="#experiencias" className="boton">Ver todos los tours</a>
+            <Link to="/experiencias" className="boton">
+                Ver todos los tours
+            </Link>
         </section>
     )
 }

@@ -5,10 +5,9 @@ export default function AvisoPublicacion() {
 
   return (
     <aside className="aviso-publicacion" role="note" aria-label="Versión publicada">
-      <strong>Estás viendo la versión publicada.</strong> Las rutas, los
-      emprendimientos y los mensajes de la API propia están disponibles al
-      ejecutar la aplicación en local. En Destinos puedes consultar ubicaciones
-      en OpenStreetMap.
+      <strong>Estás viendo la versión publicada.</strong> Aquí puedes explorar
+      rutas, consultar el clima y buscar ubicaciones en OpenStreetMap. Ejecuta
+      la aplicación en local para usar la API de emprendimientos y mensajes.
     </aside>
   );
 }
