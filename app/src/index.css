@@ -984,7 +984,7 @@ body{
 
 .clima-datos {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(86px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 110px), 1fr));
     gap: 10px;
     margin: 0;
 }
@@ -1495,11 +1495,6 @@ body{
     font-weight: 700;
 }
 
-.detalle-datos dd {
-    margin: 0;
-    color: #5a6b60;
-}
-
 .detalle-aviso {
     padding: 24px;
     border-radius: 16px;
@@ -1515,5 +1510,115 @@ body{
 
     .detalle-titulo {
         font-size: clamp(1.5rem, 4vw, 2rem);
+    }
+}
+
+.tarjeta-ruta .tarjeta-texto {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tarjeta-ruta-enlace {
+    align-self: flex-start;
+    margin-top: 0;
+    background-color: #1b5c22;
+    color: #ffffff;
+    border: 1px solid #1b5c22;
+    text-decoration: none;
+}
+
+.tarjeta-ruta-enlace:hover {
+    background-color: #123f18;
+    border-color: #123f18;
+    color: #ffffff;
+}
+
+.tarjeta-ruta-enlace:focus-visible {
+    outline: 3px solid #1b4721;
+    outline-offset: 3px;
+}
+
+.tours.tours-rutas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+}
+
+.detalle-ubicacion {
+    gap: 16px;
+    align-items: center;
+}
+
+.detalle-ubicacion img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.detalle-ubicacion h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: #1f3d2b;
+}
+
+.detalle-ubicacion p {
+    margin: 8px 0 14px;
+}
+
+.detalle-ubicacion .boton {
+    display: inline-block;
+}
+
+.detalle-resumen {
+    gap: 12px;
+}
+
+.detalle-resumen .detalle-titulo,
+.detalle-resumen .detalle-descripcion {
+    margin: 0;
+}
+
+.detalle-ficha {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+    gap: 12px;
+    margin: 0;
+    padding-top: 14px;
+    border-top: 1px solid #c5dbb3;
+}
+
+.detalle-ficha dd {
+    margin: 4px 0 0;
+    color: #1f3d2b;
+    font-weight: 600;
+}
+
+.detalle-plan {
+    display: grid;
+    gap: 16px;
+    align-items: start;
+    margin-bottom: 24px;
+}
+
+.detalle-plan .clima-titulo,
+.detalle-plan .detalle-visitas h2 {
+    margin: 0 0 8px;
+    color: #1f3d2b;
+    font-size: 1.25rem;
+}
+
+.detalle-plan .detalle-visitas p {
+    margin: 0;
+}
+
+@media (min-width: 769px) {
+    .detalle-ubicacion {
+        grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+    }
+    .detalle-plan {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     }
 }

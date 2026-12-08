@@ -6,11 +6,16 @@ function obtenerRutasPublicadas() {
   const { rutas } = JSON.parse(readFileSync(new URL('./db.json', import.meta.url), 'utf8'))
 
   // Solo estos campos del catálogo se incluyen en el sitio público.
-  return rutas.map(({ id, nombre, imagen, alt, distanciaKm, dificultad, accesible, descripcion }) => ({
+   return rutas.map(({
+    id, nombre, imagen, alt, imagenUbicacion, altUbicacion,
+    distanciaKm, dificultad, accesible, descripcion,
+  }) => ({
     id,
     nombre,
     imagen,
     alt,
+    imagenUbicacion,
+    altUbicacion,
     distanciaKm,
     dificultad,
     accesible,
