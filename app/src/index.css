@@ -85,7 +85,7 @@ body{
     gap:20px;
     color: antiquewhite;
     border-radius: 20px;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.6)), url("./assets/araucania.jpg");
+    background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.6)), url("./assets/conguillio.jpg");
     background-size:cover;
     background-position:center;
     box-shadow: 0 12px 28px rgba(18, 40, 24, 0.45);
@@ -383,7 +383,7 @@ body{
     z-index: 0;
     pointer-events: none;
     background: linear-gradient(rgba(246, 248, 239, 0.42), rgba(246, 248, 239, 0.42)),
-                url("./assets/araucania.jpg") center / cover no-repeat;
+                url("./assets/conguillio.jpg") center / cover no-repeat;
 }
 
 .pagina-nosotros > header,
@@ -753,7 +753,7 @@ body{
     z-index: 0;
     pointer-events: none;
     background: linear-gradient(rgba(246, 248, 239, 0.55), rgba(246, 248, 239, 0.55)),
-                url("./assets/araucania.jpg") center / cover no-repeat;
+                url("./assets/conguillio.jpg") center / cover no-repeat;
 }
 
 .pagina-interna > header,
@@ -772,7 +772,7 @@ body{
     text-align: center;
     color: #ffffff;
     border-radius: 20px;
-    background-image: linear-gradient(rgba(20, 45, 33, 0.55), rgba(20, 45, 33, 0.78)), url("./assets/araucania.jpg");
+    background-image: linear-gradient(rgba(20, 45, 33, 0.55), rgba(20, 45, 33, 0.78)), url("./assets/conguillio.jpg");
     background-size: cover;
     background-position: center;
     box-shadow: 0 12px 28px rgba(18, 40, 24, 0.45);

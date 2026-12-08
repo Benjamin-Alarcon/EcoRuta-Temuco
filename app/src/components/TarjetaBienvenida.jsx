@@ -6,9 +6,9 @@ export default function TarjetaBienvenida(){
                 <span>Vive la Araucanía</span>{" "}
                 <span>de una forma diferente</span>
             </h1>
-            <p>Canopy, rafting, cabalgatas, paintball y más experiencias en Pucón, Villarrica, Temuco y alrededores</p>
+            <p>Explora experiencias al aire libre en La Araucanía: canopy, rafting, cabalgatas y más.</p>
             <Link to="/experiencias" className="boton">
-                Ver todos los tours
+                Ver experiencias
             </Link>
         </section>
     )
