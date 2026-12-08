@@ -76,38 +76,49 @@ body{
     padding: 16px;
 }
 
-.portada{
-    padding: 60px 20px;
-    text-align: center;
+.portada {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap:20px;
+    justify-content: flex-end;
+    gap: 16px;
+    min-height: clamp(25rem, 40vw, 29rem);
+    padding: clamp(8.5rem, 19vw, 14rem) 20px 2.5rem;
+    text-align: center;
     color: antiquewhite;
     border-radius: 20px;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.6)), url("./assets/conguillio.jpg");
-    background-size:cover;
-    background-position:center;
+    background-color: #1f3d2b;
+    background-image:
+        linear-gradient(
+            180deg,
+            rgba(20, 45, 33, 0.08),
+            rgba(20, 45, 33, 0.74) clamp(8rem, 18vw, 13rem),
+            rgba(20, 45, 33, 0.86)
+        ),
+        url("./assets/conguillio.jpg");
+    background-size: cover;
+    background-position: center top;
     box-shadow: 0 12px 28px rgba(18, 40, 24, 0.45);
 }
 
-
-.portada h1{
-    font-size: 2rem;
+.portada h1 {
+    max-width: 28ch;
+    margin: 0;
+    font-size: clamp(1.8rem, 4.5vw, 3rem);
     line-height: 1.2;
-    margin: 0 0 16px 0;
-    background-color: #196d003d;
+    text-wrap: balance;
 }
 
-.portada h1 span{
-    display: block;
-}
-
-.portada p{
+.portada p {
     max-width: 600px;
-    font-size: 1.1rem;
+    margin: 0;
+    font-size: clamp(1rem, 2vw, 1.1rem);
     line-height: 1.5;
-    background-color: #196d003d;
+}
+
+.portada .boton:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 4px;
 }
 
 .boton{
@@ -681,18 +692,6 @@ body{
         padding: 16px;
     }
 
-    .portada{
-        padding: 40px 16px;
-    }
-
-    .portada h1{
-        font-size: 1.8rem;
-    }
-
-    .portada p{
-        font-size: 1rem;
-    }
-
     .presentacion {
         padding: 24px;
     }
@@ -737,14 +736,6 @@ body{
     .contenido{
         padding: 32px 24px;
     }
-
-    .portada{
-        padding: 80px 40px;
-    }
-
-    .portada h1{
-        font-size: 3rem;
-    }
 }
 /*---------------------------------PÁGINAS INTERNAS-----------------------------------------*/
 .pagina-interna::before {
@@ -755,6 +746,10 @@ body{
     pointer-events: none;
     background: linear-gradient(rgba(246, 248, 239, 0.55), rgba(246, 248, 239, 0.55)),
                 url("./assets/conguillio.jpg") center / cover no-repeat;
+}
+
+.pagina-interna:has(> main .portada)::before {
+    content: none;
 }
 
 .pagina-interna > header,
