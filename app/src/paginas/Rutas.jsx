@@ -64,22 +64,26 @@ export default function Rutas() {
   }
 
   return (
-    <section className="contenido">
+    <section className="contenido listado-rutas">
       <h1>Rutas y senderos</h1>
 
-      <div className="filtros">
-        {DIFICULTADES.map((opcion) => (
-          <button
-            key={opcion}
-            type="button"
-            className={`filtro${dificultad === opcion ? " activo" : ""}`}
-            aria-pressed={dificultad === opcion}
-            onClick={() => setDificultad(opcion)}
-          >
-            {opcion}
-          </button>
-        ))}
-        <span aria-live="polite">{visibles.length} rutas</span>
+      <div className="filtros filtros-rutas">
+        <div className="filtros-grupo" role="group" aria-label="Filtrar por dificultad">
+          {DIFICULTADES.map((opcion) => (
+            <button
+              key={opcion}
+              type="button"
+              className="filtro"
+              aria-pressed={dificultad === opcion}
+              onClick={() => setDificultad(opcion)}
+            >
+              {opcion}
+            </button>
+          ))}
+        </div>
+        <span className="rutas-contador" role="status">
+          {visibles.length} {visibles.length === 1 ? "ruta" : "rutas"}
+        </span>
       </div>
 
       <ListaUbicaciones
