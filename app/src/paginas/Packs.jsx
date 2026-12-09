@@ -72,33 +72,41 @@ function TarjetaPack({ pack }) {
 
 export default function Packs() {
   return (
-    <section className="contenido" aria-labelledby="titulo-packs">
-      <header className="encabezado-pagina">
-        <span className="presentacion-lugar">La Araucanía, Chile</span>
-        <h1 id="titulo-packs">Packs para inspirar tu viaje</h1>
-        <p>
-          Ideas para combinar actividades y destinos según tu forma de viajar.
-          Úsalas como punto de partida para organizar una salida por la región.
+    <section className="vista" id="vista-packs" aria-labelledby="titulo-packs">
+      <div className="vista-original">
+        <header className="con-foto encabezado-pagina">
+          <img
+            className="foto-encabezado"
+            src={`${import.meta.env.BASE_URL}img/maqueta/portada-packs.webp`}
+            style={{ objectPosition: "50% 51%" }}
+            alt=""
+          />
+          <span className="presentacion-lugar">La Araucanía, Chile</span>
+          <h1 id="titulo-packs">Packs para inspirar tu viaje</h1>
+          <p>
+            Ideas para combinar actividades y destinos según tu forma de viajar.
+            Úsalas como punto de partida para organizar una salida por la región.
+          </p>
+        </header>
+
+        <p className="nota-tarifas">
+          Estos packs son propuestas de recorrido, no productos reservables.
+          EcoRuta Temuco todavía no ofrece cotizaciones, pagos ni confirmación de cupos.
         </p>
-      </header>
 
-      <p className="nota-tarifas">
-        Estos packs son propuestas de recorrido, no productos reservables.
-        EcoRuta Temuco todavía no ofrece cotizaciones, pagos ni confirmación de cupos.
-      </p>
+        <section className="rejilla" aria-label="Ideas de packs">
+          {packs.map((pack) => <TarjetaPack key={pack.id} pack={pack} />)}
+        </section>
 
-      <section className="rejilla" aria-label="Ideas de packs">
-        {packs.map((pack) => <TarjetaPack key={pack.id} pack={pack} />)}
-      </section>
-
-      <section className="mensaje" aria-labelledby="packs-consideraciones">
-        <h2 id="packs-consideraciones">Organiza tu recorrido</h2>
-        <p>
-          Compara las <Link to="/rutas">rutas</Link> y los{" "}
-          <Link to="/destinos">destinos</Link> del sitio. Si una actividad
-          depende de un operador, confirma directamente sus condiciones.
-        </p>
-      </section>
+        <section className="mensaje" aria-labelledby="packs-consideraciones">
+          <h2 id="packs-consideraciones">Organiza tu recorrido</h2>
+          <p>
+            Compara las <Link to="/rutas">rutas</Link> y los{" "}
+            <Link to="/destinos">destinos</Link> del sitio. Si una actividad
+            depende de un operador, confirma directamente sus condiciones.
+          </p>
+        </section>
+      </div>
     </section>
   );
 }

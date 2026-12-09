@@ -33,8 +33,8 @@ export default function ListaMensajes() {
   }, []);
 
   return (
-    <section className="gestion-emprendimientos" aria-labelledby="titulo-mensajes">
-      <h3 id="titulo-mensajes">Mensajes recibidos</h3>
+    <section className="panel admin-registros gestion-emprendimientos" aria-labelledby="titulo-mensajes">
+      <h2 id="titulo-mensajes">Mensajes recibidos</h2>
 
       {cargando && (
         <p className="estado" role="status">

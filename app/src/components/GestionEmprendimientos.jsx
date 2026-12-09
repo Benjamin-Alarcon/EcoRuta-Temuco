@@ -64,8 +64,8 @@ export default function GestionEmprendimientos({ actualizar = 0 }) {
   }
 
   return (
-    <section className="gestion-emprendimientos" aria-labelledby="titulo-gestion">
-      <h3 id="titulo-gestion">Emprendimientos registrados</h3>
+    <section className="panel admin-registros gestion-emprendimientos" aria-labelledby="titulo-gestion">
+      <h2 id="titulo-gestion">Emprendimientos registrados</h2>
 
       {cargando && (
         <p className="estado" role="status">

@@ -5,19 +5,6 @@ import ListaUbicaciones from "../components/ListaUbicaciones.jsx";
 import TarjetaBienvenida from "../components/TarjetaBienvenida.jsx";
 import ClimaRuta from "../components/ClimaRuta.jsx";
 
-function rutaParaTarjeta(ruta) {
-  return {
-    id: ruta.id,
-    nombre: ruta.nombre,
-    imagen: `${import.meta.env.BASE_URL}${String(ruta.imagen).replace(/^\//, "")}`,
-    alt: ruta.alt,
-    tipo: ruta.dificultad,
-    etiqueta: ruta.accesible ? "Accesible" : "No accesible",
-    varianteEtiqueta: ruta.accesible ? "destacada" : "oferta",
-    duracion: `${ruta.distanciaKm} km`,
-  };
-}
-
 export default function Inicio() {
   const [rutas, setRutas] = useState([]);
   const [cargando, setCargando] = useState(true);
@@ -40,34 +27,47 @@ export default function Inicio() {
     cargarRutas();
   }, []);
 
+  const destacadas = rutas.slice(0, 3);
+
   return (
-    <div className="contenido">
+    <div className="vista" id="vista-inicio" aria-labelledby="titulo-inicio">
       <TarjetaBienvenida />
 
-      {cargando ? (
-        <p className="lista estado" role="status">
-          Cargando rutas…
-        </p>
-      ) : error ? (
-        <>
-          <h2>Clima actual en Temuco</h2>
-          <ClimaRuta rutaId={1} nombre="Temuco" />
-          <p className="lista estado error" role="alert">
-            {error}
-          </p>
-        </>
-      ) : (
-        <>
+      <section className="destacados" aria-labelledby="titulo-destacados">
+        <div className="destacados-cabecera">
           <h2 id="titulo-destacados">Lugares destacados</h2>
-          <ListaUbicaciones
-            ubicaciones={rutas.slice(0, 3).map(rutaParaTarjeta)}
-            ariaLabelledBy="titulo-destacados"
-            nivel={3}
-          />
-          <Link to="/rutas" className="boton">
-            Ver todas las rutas
-          </Link>
-        </>
+          <Link to="/rutas" className="ver-rutas">Ver todas las rutas</Link>
+        </div>
+        {cargando && <p className="estado" role="status">Cargando rutas…</p>}
+        {error && <p className="estado error" role="alert">{error}</p>}
+        {!cargando && !error && (
+          <ListaUbicaciones ubicaciones={destacadas} destacadas />
+        )}
+      </section>
+
+      {error && (
+        <section className="panel clima-inicio" aria-labelledby="titulo-clima-inicio">
+          <h2 id="titulo-clima-inicio">Clima actual en Temuco</h2>
+          <ClimaRuta rutaId={1} nombre="Temuco" nivel={3} />
+        </section>
+      )}
+
+      {destacadas.length > 0 && (
+        <section className="panel clima-inicio" aria-labelledby="titulo-clima-inicio">
+          <h2 id="titulo-clima-inicio">Clima en las rutas destacadas</h2>
+          <div className="clima-inicio-rejilla">
+            {destacadas.map((ruta) => (
+              <ClimaRuta
+                key={ruta.id}
+                rutaId={ruta.id}
+                nombre={ruta.nombre}
+                titulo={ruta.nombre}
+                resumen
+                nivel={3}
+              />
+            ))}
+          </div>
+        </section>
       )}
     </div>
   );

@@ -3,20 +3,14 @@ import { obtenerRutas } from "../rutas.js";
 import ListaUbicaciones from "../components/ListaUbicaciones.jsx";
 import ClimaRuta from "../components/ClimaRuta.jsx";
 
-const DIFICULTADES = ["todas", "baja", "media", "alta"];
+const DIFICULTADES = [
+  ["todas", "Todas"],
+  ["baja", "Baja"],
+  ["media", "Media"],
+  ["alta", "Alta"],
+];
 
-function rutaParaTarjeta(ruta) {
-  return {
-    id: ruta.id,
-    nombre: ruta.nombre,
-    imagen: `${import.meta.env.BASE_URL}${String(ruta.imagen).replace(/^\//, "")}`,
-    alt: ruta.alt,
-    tipo: ruta.dificultad,
-    etiqueta: ruta.accesible ? "Accesible" : "No accesible",
-    varianteEtiqueta: ruta.accesible ? "destacada" : "oferta",
-    duracion: `${ruta.distanciaKm} km`,
-  };
-}
+const fotoPortada = import.meta.env.BASE_URL + "img/maqueta/portada-rutas.webp";
 
 export default function Rutas() {
   const [rutas, setRutas] = useState([]);
@@ -46,57 +40,49 @@ export default function Rutas() {
       ? rutas
       : rutas.filter((ruta) => ruta.dificultad === dificultad);
 
-  if (cargando) {
-    return (
-      <section className="contenido">
-        <h1>Rutas y senderos</h1>
-        <p className="lista estado" role="status">
-          Cargando rutas…
-        </p>
-      </section>
-    );
-  }
-
-  if (error) {
-    return (
-      <section className="contenido">
-        <h1>Rutas y senderos</h1>
-        <h2>Clima actual en Temuco</h2>
-        <ClimaRuta rutaId={1} nombre="Temuco" />
-        <p className="lista estado error" role="alert">
-          {error}
-        </p>
-      </section>
-    );
-  }
-
   return (
-    <section className="contenido listado-rutas">
-      <h1>Rutas y senderos</h1>
+    <section className="vista" id="vista-rutas" aria-labelledby="titulo-rutas">
+      <header className="con-foto titulo-vista">
+        <img
+          className="foto-encabezado"
+          src={fotoPortada}
+          style={{ objectPosition: "50% 54%" }}
+          alt=""
+        />
+        <h1 id="titulo-rutas">Rutas y senderos</h1>
+        <p>Encuentra un recorrido según la distancia y la dificultad.</p>
+      </header>
 
-      <div className="filtros filtros-rutas">
-        <div className="filtros-grupo" role="group" aria-label="Filtrar por dificultad">
-          {DIFICULTADES.map((opcion) => (
-            <button
-              key={opcion}
-              type="button"
-              className="filtro"
-              aria-pressed={dificultad === opcion}
-              onClick={() => setDificultad(opcion)}
-            >
-              {opcion}
-            </button>
-          ))}
+      {cargando && <p className="panel estado" role="status">Cargando rutas…</p>}
+      {error && (
+        <div className="panel">
+          <p className="estado error" role="alert">{error}</p>
+          <ClimaRuta rutaId={1} nombre="Temuco" titulo="Clima actual en Temuco" />
         </div>
-        <span className="rutas-contador" role="status">
-          {visibles.length} {visibles.length === 1 ? "ruta" : "rutas"}
-        </span>
-      </div>
+      )}
 
-      <ListaUbicaciones
-        ubicaciones={visibles.map(rutaParaTarjeta)}
-        titulo="Rutas y senderos"
-      />
+      {!cargando && !error && (
+        <>
+          <div className="panel barra-filtros">
+            <div className="grupo-filtros" role="group" aria-label="Filtrar por dificultad">
+              {DIFICULTADES.map(([valor, texto]) => (
+                <button
+                  key={valor}
+                  type="button"
+                  aria-pressed={dificultad === valor}
+                  onClick={() => setDificultad(valor)}
+                >
+                  {texto}
+                </button>
+              ))}
+            </div>
+            <p id="cuenta-rutas" role="status">
+              {visibles.length} {visibles.length === 1 ? "ruta" : "rutas"}
+            </p>
+          </div>
+          <ListaUbicaciones ubicaciones={visibles} />
+        </>
+      )}
     </section>
   );
 }

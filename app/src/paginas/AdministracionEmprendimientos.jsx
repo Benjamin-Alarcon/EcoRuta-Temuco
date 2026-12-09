@@ -8,25 +8,23 @@ export default function AdministracionEmprendimientos() {
   const [version, setVersion] = useState(0);
 
   return (
-    <div className="contenido">
-      <section className="encabezado-pagina" aria-labelledby="titulo-administracion">
-        <span className="presentacion-lugar">EcoRuta Temuco</span>
+    <section className="vista" id="vista-administracion" aria-labelledby="titulo-administracion">
+      <header className="titulo-vista">
         <h1 id="titulo-administracion">Administración</h1>
         <p>
           Revisa solicitudes, administra los emprendimientos publicados y consulta
           los mensajes recibidos.
         </p>
-      </section>
+      </header>
 
-      <section className="rejilla" aria-label="Gestión de emprendimientos">
+      <div className="admin-rejilla">
         <FormularioEmprendimiento onCreado={() => setVersion((actual) => actual + 1)} />
         <GestionEmprendimientos actualizar={version} />
-      </section>
-
-      <SolicitudesEmprendimiento
-        onAprobada={() => setVersion((actual) => actual + 1)}
-      />
-      <ListaMensajes />
-    </div>
+        <SolicitudesEmprendimiento
+          onAprobada={() => setVersion((actual) => actual + 1)}
+        />
+        <ListaMensajes />
+      </div>
+    </section>
   );
 }

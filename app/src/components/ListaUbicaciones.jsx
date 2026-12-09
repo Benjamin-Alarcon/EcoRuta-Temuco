@@ -1,27 +1,19 @@
 import TarjetaUbicacion from "./TarjetaUbicacion.jsx";
 
-export default function ListaUbicaciones({ ubicaciones, titulo = "Rutas destacadas", nivel = 2, ariaLabelledBy }) {
+export default function ListaUbicaciones({ ubicaciones, destacadas = false }) {
+  const tarjetas = ubicaciones.map((ruta) => (
+    <TarjetaUbicacion key={ruta.id} ruta={ruta} destacada={destacadas} />
+  ));
+
+  if (destacadas) return <div className="tarjetas">{tarjetas}</div>;
+
   return (
     <section
       id="experiencias"
-      className="tours tours-rutas"
-      aria-labelledby={ariaLabelledBy}
-      aria-label={ariaLabelledBy ? undefined : titulo}
+      className="tarjetas rejilla-vista lista-rutas-original"
+      aria-label="Listado de rutas"
     >
-      {ubicaciones.map((ubicacion) => (
-        <TarjetaUbicacion
-          key={ubicacion.id}
-          id={ubicacion.id}
-          nombre={ubicacion.nombre}
-          imagen={ubicacion.imagen}
-          alt={ubicacion.alt}
-          tipo={ubicacion.tipo}
-          etiqueta={ubicacion.etiqueta}
-          varianteEtiqueta={ubicacion.varianteEtiqueta}
-          duracion={ubicacion.duracion}
-          nivel={nivel}
-        />
-      ))}
+      {tarjetas}
     </section>
   );
 }

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Routes, Route, matchPath, useLocation } from "react-router";
+import { EN_PUBLICACION } from "./api.js";
 import AvisoPublicacion from "./components/AvisoPublicacion.jsx";
 import Encabezado from "./components/Encabezado.jsx";
 import PiePagina from "./components/PiePagina.jsx";
@@ -17,6 +18,7 @@ import NoEncontrada from "./paginas/NoEncontrada.jsx";
 
 const titulosPorRuta = {
   "/": "Inicio",
+  "/aplicacion": "Aplicación",
   "/rutas": "Rutas",
   "/destinos": "Destinos",
   "/experiencias": "Experiencias",
@@ -48,9 +50,9 @@ function App() {
   }, [pathname]);
 
   return (
-    <div className="pagina-interna">
+    <div className="sitio-maqueta">
       <a
-        className="salto-contenido"
+        className="salto"
         href="#contenido-principal"
         onClick={(evento) => {
           evento.preventDefault();
@@ -59,11 +61,23 @@ function App() {
       >
         Saltar al contenido
       </a>
+      <img
+        className="fondo-pagina"
+        src={`${import.meta.env.BASE_URL}img/maqueta/fondo.webp`}
+        alt=""
+      />
       <Encabezado />
-      <main id="contenido-principal" tabIndex={-1}>
+      <main className="contenido" id="contenido-principal" tabIndex={-1}>
         <AvisoPublicacion />
+        {pathname === "/aplicacion" && !EN_PUBLICACION && (
+          <aside className="panel aviso-app" aria-label="Vista de aplicación">
+            <strong>Aplicación de EcoRuta</strong>
+            <p>Explora las rutas, consulta el clima y busca ubicaciones en OpenStreetMap.</p>
+          </aside>
+        )}
         <Routes>
           <Route path="/" element={<Inicio />} />
+          <Route path="/aplicacion" element={<Inicio />} />
           <Route path="/rutas" element={<Rutas />} />
           <Route path="/rutas/:id" element={<DetalleRuta />} />
           <Route path="/destinos" element={<Destinos />} />

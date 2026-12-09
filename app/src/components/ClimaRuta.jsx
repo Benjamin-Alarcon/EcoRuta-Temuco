@@ -1,15 +1,12 @@
 import { useEffect, useState } from "react";
-import {
-  cargarClima,
-  describirCielo,
-  mostrarAviso,
-} from "../clima.js";
+import { cargarClima, describirCielo, mostrarAviso } from "../clima.js";
 
 export default function ClimaRuta({
   rutaId,
   nombre,
   resumen = false,
   nivel = 2,
+  titulo = "Clima en la ruta",
 }) {
   const [resultado, setResultado] = useState({ estado: "cargando" });
 
@@ -39,15 +36,15 @@ export default function ClimaRuta({
 
   return (
     <section className="clima" aria-label={`Clima en ${nombre}`}>
-      <Titulo className="clima-titulo">Clima en la ruta</Titulo>
+      <Titulo className="clima-titulo">{titulo}</Titulo>
 
       <p className="clima-estado" role="status">
         {estado === "cargando" && "Cargando clima…"}
         {estado === "listo" && (resumen
-          ? `${clima.temperature_2m} °C · ${describirCielo(clima.weather_code)}`
+          ? `${clima.temperature_2m} °C · ${describirCielo(clima.weather_code)} · Viento ${clima.wind_speed_10m} km/h`
           : "Clima actualizado.")}
         {estado === "sin-datos" && "Sin datos de clima para esta ruta."}
-        {estado === "error" && "No se pudo cargar el clima."}
+        {estado === "error" && "No se pudo cargar el clima en este momento."}
       </p>
 
       {clima && !resumen && (
@@ -66,16 +63,11 @@ export default function ClimaRuta({
               <dd>{describirCielo(clima.weather_code)}</dd>
             </div>
           </dl>
-
           <p className="clima-aviso">{mostrarAviso(clima)}</p>
         </>
       )}
 
-      {clima && (
-        <small>
-          Datos de <a href="https://open-meteo.com/">Open-Meteo</a>.
-        </small>
-      )}
+      <small>Datos de <a href="https://open-meteo.com/">Open-Meteo</a>.</small>
     </section>
   );
 }

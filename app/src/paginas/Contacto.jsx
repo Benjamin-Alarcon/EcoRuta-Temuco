@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router";
 import { API_URL } from "../api.js";
 
 const VACIO = {
@@ -16,7 +17,8 @@ function crearSolicitudKey() {
 }
 
 export default function Contacto() {
-  const [tipo, setTipo] = useState("mensaje");
+  const [parametros, setParametros] = useSearchParams();
+  const tipo = parametros.get("tramite") === "emprendimiento" ? "emprendimiento" : "mensaje";
   const [formulario, setFormulario] = useState(VACIO);
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState("");
@@ -28,7 +30,13 @@ export default function Contacto() {
   }
 
   function cambiarTipo(evento) {
-    setTipo(evento.target.value);
+    const nuevosParametros = new URLSearchParams(parametros);
+    if (evento.target.value === "emprendimiento") {
+      nuevosParametros.set("tramite", "emprendimiento");
+    } else {
+      nuevosParametros.delete("tramite");
+    }
+    setParametros(nuevosParametros, { replace: true });
     setError("");
     setConfirmacion("");
   }
@@ -106,14 +114,19 @@ export default function Contacto() {
   }
 
   return (
-    <div className="contenido">
-      <section className="encabezado-pagina" aria-labelledby="titulo-contacto">
-        <span className="presentacion-lugar">EcoRuta Temuco</span>
+    <section className="vista" id="vista-contacto" aria-labelledby="titulo-contacto">
+      <header className="con-foto titulo-vista">
+        <img
+          className="foto-encabezado"
+          src={`${import.meta.env.BASE_URL}img/maqueta/portada-contacto.webp`}
+          style={{ objectPosition: "56% 50%" }}
+          alt=""
+        />
         <h1 id="titulo-contacto">Contacto</h1>
         <p>Envíanos una consulta o presenta tu emprendimiento.</p>
-      </section>
+      </header>
 
-      <form className="formulario" onSubmit={enviar} aria-labelledby="titulo-form-contacto">
+      <form className="panel formulario formulario-vista" onSubmit={enviar} aria-labelledby="titulo-form-contacto">
         <h2 id="titulo-form-contacto">
           {tipo === "mensaje" ? "Contáctanos" : "Presenta tu emprendimiento"}
         </h2>
@@ -202,6 +215,6 @@ export default function Contacto() {
         {error && <p className="estado error" role="alert">{error}</p>}
         {confirmacion && <p className="estado" role="status">{confirmacion}</p>}
       </form>
-    </div>
+    </section>
   );
 }

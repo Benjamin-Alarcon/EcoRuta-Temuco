@@ -71,65 +71,70 @@ const EXPERIENCIAS = [
 
 export default function Experiencias() {
   return (
-    <div className="contenido">
-      <section
-        className="encabezado-pagina"
-        aria-labelledby="titulo-experiencias"
-      >
-        <span className="presentacion-lugar">La Araucanía, Chile</span>
-        <h1 id="titulo-experiencias">Experiencias para descubrir</h1>
-        <p>
-          Explora actividades al aire libre y lugares que forman parte de EcoRuta
-          Temuco. Elige una idea para planificar tu próxima salida.
-        </p>
-      </section>
+    <section className="vista" id="vista-experiencias" aria-labelledby="titulo-experiencias">
+      <div className="vista-original">
+        <header className="con-foto encabezado-pagina">
+          <img
+            className="foto-encabezado"
+            src={`${import.meta.env.BASE_URL}img/maqueta/portada-experiencias.webp`}
+            style={{ objectPosition: "57% 56%" }}
+            alt=""
+          />
+          <span className="presentacion-lugar">La Araucanía, Chile</span>
+          <h1 id="titulo-experiencias">Experiencias para descubrir</h1>
+          <p>
+            Explora actividades al aire libre y lugares que forman parte de EcoRuta
+            Temuco. Elige una idea para planificar tu próxima salida.
+          </p>
+        </header>
 
-      <section className="rejilla" aria-label="Actividades turísticas">
-        {EXPERIENCIAS.map((experiencia) => (
-          <article
-            key={experiencia.id}
-            id={experiencia.id}
-            className="tarjeta tarjeta-experiencia"
-          >
-            <div className="tarjeta-img">
-              <img
-                src={experiencia.imagen}
-                alt={experiencia.alt}
-                loading="lazy"
-              />
-              <span className="tarjeta-etiquetas">
-                <span className="etiqueta etiqueta-tipo">{experiencia.tipo}</span>
-              </span>
-            </div>
-            <div className="tarjeta-cuerpo">
-              <h2>{experiencia.nombre}</h2>
-              <p>{experiencia.descripcion}</p>
-              <p className="detalle-experiencia">
-                {experiencia.detalle}
-                {experiencia.enlaceRutas && (
-                  <>
-                    {" "}
-                    <Link to="/rutas">rutas disponibles</Link>.
-                  </>
-                )}
-              </p>
-            </div>
-          </article>
-        ))}
-      </section>
+        <section className="rejilla" aria-label="Actividades turísticas">
+          {EXPERIENCIAS.map((experiencia) => (
+            <article
+              key={experiencia.id}
+              id={experiencia.id}
+              className="tarjeta tarjeta-experiencia"
+            >
+              <div className="tarjeta-img">
+                <img
+                  src={experiencia.imagen}
+                  alt={experiencia.alt}
+                  loading="lazy"
+                />
+                <span className="tarjeta-etiquetas">
+                  <span className="etiqueta etiqueta-tipo">{experiencia.tipo}</span>
+                </span>
+              </div>
+              <div className="tarjeta-cuerpo">
+                <h2>{experiencia.nombre}</h2>
+                <p>{experiencia.descripcion}</p>
+                <p className="detalle-experiencia">
+                  {experiencia.detalle}
+                  {experiencia.enlaceRutas && (
+                    <>
+                      {" "}
+                      <Link to="/rutas">rutas disponibles</Link>.
+                    </>
+                  )}
+                </p>
+              </div>
+            </article>
+          ))}
+        </section>
 
-      <section className="mensaje" aria-labelledby="experiencias-planifica">
-        <h2 id="experiencias-planifica">Planifica con información actualizada</h2>
-        <p>
-          Estas actividades son ideas para explorar la región. Las fotos ilustran
-          cada actividad, pero no acreditan proveedores ni cupos disponibles.
-          EcoRuta Temuco aún no publica precios ni reservas para ellas. Confirma
-          condiciones con cada recinto u operador antes de viajar.
-        </p>
-        <Link to="/packs" className="boton">
-          Ver ideas de packs
-        </Link>
-      </section>
-    </div>
+        <section className="mensaje" aria-labelledby="experiencias-planifica">
+          <h2 id="experiencias-planifica">Planifica con información actualizada</h2>
+          <p>
+            Estas actividades son ideas para explorar la región. Las fotos ilustran
+            cada actividad, pero no acreditan proveedores ni cupos disponibles.
+            EcoRuta Temuco aún no publica precios ni reservas para ellas. Confirma
+            condiciones con cada recinto u operador antes de viajar.
+          </p>
+          <Link to="/packs" className="boton">
+            Ver ideas de packs
+          </Link>
+        </section>
+      </div>
+    </section>
   );
 }

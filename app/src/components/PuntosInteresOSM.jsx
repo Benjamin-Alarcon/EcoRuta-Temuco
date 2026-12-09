@@ -199,10 +199,10 @@ export default function PuntosInteresOSM() {
   }
 
   return (
-    <section aria-labelledby="titulo-osm">
+    <section className="panel mapa" aria-labelledby="titulo-osm">
       <h2 id="titulo-osm">Lugares en OpenStreetMap</h2>
-      <div className="busqueda-destino">
-        <label htmlFor="destino-osm">Elige un destino público de EcoRuta</label>
+      <label htmlFor="destino-osm">Elige un destino público de EcoRuta</label>
+      <div className="busqueda-destino mapa-controles">
         <select id="destino-osm" value={destino} onChange={cambiarDestino}>
           {DESTINOS.map((opcion) => (
             <option key={opcion} value={opcion}>{opcion}</option>
@@ -223,35 +223,33 @@ export default function PuntosInteresOSM() {
       </div>
       <div className={error ? "lista estado error" : undefined} role="alert">{error}</div>
       {lugares.length > 0 && (
-        <>
-          <div className="puntos-osm">
-            {lugares.map((lugar) => {
-              const nombre = lugar.name || lugar.display_name?.split(",")[0] || busqueda.destino;
-              const lat = Number(lugar.lat);
-              const lon = Number(lugar.lon);
-              const enlace = lugar.osm_type && lugar.osm_id
-                ? `https://www.openstreetmap.org/${lugar.osm_type}/${lugar.osm_id}`
-                : `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=15/${lat}/${lon}`;
-              return (
-                <article className="tarjeta tarjeta-osm" key={`${lugar.osm_type}-${lugar.osm_id}`}>
-                  <div className="tarjeta-texto">
-                    <h3>{nombre}</h3>
-                    <p>{lugar.display_name}</p>
-                    <a href={enlace} target="_blank" rel="noreferrer">Ver {nombre} en OpenStreetMap</a>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-          <p className="puntos-osm-atribucion">
-            Datos ©{" "}
-            <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
-              OpenStreetMap contributors
-            </a>
-            , disponibles bajo licencia ODbL.
-          </p>
-        </>
+        <div className="puntos-osm">
+          {lugares.map((lugar) => {
+            const nombre = lugar.name || lugar.display_name?.split(",")[0] || busqueda.destino;
+            const lat = Number(lugar.lat);
+            const lon = Number(lugar.lon);
+            const enlace = lugar.osm_type && lugar.osm_id
+              ? `https://www.openstreetmap.org/${lugar.osm_type}/${lugar.osm_id}`
+              : `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=15/${lat}/${lon}`;
+            return (
+              <article className="tarjeta tarjeta-osm" key={`${lugar.osm_type}-${lugar.osm_id}`}>
+                <div className="tarjeta-texto">
+                  <h3>{nombre}</h3>
+                  <p>{lugar.display_name}</p>
+                  <a href={enlace} target="_blank" rel="noreferrer">Ver {nombre} en OpenStreetMap</a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
       )}
+      <p className="puntos-osm-atribucion atribucion-mapa">
+        Datos ©{" "}
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
+          OpenStreetMap contributors
+        </a>
+        , disponibles bajo licencia ODbL.
+      </p>
     </section>
   );
 }

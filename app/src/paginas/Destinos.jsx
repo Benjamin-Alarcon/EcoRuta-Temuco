@@ -67,50 +67,58 @@ const DESTINOS = [
 
 export default function Destinos() {
   return (
-    <section className="contenido" aria-labelledby="titulo-destinos">
-      <header className="encabezado-pagina">
-        <span className="presentacion-lugar">La Araucanía, Chile</span>
-        <h1 id="titulo-destinos">Destinos y tarifas</h1>
-        <p>Compara accesos, tarifas de referencia y recomendaciones para tu visita.</p>
-        <a
-          href="#destino-osm"
-          onClick={(evento) => {
-            evento.preventDefault();
-            document.getElementById("destino-osm")?.focus();
-          }}
-        >
-          Ir al buscador
-        </a>
-      </header>
+    <section className="vista" id="vista-destinos" aria-labelledby="titulo-destinos">
+      <div className="destinos-original">
+        <header className="con-foto titulo-vista">
+          <img
+            className="foto-encabezado"
+            src={`${import.meta.env.BASE_URL}img/maqueta/portada-destinos.webp`}
+            style={{ objectPosition: "50% 51%" }}
+            alt=""
+          />
+          <h1 id="titulo-destinos">Destinos y tarifas</h1>
+          <p>Compara accesos, tarifas de referencia y recomendaciones para tu visita.</p>
+          <a
+            className="boton salto-mapa"
+            href="#destino-osm"
+            onClick={(evento) => {
+              evento.preventDefault();
+              document.getElementById("destino-osm")?.focus();
+            }}
+          >
+            Ir al buscador
+          </a>
+        </header>
 
-      <section className="rejilla" aria-label="Listado de destinos">
-        {DESTINOS.map((destino) => (
-          <article key={destino.nombre} className="tarjeta tarjeta-destino">
-            <div className="tarjeta-img">
-              <img src={destino.imagen} alt={destino.alt} loading="lazy" />
-              <div className="tarjeta-etiquetas">
-                <span className="etiqueta etiqueta-tipo">{destino.comuna}</span>
-                <span className={`etiqueta etiqueta-${destino.variante}`}>{destino.etiqueta}</span>
+        <section className="rejilla original-rejilla" aria-label="Listado de destinos">
+          {DESTINOS.map((destino) => (
+            <article key={destino.nombre} className="tarjeta tarjeta-destino">
+              <div className="tarjeta-img">
+                <img src={destino.imagen} alt={destino.alt} loading="lazy" />
+                <div className="tarjeta-etiquetas">
+                  <span className="etiqueta etiqueta-tipo">{destino.comuna}</span>
+                  <span className={`etiqueta etiqueta-${destino.variante}`}>{destino.etiqueta}</span>
+                </div>
               </div>
-            </div>
-            <div className="tarjeta-cuerpo">
-              <h2>{destino.nombre}</h2>
-              <p>{destino.descripcion}</p>
-              <dl className="ficha">
-                {destino.datos.map(([nombre, valor]) => (
-                  <div key={nombre}><dt>{nombre}</dt>{" "}<dd>{valor}</dd></div>
-                ))}
-              </dl>
-              <p className="aviso-seguridad"><strong>Seguridad:</strong> {destino.seguridad}</p>
-            </div>
-          </article>
-        ))}
-      </section>
+              <div className="tarjeta-cuerpo">
+                <h2>{destino.nombre}</h2>
+                <p>{destino.descripcion}</p>
+                <dl className="ficha">
+                  {destino.datos.map(([nombre, valor]) => (
+                    <div key={nombre}><dt>{nombre}</dt>{" "}<dd>{valor}</dd></div>
+                  ))}
+                </dl>
+                <p className="aviso-seguridad"><strong>Seguridad:</strong> {destino.seguridad}</p>
+              </div>
+            </article>
+          ))}
+        </section>
 
-      <p className="nota-tarifas">
-        Confirma las tarifas referenciales y los horarios con CONAF, los recintos o los operadores antes de viajar.
-      </p>
-      <PuntosInteresOSM />
+        <p className="nota-tarifas">
+          Confirma las tarifas referenciales y los horarios con CONAF, los recintos o los operadores antes de viajar.
+        </p>
+        <PuntosInteresOSM />
+      </div>
     </section>
   );
 }

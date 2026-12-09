@@ -1,13 +1,62 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { API_URL } from "../api.js";
+import { API_URL, EN_PUBLICACION } from "../api.js";
+
+const EMPRENDIMIENTOS_PUBLICADOS = [
+  {
+    id: "textileria-yovana-morales",
+    nombre: "Textilería Yovana Morales Huenchuman",
+    descripcion: "Prendas y artículos decorativos en lana de oveja teñida con productos naturales. Cuenta con el Sello Manos Campesinas de INDAP.",
+    foto: "tejido-referencial",
+    alt: "Tejido mapuche con diseño geométrico",
+    leyenda: "Foto referencial de tejido mapuche",
+  },
+  {
+    id: "tain-pewman",
+    nombre: "Cooperativa Taiñ Pewman",
+    descripcion: "Agrupación de artesanas textiles de Toltén que trabaja el telar y los tintes naturales, comercializando sus creaciones de forma colectiva.",
+    foto: "tainpewman",
+    alt: "Imagen de la Cooperativa Taiñ Pewman",
+  },
+  {
+    id: "la-rueka",
+    nombre: "La Rueka Gestión Creativa",
+    descripcion: "Agrupación que acompaña a mujeres artesanas del textil de Pucón, Villarrica y Loncoche con formación, catálogos y difusión de sus obras.",
+    foto: "la-rueca",
+    alt: "Imagen de La Rueka Gestión Creativa",
+  },
+];
+
+function FotoEmprendimiento({ nombre }) {
+  const perfil = EMPRENDIMIENTOS_PUBLICADOS.find((item) => item.nombre === nombre);
+  if (!perfil) return null;
+
+  const imagen = (
+    <img
+      src={`${import.meta.env.BASE_URL}img/maqueta/${perfil.foto}.webp`}
+      alt={perfil.alt}
+      loading="lazy"
+    />
+  );
+
+  if (!perfil.leyenda) return imagen;
+
+  return (
+    <figure className="foto-oficio">
+      {imagen}
+      <figcaption>{perfil.leyenda}</figcaption>
+    </figure>
+  );
+}
 
 export default function Emprendimientos() {
-  const [emprendimientos, setEmprendimientos] = useState([]);
-  const [cargando, setCargando] = useState(true);
+  const [emprendimientos, setEmprendimientos] = useState(EN_PUBLICACION ? EMPRENDIMIENTOS_PUBLICADOS : []);
+  const [cargando, setCargando] = useState(!EN_PUBLICACION);
   const [error, setError] = useState("");
 
   useEffect(() => {
+    if (EN_PUBLICACION) return undefined;
+
     let activo = true;
 
     async function cargarEmprendimientos() {
@@ -41,74 +90,64 @@ export default function Emprendimientos() {
     };
   }, []);
 
-  if (cargando) {
-    return (
-      <p className="lista estado" role="status">
-        Cargando emprendimientos…
-      </p>
-    );
-  }
-
-  if (error) {
-    return (
-      <p className="lista estado error" role="alert">
-        {error}
-      </p>
-    );
-  }
-
   return (
-    <div className="contenido">
-      <section className="encabezado-pagina" aria-labelledby="titulo-emprendimientos">
-        <span className="presentacion-lugar">La Araucanía, Chile</span>
+    <section className="vista" id="vista-emprendimientos" aria-labelledby="titulo-emprendimientos">
+      <header className="con-foto titulo-vista">
+        <img
+          className="foto-encabezado"
+          src={`${import.meta.env.BASE_URL}img/maqueta/portada-emprendimientos.webp`}
+          style={{ objectPosition: "56% 50%" }}
+          alt=""
+        />
         <h1 id="titulo-emprendimientos">Emprendimientos locales</h1>
-        <p>
-          Artesanía, textiles y oficios de la región. Apoya a talleres y cooperativas
-          que mantienen viva la cultura de La Araucanía.
-        </p>
-      </section>
+        <p>Conoce a quienes trabajan y crean en La Araucanía.</p>
+      </header>
 
-      <section className="filtros" aria-label="Resumen de emprendimientos">
-        <span aria-live="polite">
-          {emprendimientos.length}{" "}
-          {emprendimientos.length === 1 ? "emprendimiento" : "emprendimientos"}
-        </span>
-      </section>
+      {cargando && <p className="lista estado" role="status">Cargando emprendimientos…</p>}
+      {error && <p className="lista estado error" role="alert">{error}</p>}
+      {!cargando && !error && (
+        <>
+          {!EN_PUBLICACION && (
+            <p className="estado" role="status">
+              {emprendimientos.length}{" "}
+              {emprendimientos.length === 1 ? "emprendimiento" : "emprendimientos"}
+            </p>
+          )}
+          {emprendimientos.length > 0 && (
+            <section className="tarjetas rejilla-vista" aria-label="Listado de emprendimientos">
+              {emprendimientos.map((emprendimiento) => (
+                <article key={emprendimiento.id} className="tarjeta tarjeta-emprendimiento">
+                  <FotoEmprendimiento nombre={emprendimiento.nombre} />
+                  <div className="tarjeta-texto">
+                    <h2>{emprendimiento.nombre}</h2>
+                    <p>{emprendimiento.descripcion}</p>
+                    {(emprendimiento.correo || emprendimiento.numero) && (
+                      <dl className="ficha">
+                        {emprendimiento.correo && (
+                          <div>
+                            <dt>Correo:</dt>{" "}
+                            <dd><a href={`mailto:${emprendimiento.correo}`}>{emprendimiento.correo}</a></dd>
+                          </div>
+                        )}
+                        {emprendimiento.numero && (
+                          <div><dt>Número:</dt>{" "}<dd>{emprendimiento.numero}</dd></div>
+                        )}
+                      </dl>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </section>
+          )}
+        </>
+      )}
 
-      <section className="rejilla" aria-label="Listado de emprendimientos">
-        {emprendimientos.map((emprendimiento) => (
-          <article key={emprendimiento.id} className="tarjeta tarjeta-emprendimiento">
-            <div className="tarjeta-cuerpo">
-              <h2>{emprendimiento.nombre}</h2>
-              <p>{emprendimiento.descripcion}</p>
-              <dl className="ficha">
-                <div>
-                  <dt>Correo:</dt>{" "}
-                  <dd>
-                    <a href={`mailto:${emprendimiento.correo}`}>
-                      {emprendimiento.correo}
-                    </a>
-                  </dd>
-                </div>
-                <div>
-                  <dt>Número:</dt> <dd>{emprendimiento.numero}</dd>
-                </div>
-              </dl>
-            </div>
-          </article>
-        ))}
-      </section>
-
-      <section className="mensaje">
-        <h2>¿Tienes un emprendimiento local?</h2>
-        <p>
-          Si tienes un taller, cooperativa o pyme en La Araucanía y quieres sumarte a
-          EcoRuta Temuco, revisa el estado de nuestro canal de contacto.
-        </p>
-        <Link to="/contacto" className="boton">
-          presentar mi emprendimiento
+      <section className="panel llamada" aria-labelledby="titulo-llamada-emprendimiento">
+        <h2 id="titulo-llamada-emprendimiento">¿Tienes un emprendimiento local?</h2>
+        <Link to="/contacto?tramite=emprendimiento" className="boton">
+          Presentar mi emprendimiento
         </Link>
       </section>
-    </div>
+    </section>
   );
 }

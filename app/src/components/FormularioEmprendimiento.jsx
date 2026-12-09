@@ -59,8 +59,8 @@ export default function FormularioEmprendimiento({ onCreado }) {
   }
 
   return (
-    <form className="formulario" onSubmit={enviar} aria-labelledby="titulo-form-emprendimiento">
-      <h4 id="titulo-form-emprendimiento">Nuevo emprendimiento</h4>
+    <form className="panel formulario formulario-vista" onSubmit={enviar} aria-labelledby="titulo-form-emprendimiento">
+      <h2 id="titulo-form-emprendimiento">Nuevo emprendimiento</h2>
 
       <label htmlFor="emp-nombre">Nombre</label>
       <input

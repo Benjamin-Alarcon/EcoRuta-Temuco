@@ -3,116 +3,91 @@ import { Link, useParams } from "react-router";
 import { obtenerRuta } from "../rutas.js";
 import ClimaRuta from "../components/ClimaRuta.jsx";
 
+const fotosMaqueta = new Set([
+  "img/cerro-nielol-detalles.jpg",
+  "img/parque-nacional-huerquehue-detalles.jpg",
+  "img/conguillio-detalles.jpg",
+  "img/volcan-villarrica-detalles.jpg",
+  "img/nevado-de-sollipulli-detalles.jpg",
+]);
+
 export default function DetalleRuta() {
   const { id } = useParams();
-  const [ruta, setRuta] = useState(null);
-  const [cargando, setCargando] = useState(true);
-  const [error, setError] = useState("");
-  const [noEncontrada, setNoEncontrada] = useState(false);
+  const [consulta, setConsulta] = useState(null);
 
   useEffect(() => {
-    let activo = true;
+    let vigente = true;
 
-    async function cargarRuta() {
-      try {
-        setCargando(true);
-        setError("");
-        setNoEncontrada(false);
+    obtenerRuta(id).then(
+      (ruta) => {
+        if (vigente) setConsulta({ id, ruta, error: false });
+      },
+      () => {
+        if (vigente) setConsulta({ id, ruta: null, error: true });
+      },
+    );
 
-        const datos = await obtenerRuta(id);
-        if (!datos) {
-          if (activo) setNoEncontrada(true);
-          return;
-        }
-        if (activo) setRuta(datos);
-      } catch {
-        if (activo) {
-          setError("No se pudo cargar la ruta. ¿Está corriendo la API?");
-        }
-      } finally {
-        if (activo) setCargando(false);
-      }
-    }
-
-    cargarRuta();
     return () => {
-      activo = false;
+      vigente = false;
     };
   }, [id]);
 
-  if (cargando) {
+  if (consulta?.id !== id) {
     return (
-      <p className="detalle-aviso" role="status">
-        Cargando ruta…
-      </p>
-    );
-  }
-
-  if (error) {
-    return (
-      <section className="contenido">
-        <p className="detalle-aviso estado error" role="alert">
-          {error}
-        </p>
-        <Link to="/rutas" className="boton">
-          Volver a rutas
-        </Link>
+      <section className="vista" aria-labelledby="titulo-detalle">
+        <header className="titulo-vista"><h1 id="titulo-detalle">Detalle de la ruta</h1></header>
+        <p className="panel estado" role="status">Cargando ruta…</p>
       </section>
     );
   }
 
-  if (noEncontrada || !ruta) {
+  const { ruta, error } = consulta;
+  if (!ruta) {
     return (
-      <section className="contenido">
-        <p className="detalle-aviso" role="status">
-          Ruta no encontrada
-        </p>
-        <Link to="/rutas" className="boton">
-          Volver a rutas
-        </Link>
+      <section className="vista" aria-labelledby="titulo-detalle">
+        <header className="titulo-vista">
+          <h1 id="titulo-detalle">{error ? "Detalle de la ruta" : "Ruta no encontrada"}</h1>
+        </header>
+        <div className="panel detalle">
+          {error && (
+            <p className="estado error" role="alert">
+              No se pudo cargar la ruta. ¿Está corriendo la API?
+            </p>
+          )}
+          <Link to="/rutas" className="volver">← Volver a rutas</Link>
+        </div>
       </section>
     );
   }
+
+  const archivo = String(ruta.imagenUbicacion ?? ruta.imagen).replace(/^\/+/, "");
+  const imagen = import.meta.env.BASE_URL + (fotosMaqueta.has(archivo)
+    ? archivo.replace(/^img\//, "img/maqueta/").replace(/\.jpg$/, ".webp")
+    : archivo);
+  const distancia = ruta.distanciaKm.toLocaleString("es-CL") + " km";
+  const ubicacion = encodeURIComponent(`${ruta.nombre}, La Araucanía, Chile`);
 
   return (
-    <section className="contenido detalle-ruta">
-      <nav className="detalle-navegacion">
-        <Link to="/rutas" className="boton-volver">
-          ← Volver a rutas
-        </Link>
-      </nav>
+    <section className="vista" id={`vista-ruta-${ruta.id}`} aria-labelledby="titulo-detalle">
+      <header className="titulo-vista">
+        <h1 id="titulo-detalle">{ruta.nombre}</h1>
+        <p>{distancia} · Dificultad {ruta.dificultad}</p>
+      </header>
 
-      <div className="detalle-imagen-destacada">
-        <img
-          src={`${import.meta.env.BASE_URL}${String(ruta.imagen).replace(/^\//, "")}`}
-          alt={ruta.alt}
-        />
-      </div>
-
-      <section className="detalle-datos detalle-resumen">
-        <h1 className="detalle-titulo">{ruta.nombre}</h1>
-        <p className="detalle-descripcion">{ruta.descripcion}</p>
-
-        <dl className="detalle-ficha">
-          <div>
-            <dt>Distancia</dt>
-            <dd>{ruta.distanciaKm} km</dd>
-          </div>
-          <div>
-            <dt>Dificultad</dt>
-            <dd>{ruta.dificultad}</dd>
-          </div>
-          <div>
-            <dt>Accesibilidad</dt>
-            <dd>{ruta.accesible ? "Accesible" : "No accesible"}</dd>
-          </div>
+      <article className="panel detalle">
+        <Link to="/rutas" className="volver">← Volver a rutas</Link>
+        <img src={imagen} alt={ruta.altUbicacion ?? ruta.alt} loading="lazy" />
+        <p>{ruta.descripcion}</p>
+        <dl className="ficha">
+          <div><dt>Distancia</dt><dd>{distancia}</dd></div>
+          <div><dt>Dificultad</dt><dd>{ruta.dificultad}</dd></div>
+          <div><dt>Accesibilidad</dt><dd>{ruta.accesible ? "Accesible" : "No accesible"}</dd></div>
         </dl>
-      </section>
+      </article>
 
-      <div className="detalle-plan">
+      <div className="detalle-plan detalle-servicios">
         <ClimaRuta key={ruta.id} rutaId={ruta.id} nombre={ruta.nombre} />
-
-        <section className="detalle-datos detalle-visitas">
+        <section className="panel detalle-visitas">
           <h2>Visitas guiadas</h2>
           <p>
             <strong>Disponibilidad por confirmar.</strong> Consulta con la
@@ -121,31 +96,13 @@ export default function DetalleRuta() {
         </section>
       </div>
 
-      <section className="detalle-datos detalle-ubicacion">
-        <img
-        src={`${import.meta.env.BASE_URL}${(ruta.imagenUbicacion ?? ruta.imagen).replace(/^\/+/, "")}`}
-        alt={ruta.altUbicacion ?? ""}
-        loading="lazy"
-        />
-
-      <div>
+      <section className="panel detalle-ubicacion detalle-servicios">
         <h2>Ubicación</h2>
         <p>Busca {ruta.nombre} en Google Maps.</p>
-
-        <a
-          className="boton"
-          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-            `${ruta.nombre}, La Araucanía, Chile`
-          )}`}
-          >
+        <a className="boton" href={"https://www.google.com/maps/search/?api=1&query=" + ubicacion}>
           Abrir en Google Maps
         </a>
-        </div>
       </section>
-
-      <Link to="/rutas" className="boton">
-        Volver a rutas
-      </Link>
     </section>
   );
 }

@@ -1,7 +1,5 @@
+import { useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
-import { useState } from "react";
-
-const logoEcoruta = `${import.meta.env.BASE_URL}img/logoecoruta.svg`;
 
 const enlaces = [
   { texto: "Inicio", ruta: "/" },
@@ -12,9 +10,13 @@ const enlaces = [
   { texto: "Packs", ruta: "/packs" },
   { texto: "Nosotros", ruta: "/nosotros" },
   { texto: "Contacto", ruta: "/contacto" },
+  { texto: "Abrir aplicación", ruta: "/aplicacion" },
+  { texto: "Administración", ruta: "/administracion" },
 ];
+
 export default function Encabezado() {
   const [menuAbierto, setMenuAbierto] = useState(false);
+  const boton = useRef(null);
   const { pathname } = useLocation();
 
   function seleccionarEnlace(evento, destino) {
@@ -28,40 +30,42 @@ export default function Encabezado() {
     }
 
     setMenuAbierto(false);
-
     if (pathname === destino) {
       document.getElementById("contenido-principal")?.focus();
     }
   }
 
-  return (
-    <header>
-      <nav id="cont-nav" aria-label="Navegación principal">
-        <Link to="/" id="logo-link" onClick={(evento) => seleccionarEnlace(evento, "/")}>
-          <img src={logoEcoruta} alt="Logo EcoRuta Temuco" id="logo" />
-        </Link>
+  function cerrarConEscape(evento) {
+    if (evento.key === "Escape" && menuAbierto) {
+      setMenuAbierto(false);
+      boton.current?.focus();
+    }
+  }
 
+  return (
+    <header className="cabecera">
+      <nav className="navegacion" aria-label="Navegación principal" onKeyDown={cerrarConEscape}>
+        <Link className="marca" to="/" aria-label="EcoRuta, inicio" onClick={(evento) => seleccionarEnlace(evento, "/")}>
+          EcoRuta
+        </Link>
         <button
+          className="menu-boton"
           type="button"
-          id="menu-boton"
+          ref={boton}
           aria-label={menuAbierto ? "Cerrar menú" : "Abrir menú"}
           aria-expanded={menuAbierto}
-          aria-controls="nav-lista"
+          aria-controls="menu-principal"
           onClick={() => setMenuAbierto((abierto) => !abierto)}
         >
-          <span aria-hidden="true">☰</span>
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
         </button>
-
-        <ul id="nav-lista" role="list">
-          {enlaces.map((enlace) => (
-            <li key={enlace.ruta} className="boton-nav">
-              <NavLink
-                to={enlace.ruta}
-                onClick={(evento) => seleccionarEnlace(evento, enlace.ruta)}
-                end={enlace.ruta === "/"}
-                className={({ isActive }) => (isActive ? "activo" : "")}
-              >
-                {enlace.texto}
+        <ul className="menu" id="menu-principal">
+          {enlaces.map(({ texto, ruta }) => (
+            <li key={ruta}>
+              <NavLink to={ruta} onClick={(evento) => seleccionarEnlace(evento, ruta)} end={ruta === "/"}>
+                {texto}
               </NavLink>
             </li>
           ))}
