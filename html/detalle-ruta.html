@@ -8,11 +8,12 @@
     <link rel="stylesheet" href="../css/style.css">
     <script src="../script/detalle-ruta.js" defer></script>
     <script src="../script/site.js" defer></script>
+    <link rel="stylesheet" href="../recursos/ecoruta/base.css">
 </head>
-<body class="pagina-interna">
+<body class="pagina-interna tema-ecoruta" data-vista="detalle-ruta">
     <a class="salto-contenido" href="#contenido-principal">Saltar al contenido</a>
     <header><nav id="cont-nav" aria-label="Navegación principal">
-        <a href="../index.html" id="logo-link"><img src="../img/logoecoruta.svg" alt="Logo EcoRuta Temuco" id="logo"></a>
+        <a href="../index.html" id="logo-link"><img src="../recursos/ecoruta/imagenes/logo-ecoruta.png" alt="EcoRuta, inicio" width="1729" height="576"></a>
         <button type="button" id="menu-boton" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-lista"><span aria-hidden="true">☰</span></button>
         <ul id="nav-lista" role="list">
             <li class="boton-nav"><a href="../index.html">Inicio</a></li><li class="boton-nav"><a href="rutas.html">Rutas</a></li>
@@ -26,8 +27,12 @@
         <section id="detalle-contenido" aria-live="polite"><p class="detalle-aviso" role="status">Cargando ruta…</p></section>
     </main>
     <footer id="contacto" class="pie"><div class="pie-contenedor">
-        <nav class="pie-columna" aria-label="Redes sociales"><h2>Contáctanos</h2><ul role="list"><li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><img src="../img/instagram.jpg" alt="" class="icono-red"> Instagram</a></li><li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><img src="../img/facebook.jpg" alt="" class="icono-red"> Facebook</a></li></ul></nav>
-        <nav class="pie-columna" aria-label="Enlaces del sitio"><h2>Explora</h2><ul role="list"><li><a href="rutas.html">Rutas</a></li><li><a href="rutas.html">Senderos</a></li><li><a href="experiencias.html#familia">Familia</a></li><li><a href="experiencias.html#camping">Camping</a></li><li><a href="emprendimientos.html">Emprendimientos</a></li></ul></nav>
-    </div><p class="copyright">EcoRuta Temuco</p></footer>
+        <nav class="pie-columna" aria-label="Redes sociales"><h2>Contáctanos</h2><ul role="list"><li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><img src="../recursos/ecoruta/imagenes/instagram.jpg" alt="" class="icono-red"> Instagram</a></li><li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><img src="../recursos/ecoruta/imagenes/facebook.jpg" alt="" class="icono-red"> Facebook</a></li></ul></nav>
+        <nav class="pie-columna" aria-label="Enlaces del sitio"><h2>Explora</h2><ul role="list"><li><a href="rutas.html" class="activo" aria-current="location">Rutas</a></li><li><a href="rutas.html">Senderos</a></li><li><a href="experiencias.html#familia">Familia</a></li><li><a href="experiencias.html#camping">Camping</a></li><li><a href="emprendimientos.html">Emprendimientos</a></li></ul></nav>
+    </div><p class="copyright">EcoRuta Temuco</p>
+        <div class="creditos-fotos">
+            <p>Foto de fondo: <a href="https://commons.wikimedia.org/wiki/File:Volc%C3%A1n_Llaima_y_Laguna_Conguill%C3%ADo,_desde_Sierra_Nevada.jpg">Volcán Llaima y Laguna Conguillío, desde Sierra Nevada</a>, de <a href="https://commons.wikimedia.org/wiki/User:Mpazmarzolo">Mpazmarzolo</a>. <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>.</p>
+        </div>
+    </footer>
 </body>
 </html>

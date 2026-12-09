@@ -6,14 +6,13 @@
     <title>Rutas y Senderos | EcoRuta Temuco</title>
     <link rel="stylesheet" href="../css/style.css">
     <script src="../script/clima.js" defer></script>
+    <link rel="stylesheet" href="../recursos/ecoruta/base.css">
 </head>
-<body class="pagina-interna">
+<body class="pagina-interna tema-ecoruta" data-vista="rutas">
     <a class="salto-contenido" href="#contenido-principal">Saltar al contenido</a>
     <header>
         <nav id="cont-nav" aria-label="Navegación principal">
-            <a href="../index.html" id="logo-link">
-                <img src="../img/logoecoruta.svg" alt="Logo EcoRuta Temuco" id="logo">
-            </a>
+            <a href="../index.html" id="logo-link"><img src="../recursos/ecoruta/imagenes/logo-ecoruta.png" alt="EcoRuta, inicio" width="1729" height="576"></a>
         <button type="button" id="menu-boton" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-lista"><span aria-hidden="true">☰</span></button>
 
             <ul id="nav-lista" role="list">
@@ -30,7 +29,11 @@
     </header>
 
     <main id="contenido-principal" class="contenido" tabindex="-1">
-        <h1 id="titulo-rutas">Rutas y senderos</h1>
+        <section class="encabezado-pagina portada-interna" aria-labelledby="titulo-rutas">
+            <span class="presentacion-lugar">La Araucanía, Chile</span>
+            <h1 id="titulo-rutas">Rutas y senderos</h1>
+            <p>Explora senderos según su dificultad y distancia. Consulta el clima antes de salir.</p>
+        </section>
 
         <section class="filtros" aria-label="Filtros de rutas">
             <div class="filtros-grupo" role="group" aria-label="Filtrar por dificultad">
@@ -59,7 +62,7 @@
 
             <article class="tarjeta tarjeta-ruta" data-id="1" data-dificultad="baja" data-distancia="4.5" data-lat="-38.7236" data-lon="-72.5883">
                 <div class="tarjeta-img">
-                    <img src="../img/cerro-nielol.jpg" alt="Bosque nativo, mirador y postal desde el cerro ñielol">
+                    <img src="../recursos/ecoruta/imagenes/cerro-nielol.webp" alt="Bosque nativo, mirador y postal desde el cerro ñielol">
                     <div class="tarjeta-etiquetas">
                         <span class="etiqueta etiqueta-tipo">baja</span>
                         <span class="etiqueta etiqueta-destacada">Accesible</span>
@@ -102,7 +105,7 @@
 
             <article class="tarjeta tarjeta-ruta" data-id="2" data-dificultad="media" data-distancia="12" data-lat="-39.1371" data-lon="-71.6591">
                 <div class="tarjeta-img">
-                    <img src="../img/llaima-volcano-642125.webp" alt="Volcán y bosque de la zona andina">
+                    <img src="../recursos/ecoruta/imagenes/llaima-volcano-642125.webp" alt="Volcán y bosque de la zona andina">
                     <div class="tarjeta-etiquetas">
                         <span class="etiqueta etiqueta-tipo">media</span>
                         <span class="etiqueta etiqueta-destacada">Accesible</span>
@@ -145,7 +148,7 @@
 
             <article class="tarjeta tarjeta-ruta" data-id="3" data-dificultad="alta" data-distancia="8" data-lat="-38.6551" data-lon="-71.6847">
                 <div class="tarjeta-img">
-                    <img src="../img/familia-camping.jpg" alt="Bosque y camping en la precordillera">
+                    <img src="../recursos/ecoruta/imagenes/familia-camping.webp" alt="Bosque y camping en la precordillera">
                     <div class="tarjeta-etiquetas">
                         <span class="etiqueta etiqueta-tipo">alta</span>
                         <span class="etiqueta etiqueta-destacada">Accesible</span>
@@ -188,7 +191,7 @@
 
             <article class="tarjeta tarjeta-ruta" data-id="4" data-dificultad="alta" data-distancia="12" data-lat="-39.4210" data-lon="-71.9396">
                 <div class="tarjeta-img">
-                    <img src="../img/volcan-villarrica-ascenso.jpg" alt="Personas haciendo cumbre en el volcán Villarrica">
+                    <img src="../recursos/ecoruta/imagenes/volcan-villarrica-ascenso.webp" alt="Personas haciendo cumbre en el volcán Villarrica">
                     <div class="tarjeta-etiquetas">
                         <span class="etiqueta etiqueta-tipo">alta</span>
                         <span class="etiqueta etiqueta-oferta">No accesible</span>
@@ -231,7 +234,7 @@
 
             <article class="tarjeta tarjeta-ruta" data-id="5" data-dificultad="alta" data-distancia="10.8" data-lat="-38.9833" data-lon="-71.5167">
                 <div class="tarjeta-img">
-                    <img src="../img/nevados-sollipulli.jpg" alt="Glaciar dentro de la caldera de los Nevados de Sollipulli" loading="lazy">
+                    <img src="../recursos/ecoruta/imagenes/nevados-sollipulli.webp" alt="Glaciar dentro de la caldera de los Nevados de Sollipulli" loading="lazy">
                     <div class="tarjeta-etiquetas">
                         <span class="etiqueta etiqueta-tipo">alta</span>
                         <span class="etiqueta etiqueta-destacada">Accesible</span>
@@ -280,8 +283,8 @@
             <nav class="pie-columna" aria-label="Redes sociales">
                 <h2>Contáctanos</h2>
                 <ul role="list">
-                    <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><img src="../img/instagram.jpg" alt="" class="icono-red"> Instagram</a></li>
-                    <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><img src="../img/facebook.jpg" alt="" class="icono-red"> Facebook</a></li>
+                    <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><img src="../recursos/ecoruta/imagenes/instagram.jpg" alt="" class="icono-red"> Instagram</a></li>
+                    <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><img src="../recursos/ecoruta/imagenes/facebook.jpg" alt="" class="icono-red"> Facebook</a></li>
                 </ul>
             </nav>
             <nav class="pie-columna" aria-label="Enlaces del sitio">
@@ -296,6 +299,11 @@
             </nav>
         </div>
         <p class="copyright">EcoRuta Temuco</p>
+
+        <div class="creditos-fotos">
+            <p>Foto de fondo: <a href="https://commons.wikimedia.org/wiki/File:Volc%C3%A1n_Llaima_y_Laguna_Conguill%C3%ADo,_desde_Sierra_Nevada.jpg">Volcán Llaima y Laguna Conguillío, desde Sierra Nevada</a>, de <a href="https://commons.wikimedia.org/wiki/User:Mpazmarzolo">Mpazmarzolo</a>. <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>.</p>
+            <p>Foto del encabezado: <a href="https://commons.wikimedia.org/wiki/File:%C3%91ielol_Temuco.jpg">Camino en Cerro Ñielol</a>, de Albh. <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. Versión web redimensionada y encuadrada para el encabezado.</p>
+        </div>
     </footer>
     <script src="../script/rutas.js"></script>
 
