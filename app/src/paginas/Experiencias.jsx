@@ -1,12 +1,12 @@
 import { Link } from "react-router";
 
-const BASE_URL = import.meta.env.BASE_URL;
+import { fotoMaqueta } from "../recursosVisuales.js";
 
 const EXPERIENCIAS = [
   {
     id: "camping",
     nombre: "Camping Los Lingues",
-    imagen: `${BASE_URL}img/images.jpg`,
+    imagen: fotoMaqueta("images"),
     alt: "Lago y paisaje natural",
     tipo: "Naturaleza",
     descripcion:
@@ -16,7 +16,7 @@ const EXPERIENCIAS = [
   {
     id: "llaima",
     nombre: "Entorno del volcán Llaima",
-    imagen: `${BASE_URL}img/llaima-volcano-642125.webp`,
+    imagen: fotoMaqueta("llaima-volcano-642125"),
     alt: "Volcán Llaima rodeado de bosque",
     tipo: "Montaña",
     descripcion:
@@ -27,7 +27,7 @@ const EXPERIENCIAS = [
   {
     id: "canopy",
     nombre: "Canopy",
-    imagen: `${BASE_URL}img/experiencia-canopy.jpg`,
+    imagen: fotoMaqueta("experiencia-canopy"),
     alt: "Persona practicando canopy con casco y arnés",
     tipo: "Aventura",
     descripcion:
@@ -37,7 +37,7 @@ const EXPERIENCIAS = [
   {
     id: "rafting",
     nombre: "Rafting",
-    imagen: `${BASE_URL}img/experiencia-rafting.jpg`,
+    imagen: fotoMaqueta("experiencia-rafting"),
     alt: "Grupo practicando rafting en un río",
     tipo: "Agua",
     descripcion:
@@ -48,7 +48,7 @@ const EXPERIENCIAS = [
   {
     id: "familia",
     nombre: "Cabalgatas",
-    imagen: `${BASE_URL}img/experiencia-cabalgatas.jpg`,
+    imagen: fotoMaqueta("experiencia-cabalgatas"),
     alt: "Persona a caballo por un sendero de montaña",
     tipo: "Familia",
     descripcion:
@@ -59,7 +59,7 @@ const EXPERIENCIAS = [
   {
     id: "paintball",
     nombre: "Paintball",
-    imagen: `${BASE_URL}img/experiencia-paintball.jpg`,
+    imagen: fotoMaqueta("experiencia-paintball"),
     alt: "Jugadores de paintball con máscaras de protección en un bosque",
     tipo: "Grupos",
     descripcion:
@@ -73,7 +73,7 @@ export default function Experiencias() {
   return (
     <div className="contenido">
       <section
-        className="encabezado-pagina"
+        className="encabezado-pagina portada-interna"
         aria-labelledby="titulo-experiencias"
       >
         <span className="presentacion-lugar">La Araucanía, Chile</span>

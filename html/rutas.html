@@ -1,304 +1,154 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es-CL">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rutas y Senderos | EcoRuta Temuco</title>
-    <link rel="stylesheet" href="../css/style.css">
-    <script src="../script/clima.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rutas | EcoRuta Temuco</title>
+  <link rel="icon" type="image/svg+xml" href="../img/logoecoruta.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../recursos/ecoruta/base.css">
 </head>
-<body class="pagina-interna">
-    <a class="salto-contenido" href="#contenido-principal">Saltar al contenido</a>
-    <header>
-        <nav id="cont-nav" aria-label="Navegación principal">
-            <a href="../index.html" id="logo-link">
-                <img src="../img/logoecoruta.svg" alt="Logo EcoRuta Temuco" id="logo">
-            </a>
-        <button type="button" id="menu-boton" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-lista"><span aria-hidden="true">☰</span></button>
-
-            <ul id="nav-lista" role="list">
-                <li class="boton-nav"><a href="../index.html#inicio">Inicio</a></li>
-                <li class="boton-nav"><a href="rutas.html" aria-current="page">Rutas</a></li>
-                <li class="boton-nav"><a href="destinos.html">Destinos</a></li>
-                <li class="boton-nav"><a href="experiencias.html">Experiencias</a></li>
-                <li class="boton-nav"><a href="emprendimientos.html">Emprendimientos</a></li>
-                <li class="boton-nav"><a href="packs.html">Packs</a></li>
-                <li class="boton-nav"><a href="nosotros.html">Nosotros</a></li>
-                <li class="boton-nav"><a href="contacto.html">Contacto</a></li>
-            </ul>
+<body class="pagina-interna tema-ecoruta" data-vista="rutas">
+  <a class="salto-contenido" href="#contenido-principal">Saltar al contenido</a>
+  <header>
+    <nav id="cont-nav" aria-label="Navegación principal">
+      <a id="logo-link" href="../index.html"><img alt="EcoRuta, inicio" width="1729" height="576" src="../recursos/ecoruta/imagenes/logo-ecoruta.png"></a>
+      <details class="menu-estatico">
+        <summary id="menu-boton" aria-label="Menú principal"><span aria-hidden="true">☰</span></summary>
+        <ul id="nav-lista-movil" role="list">
+          <li class="boton-nav"><a href="../index.html">Inicio</a></li>
+          <li class="boton-nav"><a class="activo" href="./rutas.html" aria-current="page">Rutas</a></li>
+          <li class="boton-nav"><a href="./destinos.html">Destinos</a></li>
+          <li class="boton-nav"><a href="./experiencias.html">Experiencias</a></li>
+          <li class="boton-nav"><a href="./emprendimientos.html">Emprendimientos</a></li>
+          <li class="boton-nav"><a href="./packs.html">Packs</a></li>
+          <li class="boton-nav"><a href="./nosotros.html">Nosotros</a></li>
+          <li class="boton-nav"><a href="./contacto.html">Contacto</a></li>
+        </ul>
+      </details>
+      <ul id="nav-lista" role="list">
+        <li class="boton-nav"><a href="../index.html">Inicio</a></li>
+        <li class="boton-nav"><a class="activo" href="./rutas.html" aria-current="page">Rutas</a></li>
+        <li class="boton-nav"><a href="./destinos.html">Destinos</a></li>
+        <li class="boton-nav"><a href="./experiencias.html">Experiencias</a></li>
+        <li class="boton-nav"><a href="./emprendimientos.html">Emprendimientos</a></li>
+        <li class="boton-nav"><a href="./packs.html">Packs</a></li>
+        <li class="boton-nav"><a href="./nosotros.html">Nosotros</a></li>
+        <li class="boton-nav"><a href="./contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="contenido-principal" tabindex="-1">
+    <section class="contenido listado-rutas">
+      <header class="encabezado-pagina portada-interna"><span class="presentacion-lugar">La Araucanía, Chile</span><h1>Rutas y senderos</h1><p>Explora senderos según su dificultad y distancia. Consulta el clima antes de salir.</p></header>
+      <div class="filtros filtros-rutas"><span class="rutas-contador" role="status">5 rutas</span></div>
+      <section id="experiencias" class="tours tours-rutas" aria-label="Rutas y senderos">
+        <article class="tarjeta tarjeta-ubicacion tarjeta-ruta">
+          <div class="tarjeta-img">
+            <img alt="Bosque nativo, mirador y postal desde el cerro ñielol" src="../recursos/ecoruta/imagenes/cerro-nielol.webp">
+            <div class="tarjeta-etiquetas"><span class="etiqueta etiqueta-destacada">Accesible</span></div>
+          </div>
+          <div class="tarjeta-texto">
+            <h2>Cerro Ñielol</h2>
+            <p>Sendero interpretativo con bosque nativo y mirador hacia Temuco. Ideal para caminatas cortas en familia.</p>
+            <dl class="tarjeta-ubicacion-datos">
+              <div><dt>Dificultad</dt><dd>baja</dd></div>
+              <div><dt>Distancia</dt><dd>4.5 km</dd></div>
+            </dl>
+            <a class="tarjeta-ubicacion-enlace tarjeta-ruta-enlace" aria-label="Ver detalle de Cerro Ñielol" href="./detalle-ruta.html">Ver detalle</a>
+          </div>
+        </article>
+        <article class="tarjeta tarjeta-ubicacion tarjeta-ruta">
+          <div class="tarjeta-img">
+            <img alt="Volcán y bosque de la zona andina" src="../recursos/ecoruta/imagenes/llaima-volcano-642125.webp">
+            <div class="tarjeta-etiquetas"><span class="etiqueta etiqueta-destacada">Accesible</span></div>
+          </div>
+          <div class="tarjeta-texto">
+            <h2>Parque Nacional Huerquehue</h2>
+            <p>Ruta Los Lagos, con lagunas andinas y bosques de araucarias. Uno de los senderos clásicos de La Araucanía.</p>
+            <dl class="tarjeta-ubicacion-datos">
+              <div><dt>Dificultad</dt><dd>media</dd></div>
+              <div><dt>Distancia</dt><dd>12 km</dd></div>
+            </dl>
+            <a class="tarjeta-ubicacion-enlace tarjeta-ruta-enlace" aria-label="Ver detalle de Parque Nacional Huerquehue" href="./detalle-huerquehue.html">Ver detalle</a>
+          </div>
+        </article>
+        <article class="tarjeta tarjeta-ubicacion tarjeta-ruta">
+          <div class="tarjeta-img">
+            <img alt="Bosque y camping en la precordillera" src="../recursos/ecoruta/imagenes/familia-camping.webp">
+            <div class="tarjeta-etiquetas"><span class="etiqueta etiqueta-destacada">Accesible</span></div>
+          </div>
+          <div class="tarjeta-texto">
+            <h2>Parque Nacional Conguillío</h2>
+            <p>Sendero Sierra Nevada entre escoriales volcánicos y bosques de araucaria, con vistas al volcán Llaima.</p>
+            <dl class="tarjeta-ubicacion-datos">
+              <div><dt>Dificultad</dt><dd>alta</dd></div>
+              <div><dt>Distancia</dt><dd>8 km</dd></div>
+            </dl>
+            <a class="tarjeta-ubicacion-enlace tarjeta-ruta-enlace" aria-label="Ver detalle de Parque Nacional Conguillío" href="./detalle-conguillio.html">Ver detalle</a>
+          </div>
+        </article>
+        <article class="tarjeta tarjeta-ubicacion tarjeta-ruta">
+          <div class="tarjeta-img">
+            <img alt="Personas haciendo cumbre en el volcán Villarrica" src="../recursos/ecoruta/imagenes/volcan-villarrica-ascenso.webp">
+            <div class="tarjeta-etiquetas"><span class="etiqueta etiqueta-oferta">No accesible</span></div>
+          </div>
+          <div class="tarjeta-texto">
+            <h2>Volcán Villarrica</h2>
+            <p>Ascenso al cráter por la ruta Rucapillán. Exige buena condición física y equipo técnico para nieve y hielo.</p>
+            <dl class="tarjeta-ubicacion-datos">
+              <div><dt>Dificultad</dt><dd>alta</dd></div>
+              <div><dt>Distancia</dt><dd>12 km</dd></div>
+            </dl>
+            <a class="tarjeta-ubicacion-enlace tarjeta-ruta-enlace" aria-label="Ver detalle de Volcán Villarrica" href="./detalle-villarrica.html">Ver detalle</a>
+          </div>
+        </article>
+        <article class="tarjeta tarjeta-ubicacion tarjeta-ruta">
+          <div class="tarjeta-img">
+            <img alt="Glaciar dentro de la caldera de los Nevados de Sollipulli" src="../recursos/ecoruta/imagenes/nevados-sollipulli.webp">
+            <div class="tarjeta-etiquetas"><span class="etiqueta etiqueta-destacada">Accesible</span></div>
+          </div>
+          <div class="tarjeta-texto">
+            <h2>Nevados de Sollipulli</h2>
+            <p>Sendero exigente de alta montaña en Melipeuco, con vistas a la caldera y al glaciar del volcán Sollipulli.</p>
+            <dl class="tarjeta-ubicacion-datos">
+              <div><dt>Dificultad</dt><dd>alta</dd></div>
+              <div><dt>Distancia</dt><dd>10.8 km</dd></div>
+            </dl>
+            <a class="tarjeta-ubicacion-enlace tarjeta-ruta-enlace" aria-label="Ver detalle de Nevados de Sollipulli" href="./detalle-sollipulli.html">Ver detalle</a>
+          </div>
+        </article>
+      </section>
+    </section>
+  </main>
+  <footer id="contacto" class="pie">
+    <div class="pie-superior">
+      <div class="pie-contenedor">
+        <nav class="pie-columna" aria-label="Redes sociales">
+          <h2>Contáctanos</h2>
+          <ul role="list">
+            <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><img alt="" class="icono-red" src="../recursos/ecoruta/imagenes/instagram.svg"> Instagram</a></li>
+            <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><img alt="" class="icono-red" src="../recursos/ecoruta/imagenes/facebook.svg"> Facebook</a></li>
+          </ul>
         </nav>
-    </header>
-
-    <main id="contenido-principal" class="contenido" tabindex="-1">
-        <h1 id="titulo-rutas">Rutas y senderos</h1>
-
-        <section class="filtros" aria-label="Filtros de rutas">
-            <div class="filtros-grupo" role="group" aria-label="Filtrar por dificultad">
-                <span class="filtros-etiqueta">Dificultad</span>
-                <button type="button" class="filtro activo" aria-pressed="true" data-dificultad="todas">Todas</button>
-                <button type="button" class="filtro" aria-pressed="false" data-dificultad="baja">Baja</button>
-                <button type="button" class="filtro" aria-pressed="false" data-dificultad="media">Media</button>
-                <button type="button" class="filtro" aria-pressed="false" data-dificultad="alta">Alta</button>
-            </div>
-            <span id="contador-rutas" aria-live="polite">5 rutas</span>
-
-            <div class="filtros-grupo">
-                <label class="filtros-etiqueta" for="filtro-distancia">Distancia</label>
-                <select id="filtro-distancia" class="filtro-select">
-                    <option value="todas">Todas</option>
-                    <option value="corta">Menos de 5 km</option>
-                    <option value="media">Entre 5 y 10 km</option>
-                    <option value="larga">Más de 10 km</option>
-                </select>
-            </div>
-        </section>
-
-        <p id="sin-resultados" class="sin-resultados" aria-live="polite" hidden>No hay rutas que coincidan con los filtros seleccionados.</p>
-
-        <section class="rejilla" aria-label="Listado de rutas">
-
-            <article class="tarjeta tarjeta-ruta" data-id="1" data-dificultad="baja" data-distancia="4.5" data-lat="-38.7236" data-lon="-72.5883">
-                <div class="tarjeta-img">
-                    <img src="../img/cerro-nielol.jpg" alt="Bosque nativo, mirador y postal desde el cerro ñielol">
-                    <div class="tarjeta-etiquetas">
-                        <span class="etiqueta etiqueta-tipo">baja</span>
-                        <span class="etiqueta etiqueta-destacada">Accesible</span>
-                    </div>
-                    <span class="etiqueta etiqueta-duracion">4.5 km</span>
-                </div>
-                <div class="tarjeta-cuerpo">
-                    <h2>Cerro Ñielol</h2>
-                    <p>Sendero interpretativo con bosque nativo y mirador hacia Temuco. Ideal para caminatas cortas en familia.</p>
-                    <dl class="ficha">
-                        <div><dt>Distancia:</dt> <dd>4,5 km ida y vuelta</dd></div>
-                        <div><dt>Dificultad:</dt> <dd>Baja</dd></div>
-                        <div><dt>Acceso:</dt> <dd>Liberado; confirmar horario en CONAF</dd></div>
-                    </dl>
-                    <section class="clima" aria-label="Clima en la ruta: Cerro Ñielol">
-                        <h3>Clima en la ruta</h3>
-                        <p class="clima-estado" aria-live="polite">Sin datos aún.</p>
-                        <dl class="clima-datos">
-                            <div>
-                                <dt>Temperatura</dt>
-                                <dd><strong class="clima-temperatura">--</strong></dd>
-                            </div>
-                            <div>
-                                <dt>Viento</dt>
-                                <dd><strong class="clima-viento">--</strong></dd>
-                            </div>
-                            <div>
-                                <dt>Cielo</dt>
-                                <dd><strong class="clima-cielo">--</strong></dd>
-                            </div>
-                        </dl>
-                        <p class="clima-aviso" hidden></p>
-                    </section>
-                    <p class="aviso-seguridad">
-                        <strong>Seguridad:</strong> usa calzado antideslizante, lleva agua, no salgas del sendero y evita visitarlo cuando no haya luz natural.
-                    </p>
-                    <a class="boton ruta-ver" href="detalle-ruta.html?id=1">Ver Cerro Ñielol</a>
-                </div>
-            </article>
-
-            <article class="tarjeta tarjeta-ruta" data-id="2" data-dificultad="media" data-distancia="12" data-lat="-39.1371" data-lon="-71.6591">
-                <div class="tarjeta-img">
-                    <img src="../img/llaima-volcano-642125.webp" alt="Volcán y bosque de la zona andina">
-                    <div class="tarjeta-etiquetas">
-                        <span class="etiqueta etiqueta-tipo">media</span>
-                        <span class="etiqueta etiqueta-destacada">Accesible</span>
-                    </div>
-                    <span class="etiqueta etiqueta-duracion">12 km</span>
-                </div>
-                <div class="tarjeta-cuerpo">
-                    <h2>Parque Nacional Huerquehue</h2>
-                    <p>Ruta Los Lagos, con lagunas andinas y bosques de araucarias. Uno de los senderos clásicos de La Araucanía.</p>
-                    <dl class="ficha">
-                        <div><dt>Distancia:</dt> <dd>12 km ida y vuelta</dd></div>
-                        <div><dt>Dificultad:</dt> <dd>Media</dd></div>
-                        <div><dt>Entrada:</dt> <dd>desde $4.000 adulto nacional (tarifa referencial CONAF)</dd></div>
-                    </dl>
-                    <section class="clima" aria-label="Clima en la ruta: Parque Nacional Huerquehue">
-                        <h3>Clima en la ruta</h3>
-                        <p class="clima-estado" aria-live="polite">Sin datos aún.</p>
-                        <dl class="clima-datos">
-                            <div>
-                                <dt>Temperatura</dt>
-                                <dd><strong class="clima-temperatura">--</strong></dd>
-                            </div>
-                            <div>
-                                <dt>Viento</dt>
-                                <dd><strong class="clima-viento">--</strong></dd>
-                            </div>
-                            <div>
-                                <dt>Cielo</dt>
-                                <dd><strong class="clima-cielo">--</strong></dd>
-                            </div>
-                        </dl>
-                        <p class="clima-aviso" hidden></p>
-                    </section>
-                    <p class="aviso-seguridad">
-                        <strong>Seguridad:</strong> revisa el pronóstico, lleva abrigo y agua, registra tu ingreso y no te bañes en los lagos sin supervisión.
-                    </p>
-                    <a class="boton ruta-ver" href="detalle-ruta.html?id=2">Ver Parque Nacional Huerquehue</a>
-                </div>
-            </article>
-
-            <article class="tarjeta tarjeta-ruta" data-id="3" data-dificultad="alta" data-distancia="8" data-lat="-38.6551" data-lon="-71.6847">
-                <div class="tarjeta-img">
-                    <img src="../img/familia-camping.jpg" alt="Bosque y camping en la precordillera">
-                    <div class="tarjeta-etiquetas">
-                        <span class="etiqueta etiqueta-tipo">alta</span>
-                        <span class="etiqueta etiqueta-destacada">Accesible</span>
-                    </div>
-                    <span class="etiqueta etiqueta-duracion">8 km</span>
-                </div>
-                <div class="tarjeta-cuerpo">
-                    <h2>Parque Nacional Conguillío</h2>
-                    <p>Sendero Sierra Nevada entre escoriales volcánicos y bosques de araucaria, con vistas al volcán Llaima.</p>
-                    <dl class="ficha">
-                        <div><dt>Distancia:</dt> <dd>8 km ida y vuelta</dd></div>
-                        <div><dt>Dificultad:</dt> <dd>Media-alta</dd></div>
-                        <div><dt>Entrada:</dt> <dd>desde $4.000 adulto nacional (tarifa referencial CONAF)</dd></div>
-                    </dl>
-                    <section class="clima" aria-label="Clima en la ruta: Parque Nacional Conguillío">
-                        <h3>Clima en la ruta</h3>
-                        <p class="clima-estado" aria-live="polite">Sin datos aún.</p>
-                        <dl class="clima-datos">
-                            <div>
-                                <dt>Temperatura</dt>
-                                <dd><strong class="clima-temperatura">--</strong></dd>
-                            </div>
-                            <div>
-                                <dt>Viento</dt>
-                                <dd><strong class="clima-viento">--</strong></dd>
-                            </div>
-                            <div>
-                                <dt>Cielo</dt>
-                                <dd><strong class="clima-cielo">--</strong></dd>
-                            </div>
-                        </dl>
-                        <p class="clima-aviso" hidden></p>
-                    </section>
-                    <p class="aviso-seguridad">
-                        <strong>Seguridad:</strong> el terreno es irregular y pedregoso. Se recomienda guía, protección solar, agua abundante y respetar los senderos demarcados.
-                    </p>
-                    <a class="boton ruta-ver" href="detalle-ruta.html?id=3">Ver Parque Nacional Conguillío</a>
-                </div>
-            </article>
-
-            <article class="tarjeta tarjeta-ruta" data-id="4" data-dificultad="alta" data-distancia="12" data-lat="-39.4210" data-lon="-71.9396">
-                <div class="tarjeta-img">
-                    <img src="../img/volcan-villarrica-ascenso.jpg" alt="Personas haciendo cumbre en el volcán Villarrica">
-                    <div class="tarjeta-etiquetas">
-                        <span class="etiqueta etiqueta-tipo">alta</span>
-                        <span class="etiqueta etiqueta-oferta">No accesible</span>
-                    </div>
-                    <span class="etiqueta etiqueta-duracion">12 km</span>
-                </div>
-                <div class="tarjeta-cuerpo">
-                    <h2>Volcán Villarrica</h2>
-                    <p>Ascenso al cráter por la ruta Rucapillán. Exige buena condición física y equipo técnico para nieve y hielo.</p>
-                    <dl class="ficha">
-                        <div><dt>Distancia:</dt> <dd>12 km ida y vuelta</dd></div>
-                        <div><dt>Dificultad:</dt> <dd>Alta</dd></div>
-                        <div><dt>Precio:</dt> <dd>tours desde $85.000 por persona (valor referencial)</dd></div>
-                    </dl>
-                    <section class="clima" aria-label="Clima en la ruta: Volcán Villarrica">
-                        <h3>Clima en la ruta</h3>
-                        <p class="clima-estado" aria-live="polite">Sin datos aún.</p>
-                        <dl class="clima-datos">
-                            <div>
-                                <dt>Temperatura</dt>
-                                <dd><strong class="clima-temperatura">--</strong></dd>
-                            </div>
-                            <div>
-                                <dt>Viento</dt>
-                                <dd><strong class="clima-viento">--</strong></dd>
-                            </div>
-                            <div>
-                                <dt>Cielo</dt>
-                                <dd><strong class="clima-cielo">--</strong></dd>
-                            </div>
-                        </dl>
-                        <p class="clima-aviso" hidden></p>
-                    </section>
-                    <p class="aviso-seguridad">
-                        <strong>Seguridad:</strong> sube únicamente con guía certificado y equipo adecuado. Revisa la alerta volcánica de SERNAGEOMIN y suspende la salida con mal clima.
-                    </p>
-                    <a class="boton ruta-ver" href="detalle-ruta.html?id=4">Ver Volcán Villarrica</a>
-                </div>
-            </article>
-
-            <article class="tarjeta tarjeta-ruta" data-id="5" data-dificultad="alta" data-distancia="10.8" data-lat="-38.9833" data-lon="-71.5167">
-                <div class="tarjeta-img">
-                    <img src="../img/nevados-sollipulli.jpg" alt="Glaciar dentro de la caldera de los Nevados de Sollipulli" loading="lazy">
-                    <div class="tarjeta-etiquetas">
-                        <span class="etiqueta etiqueta-tipo">alta</span>
-                        <span class="etiqueta etiqueta-destacada">Accesible</span>
-                    </div>
-                    <span class="etiqueta etiqueta-duracion">10.8 km</span>
-                </div>
-                <div class="tarjeta-cuerpo">
-                    <h2>Nevados de Sollipulli</h2>
-                    <p>Sendero exigente de alta montaña en Melipeuco, con vistas a la caldera y al glaciar del volcán Sollipulli.</p>
-                    <dl class="ficha">
-                        <div><dt>Distancia:</dt> <dd>10,8 km ida y vuelta (5,4 km por tramo, según <a href="https://www.conaf.cl/parque_nacionales/reserva-nacional-villarrica-o-hualalafquen/">CONAF</a>)</dd></div>
-                        <div><dt>Dificultad:</dt> <dd>Alta</dd></div>
-                    </dl>
-                    <section class="clima" aria-label="Clima en la ruta: Nevados de Sollipulli">
-                        <h3>Clima en la ruta</h3>
-                        <p class="clima-estado" aria-live="polite">Sin datos aún.</p>
-                        <dl class="clima-datos">
-                            <div>
-                                <dt>Temperatura</dt>
-                                <dd><strong class="clima-temperatura">--</strong></dd>
-                            </div>
-                            <div>
-                                <dt>Viento</dt>
-                                <dd><strong class="clima-viento">--</strong></dd>
-                            </div>
-                            <div>
-                                <dt>Cielo</dt>
-                                <dd><strong class="clima-cielo">--</strong></dd>
-                            </div>
-                        </dl>
-                        <p class="clima-aviso" hidden></p>
-                    </section>
-                    <p class="aviso-seguridad">
-                        <strong>Seguridad:</strong> revisa el pronóstico y confirma las condiciones del sendero con CONAF antes de salir.
-                    </p>
-                    <small>Foto de <a href="https://commons.wikimedia.org/wiki/File:Glaciar_Crater_Nevados_de_Sollipulli.jpg">Pelayorc4</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small>
-                    <a class="boton ruta-ver" href="detalle-ruta.html?id=5">Ver Nevados de Sollipulli</a>
-                </div>
-            </article>
-
-        </section>
-    </main>
-
-    <footer id="contacto" class="pie">
-        <div class="pie-contenedor">
-            <nav class="pie-columna" aria-label="Redes sociales">
-                <h2>Contáctanos</h2>
-                <ul role="list">
-                    <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><img src="../img/instagram.jpg" alt="" class="icono-red"> Instagram</a></li>
-                    <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><img src="../img/facebook.jpg" alt="" class="icono-red"> Facebook</a></li>
-                </ul>
-            </nav>
-            <nav class="pie-columna" aria-label="Enlaces del sitio">
-                <h2>Explora</h2>
-                <ul role="list">
-                    <li><a href="rutas.html">Rutas</a></li>
-                    <li><a href="rutas.html">Senderos</a></li>
-                    <li><a href="experiencias.html#familia">Familia</a></li>
-                    <li><a href="experiencias.html#camping">Camping</a></li>
-                    <li><a href="emprendimientos.html">Emprendimientos</a></li>
-                </ul>
-            </nav>
-        </div>
+        <nav class="pie-columna" aria-label="Enlaces del sitio">
+          <h2>Explora</h2>
+          <ul role="list">
+            <li><a href="./rutas.html">Rutas</a></li>
+            <li><a href="./rutas.html">Senderos</a></li>
+            <li><a href="./experiencias.html#familia">Familia</a></li>
+            <li><a href="./experiencias.html#camping">Camping</a></li>
+            <li><a href="./emprendimientos.html">Emprendimientos</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+    <div class="pie-inferior">
+      <div class="pie-creditos-contenedor">
         <p class="copyright">EcoRuta Temuco</p>
-    </footer>
-    <script src="../script/rutas.js"></script>
-
-    <script src="../script/site.js" defer></script>
+        <div class="creditos-fotos"><p>Foto de fondo: <a href="https://commons.wikimedia.org/wiki/File:Volc%C3%A1n_Llaima_y_Laguna_Conguill%C3%ADo,_desde_Sierra_Nevada.jpg">Volcán Llaima y Laguna Conguillío, desde Sierra Nevada</a>, de <a href="https://commons.wikimedia.org/wiki/User:Mpazmarzolo">Mpazmarzolo</a>. <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>.</p><p>Foto del encabezado: <a href="https://commons.wikimedia.org/wiki/File:%C3%91ielol_Temuco.jpg">Camino en Cerro Ñielol</a>, de Albh. <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. Foto redimensionada y recortada para el encabezado.</p></div>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

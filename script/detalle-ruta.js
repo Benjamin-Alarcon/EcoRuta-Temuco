@@ -1,9 +1,9 @@
 const rutasEstaticas = {
-    1: { nombre: "Cerro Ñielol", imagen: "cerro-nielol.jpg", alt: "Bosque nativo, mirador y postal desde el Cerro Ñielol", descripcion: "Sendero interpretativo con bosque nativo y mirador hacia Temuco. Ideal para caminatas cortas en familia.", distancia: "4.5 km", dificultad: "baja", accesible: true },
+    1: { nombre: "Cerro Ñielol", imagen: "cerro-nielol.webp", alt: "Bosque nativo, mirador y postal desde el Cerro Ñielol", descripcion: "Sendero interpretativo con bosque nativo y mirador hacia Temuco. Ideal para caminatas cortas en familia.", distancia: "4.5 km", dificultad: "baja", accesible: true },
     2: { nombre: "Parque Nacional Huerquehue", imagen: "llaima-volcano-642125.webp", alt: "Volcán y bosque de la zona andina", descripcion: "Ruta Los Lagos, con lagunas andinas y bosques de araucarias. Uno de los senderos clásicos de La Araucanía.", distancia: "12 km", dificultad: "media", accesible: true },
-    3: { nombre: "Parque Nacional Conguillío", imagen: "familia-camping.jpg", alt: "Bosque y camping en la precordillera", descripcion: "Sendero Sierra Nevada entre escoriales volcánicos y bosques de araucaria, con vistas al volcán Llaima.", distancia: "8 km", dificultad: "alta", accesible: true },
-    4: { nombre: "Volcán Villarrica", imagen: "volcan-villarrica-ascenso.jpg", alt: "Personas haciendo cumbre en el volcán Villarrica", descripcion: "Ascenso al cráter por la ruta Rucapillán. Exige buena condición física y equipo técnico para nieve y hielo.", distancia: "12 km", dificultad: "alta", accesible: false },
-    5: { nombre: "Nevados de Sollipulli", imagen: "nevados-sollipulli.jpg", alt: "Glaciar dentro de la caldera de los Nevados de Sollipulli", descripcion: "Sendero exigente de alta montaña en Melipeuco, con vistas a la caldera y al glaciar del volcán Sollipulli.", distancia: "10.8 km", dificultad: "alta", accesible: true }
+    3: { nombre: "Parque Nacional Conguillío", imagen: "familia-camping.webp", alt: "Bosque y camping en la precordillera", descripcion: "Sendero Sierra Nevada entre escoriales volcánicos y bosques de araucaria, con vistas al volcán Llaima.", distancia: "8 km", dificultad: "alta", accesible: true },
+    4: { nombre: "Volcán Villarrica", imagen: "volcan-villarrica-ascenso.webp", alt: "Personas haciendo cumbre en el volcán Villarrica", descripcion: "Ascenso al cráter por la ruta Rucapillán. Exige buena condición física y equipo técnico para nieve y hielo.", distancia: "12 km", dificultad: "alta", accesible: false },
+    5: { nombre: "Nevados de Sollipulli", imagen: "nevados-sollipulli.webp", alt: "Glaciar dentro de la caldera de los Nevados de Sollipulli", descripcion: "Sendero exigente de alta montaña en Melipeuco, con vistas a la caldera y al glaciar del volcán Sollipulli.", distancia: "10.8 km", dificultad: "alta", accesible: true }
 };
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const imageWrap = document.createElement("div");
     imageWrap.className = "detalle-imagen-destacada";
     const image = document.createElement("img");
-    image.src = `../img/${ruta.imagen}`;
+    image.src = `../recursos/ecoruta/imagenes/${ruta.imagen}`;
     image.alt = ruta.alt;
     imageWrap.append(image);
     const title = document.createElement("h1");

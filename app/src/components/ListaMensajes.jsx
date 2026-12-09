@@ -33,8 +33,8 @@ export default function ListaMensajes() {
   }, []);
 
   return (
-    <section className="gestion-emprendimientos" aria-labelledby="titulo-mensajes">
-      <h3 id="titulo-mensajes">Mensajes recibidos</h3>
+    <section className="panel-administracion" aria-labelledby="titulo-mensajes">
+      <h2 id="titulo-mensajes">Mensajes recibidos</h2>
 
       {cargando && (
         <p className="estado" role="status">
@@ -48,8 +48,12 @@ export default function ListaMensajes() {
         </p>
       )}
 
-      {!cargando && !error && (
-        <ul>
+      {!cargando && !error && mensajes.length === 0 && (
+        <p>No hay mensajes recibidos.</p>
+      )}
+
+      {!cargando && !error && mensajes.length > 0 && (
+        <ul role="list">
           {mensajes.map((mensaje) => (
             <li key={mensaje.id} className="emprendimiento-admin">
               <strong>{mensaje.asunto}</strong> <span>{mensaje.nombre}</span>

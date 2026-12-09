@@ -1,7 +1,9 @@
+import { fotoMaqueta } from "../recursosVisuales.js";
+
 export default function Nosotros() {
   return (
     <div className="contenido contenido-nosotros">
-      <section className="encabezado-pagina" aria-labelledby="titulo-nosotros">
+      <section className="encabezado-pagina portada-interna" aria-labelledby="titulo-nosotros">
         <span className="presentacion-lugar">EcoRuta Temuco</span>
         <h1 id="titulo-nosotros">Nosotros</h1>
         <p>
@@ -20,7 +22,7 @@ export default function Nosotros() {
         </div>
         <figure className="fila-imagen">
           <img
-            src={`${import.meta.env.BASE_URL}img/mision-nosotros.jpg`}
+            src={fotoMaqueta("mision-nosotros")}
             alt="Manos juntas de diferentes personas"
             loading="lazy"
           />
@@ -39,7 +41,7 @@ export default function Nosotros() {
         </div>
         <figure className="fila-imagen">
           <img
-            src={`${import.meta.env.BASE_URL}img/mapa-araucania.png`}
+            src={fotoMaqueta("mapa-araucania")}
             alt="Mapa de Chile"
             loading="lazy"
           />
@@ -57,7 +59,7 @@ export default function Nosotros() {
         </div>
         <figure className="fila-imagen">
           <img
-            src={`${import.meta.env.BASE_URL}img/familia-camping.jpg`}
+            src={fotoMaqueta("familia-camping")}
             alt="Camping familiar en el bosque"
             loading="lazy"
           />

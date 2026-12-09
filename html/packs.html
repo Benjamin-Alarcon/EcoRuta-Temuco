@@ -1,109 +1,128 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es-CL">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Packs | EcoRuta Temuco</title>
-    <link rel="stylesheet" href="../css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Packs | EcoRuta Temuco</title>
+  <link rel="icon" type="image/svg+xml" href="../img/logoecoruta.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../recursos/ecoruta/base.css">
 </head>
-<body class="pagina-interna">
-    <a class="salto-contenido" href="#contenido-principal">Saltar al contenido</a>
-    <header>
-        <nav id="cont-nav" aria-label="Navegación principal">
-            <a href="../index.html" id="logo-link"><img src="../img/logoecoruta.svg" alt="Logo EcoRuta Temuco" id="logo"></a>
-        <button type="button" id="menu-boton" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-lista"><span aria-hidden="true">☰</span></button>
-            <ul id="nav-lista" role="list">
-                <li class="boton-nav"><a href="../index.html#inicio">Inicio</a></li>
-                <li class="boton-nav"><a href="rutas.html">Rutas</a></li>
-                <li class="boton-nav"><a href="destinos.html">Destinos</a></li>
-                <li class="boton-nav"><a href="experiencias.html">Experiencias</a></li>
-                <li class="boton-nav"><a href="emprendimientos.html">Emprendimientos</a></li>
-                <li class="boton-nav"><a href="packs.html" aria-current="page">Packs</a></li>
-                <li class="boton-nav"><a href="nosotros.html">Nosotros</a></li>
-                <li class="boton-nav"><a href="contacto.html">Contacto</a></li>
-            </ul>
+<body class="pagina-interna tema-ecoruta" data-vista="packs">
+  <a class="salto-contenido" href="#contenido-principal">Saltar al contenido</a>
+  <header>
+    <nav id="cont-nav" aria-label="Navegación principal">
+      <a id="logo-link" href="../index.html"><img alt="EcoRuta, inicio" width="1729" height="576" src="../recursos/ecoruta/imagenes/logo-ecoruta.png"></a>
+      <details class="menu-estatico">
+        <summary id="menu-boton" aria-label="Menú principal"><span aria-hidden="true">☰</span></summary>
+        <ul id="nav-lista-movil" role="list">
+          <li class="boton-nav"><a href="../index.html">Inicio</a></li>
+          <li class="boton-nav"><a href="./rutas.html">Rutas</a></li>
+          <li class="boton-nav"><a href="./destinos.html">Destinos</a></li>
+          <li class="boton-nav"><a href="./experiencias.html">Experiencias</a></li>
+          <li class="boton-nav"><a href="./emprendimientos.html">Emprendimientos</a></li>
+          <li class="boton-nav"><a class="activo" href="./packs.html" aria-current="page">Packs</a></li>
+          <li class="boton-nav"><a href="./nosotros.html">Nosotros</a></li>
+          <li class="boton-nav"><a href="./contacto.html">Contacto</a></li>
+        </ul>
+      </details>
+      <ul id="nav-lista" role="list">
+        <li class="boton-nav"><a href="../index.html">Inicio</a></li>
+        <li class="boton-nav"><a href="./rutas.html">Rutas</a></li>
+        <li class="boton-nav"><a href="./destinos.html">Destinos</a></li>
+        <li class="boton-nav"><a href="./experiencias.html">Experiencias</a></li>
+        <li class="boton-nav"><a href="./emprendimientos.html">Emprendimientos</a></li>
+        <li class="boton-nav"><a class="activo" href="./packs.html" aria-current="page">Packs</a></li>
+        <li class="boton-nav"><a href="./nosotros.html">Nosotros</a></li>
+        <li class="boton-nav"><a href="./contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="contenido-principal" tabindex="-1">
+    <section class="contenido" aria-labelledby="titulo-packs">
+      <header class="encabezado-pagina portada-interna"><span class="presentacion-lugar">La Araucanía, Chile</span><h1 id="titulo-packs">Packs para inspirar tu viaje</h1><p>Ideas para combinar actividades y destinos según tu forma de viajar. Úsalas como punto de partida para organizar una salida por la región.</p></header>
+      <p class="nota-tarifas">Estos packs son propuestas de recorrido, no productos reservables. EcoRuta Temuco todavía no ofrece cotizaciones, pagos ni confirmación de cupos.</p>
+      <section class="rejilla" aria-label="Ideas de packs">
+        <article class="tarjeta tarjeta-pack">
+          <div class="tarjeta-img">
+            <img alt="Familia acampando en un entorno natural" loading="lazy" src="../recursos/ecoruta/imagenes/familia-camping.webp">
+            <div class="tarjeta-etiquetas"><span class="etiqueta etiqueta-tipo">Visitantes</span></div>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <h2>Escapada de naturaleza</h2>
+            <p>Combina una caminata de baja dificultad con tiempo para conocer el bosque y descansar al aire libre.</p>
+            <dl class="ficha">
+              <div><dt>Ideal para:</dt> <dd>Familias y visitantes que prefieren un ritmo tranquilo.</dd></div>
+              <div><dt>Ideas:</dt> <dd>Cerro Ñielol, camping y miradores.</dd></div>
+              <div><dt>Antes de salir:</dt> <dd>Revisa accesos, horarios y condiciones del tiempo.</dd></div>
+            </dl>
+            <a class="boton" href="./experiencias.html">Ver experiencias</a>
+          </div>
+        </article>
+        <article class="tarjeta tarjeta-pack">
+          <div class="tarjeta-img">
+            <img alt="Volcán Llaima junto a un bosque" loading="lazy" src="../recursos/ecoruta/imagenes/llaima-volcano-642125.webp">
+            <div class="tarjeta-etiquetas"><span class="etiqueta etiqueta-tipo">Visitantes</span></div>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <h2>Montaña y paisaje</h2>
+            <p>Dedica tu salida a los paisajes volcánicos y a las rutas de la zona andina de La Araucanía.</p>
+            <dl class="ficha">
+              <div><dt>Ideal para:</dt> <dd>Quienes disfrutan el senderismo y la fotografía.</dd></div>
+              <div><dt>Ideas:</dt> <dd>Entorno del Llaima y senderos de Conguillío.</dd></div>
+              <div><dt>Antes de salir:</dt> <dd>Consulta el estado de los senderos y las indicaciones de CONAF.</dd></div>
+            </dl>
+            <a class="boton" href="./experiencias.html">Ver experiencias</a>
+          </div>
+        </article>
+        <article class="tarjeta tarjeta-pack">
+          <div class="tarjeta-img">
+            <img alt="Grupo practicando rafting en un río" loading="lazy" src="../recursos/ecoruta/imagenes/experiencia-rafting.webp">
+            <div class="tarjeta-etiquetas"><span class="etiqueta etiqueta-tipo">Grupos</span></div>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <h2>Aventura en grupo</h2>
+            <p>Arma una jornada en torno a actividades compartidas, según los intereses y la experiencia de tu grupo.</p>
+            <dl class="ficha">
+              <div><dt>Ideal para:</dt> <dd>Amistades, familias o grupos organizados.</dd></div>
+              <div><dt>Ideas:</dt> <dd>Canopy, rafting, cabalgatas o paintball.</dd></div>
+              <div><dt>Antes de salir:</dt> <dd>Verifica los requisitos y las condiciones con cada proveedor.</dd></div>
+            </dl>
+            <a class="boton" href="./experiencias.html">Ver experiencias</a>
+          </div>
+        </article>
+      </section>
+      <section class="mensaje" aria-labelledby="packs-consideraciones"><h2 id="packs-consideraciones">Organiza tu recorrido</h2><p>Compara las <a href="./rutas.html">rutas</a> y los <a href="./destinos.html">destinos</a> del sitio. Si una actividad depende de un operador, confirma directamente sus condiciones.</p></section>
+    </section>
+  </main>
+  <footer id="contacto" class="pie">
+    <div class="pie-superior">
+      <div class="pie-contenedor">
+        <nav class="pie-columna" aria-label="Redes sociales">
+          <h2>Contáctanos</h2>
+          <ul role="list">
+            <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><img alt="" class="icono-red" src="../recursos/ecoruta/imagenes/instagram.svg"> Instagram</a></li>
+            <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><img alt="" class="icono-red" src="../recursos/ecoruta/imagenes/facebook.svg"> Facebook</a></li>
+          </ul>
         </nav>
-    </header>
-
-    <main id="contenido-principal" class="contenido" tabindex="-1">
-        <section class="encabezado-pagina" aria-labelledby="titulo-packs">
-            <span class="presentacion-lugar">La Araucanía, Chile</span>
-            <h1 id="titulo-packs">Packs para inspirar tu viaje</h1>
-            <p>Ideas para combinar actividades y destinos según tu forma de viajar. Úsalas como punto de partida para organizar una salida por la región.</p>
-        </section>
-
-        <p class="nota-tarifas">Estos packs son propuestas de recorrido, no productos reservables. EcoRuta Temuco todavía no ofrece cotizaciones, pagos ni confirmación de cupos.</p>
-
-        <section class="rejilla" aria-label="Ideas de packs">
-            <article class="tarjeta tarjeta-pack">
-                <div class="tarjeta-img"><img src="../img/familia-camping.jpg" alt="Familia en un entorno natural" loading="lazy"><span class="tarjeta-etiquetas"><span class="etiqueta etiqueta-tipo">Visitantes</span></span></div>
-                <div class="tarjeta-cuerpo">
-                    <h2>Escapada de naturaleza</h2>
-                    <p>Combina una caminata de baja dificultad con tiempo para conocer el bosque y descansar al aire libre.</p>
-                    <dl class="ficha">
-                        <div><dt>Ideal para:</dt> <dd>familias y visitantes que prefieren un ritmo tranquilo.</dd></div>
-                        <div><dt>Ideas:</dt> <dd>Cerro Ñielol, camping y miradores.</dd></div>
-                        <div><dt>Antes de salir:</dt> <dd>revisa accesos, horarios y condiciones del tiempo.</dd></div>
-                    </dl>
-                    <a href="experiencias.html" class="boton">Ver experiencias</a>
-                </div>
-            </article>
-            <article class="tarjeta tarjeta-pack">
-                <div class="tarjeta-img"><img src="../img/llaima-volcano-642125.webp" alt="Volcán Llaima y bosque" loading="lazy"><span class="tarjeta-etiquetas"><span class="etiqueta etiqueta-tipo">Visitantes</span></span></div>
-                <div class="tarjeta-cuerpo">
-                    <h2>Montaña y paisaje</h2>
-                    <p>Dedica tu salida a los paisajes volcánicos y a las rutas de la zona andina de La Araucanía.</p>
-                    <dl class="ficha">
-                        <div><dt>Ideal para:</dt> <dd>quienes disfrutan el senderismo y la fotografía.</dd></div>
-                        <div><dt>Ideas:</dt> <dd>entorno del Llaima y senderos de Conguillío.</dd></div>
-                        <div><dt>Antes de salir:</dt> <dd>consulta el estado de senderos y las indicaciones de CONAF.</dd></div>
-                    </dl>
-                    <a href="experiencias.html" class="boton">Ver experiencias</a>
-                </div>
-            </article>
-            <article class="tarjeta tarjeta-pack">
-                <div class="tarjeta-img"><img src="../img/experiencia-rafting.jpg" alt="Grupo practicando rafting en un río" loading="lazy"><span class="tarjeta-etiquetas"><span class="etiqueta etiqueta-tipo">Grupos</span></span></div>
-                <div class="tarjeta-cuerpo">
-                    <h2>Aventura en grupo</h2>
-                    <p>Arma una jornada en torno a actividades compartidas, según los intereses y la experiencia de tu grupo.</p>
-                    <dl class="ficha">
-                        <div><dt>Ideal para:</dt> <dd>amistades, familias o grupos organizados.</dd></div>
-                        <div><dt>Ideas:</dt> <dd>canopy, rafting, cabalgatas o paintball.</dd></div>
-                        <div><dt>Antes de salir:</dt> <dd>verifica requisitos, seguridad y operación con cada proveedor.</dd></div>
-                    </dl>
-                    <a href="experiencias.html" class="boton">Ver experiencias</a>
-                </div>
-            </article>
-        </section>
-
-        <section class="mensaje" aria-labelledby="packs-consideraciones">
-            <h2 id="packs-consideraciones">Organiza tu recorrido</h2>
-            <p>Compara las <a href="rutas.html">rutas</a> y los <a href="destinos.html">destinos</a> del sitio. Si una actividad depende de un operador, confirma directamente sus condiciones antes de incluirla en tu plan.</p>
-        </section>
-    </main>
-
-    <footer id="contacto" class="pie">
-        <div class="pie-contenedor">
-            <nav class="pie-columna" aria-label="Redes sociales">
-                <h2>Contáctanos</h2>
-                <ul role="list">
-                    <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><img src="../img/instagram.jpg" alt="" class="icono-red"> Instagram</a></li>
-                    <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><img src="../img/facebook.jpg" alt="" class="icono-red"> Facebook</a></li>
-                </ul>
-            </nav>
-            <nav class="pie-columna" aria-label="Enlaces del sitio">
-                <h2>Explora</h2>
-                <ul role="list">
-                    <li><a href="rutas.html">Rutas</a></li>
-                    <li><a href="rutas.html">Senderos</a></li>
-                    <li><a href="experiencias.html#familia">Familia</a></li>
-                    <li><a href="experiencias.html#camping">Camping</a></li>
-                    <li><a href="emprendimientos.html">Emprendimientos</a></li>
-                </ul>
-            </nav>
-        </div>
+        <nav class="pie-columna" aria-label="Enlaces del sitio">
+          <h2>Explora</h2>
+          <ul role="list">
+            <li><a href="./rutas.html">Rutas</a></li>
+            <li><a href="./rutas.html">Senderos</a></li>
+            <li><a href="./experiencias.html#familia">Familia</a></li>
+            <li><a href="./experiencias.html#camping">Camping</a></li>
+            <li><a href="./emprendimientos.html">Emprendimientos</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+    <div class="pie-inferior">
+      <div class="pie-creditos-contenedor">
         <p class="copyright">EcoRuta Temuco</p>
-    </footer>
-    <script src="../script/site.js" defer></script>
+        <div class="creditos-fotos"><p>Foto de fondo: <a href="https://commons.wikimedia.org/wiki/File:Volc%C3%A1n_Llaima_y_Laguna_Conguill%C3%ADo,_desde_Sierra_Nevada.jpg">Volcán Llaima y Laguna Conguillío, desde Sierra Nevada</a>, de <a href="https://commons.wikimedia.org/wiki/User:Mpazmarzolo">Mpazmarzolo</a>. <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>.</p><p>Foto del encabezado: <a href="https://commons.wikimedia.org/wiki/File:LAGUNA_ARCOIRIS_P.N._CONGUILLIO.jpg">Laguna Arcoíris en Conguillío</a>, de Auquinco 61. <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. Foto redimensionada y recortada para el encabezado.</p></div>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

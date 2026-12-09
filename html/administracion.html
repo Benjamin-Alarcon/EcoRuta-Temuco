@@ -1,54 +1,77 @@
 <!doctype html>
 <html lang="es-CL">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Administración | EcoRuta Temuco</title>
-    <link rel="icon" type="image/svg+xml" href="../img/logoecoruta.svg">
-    <link rel="stylesheet" href="../css/style.css">
-    <script src="../script/datos-estaticos.js" defer></script>
-    <script src="../script/administracion.js" defer></script>
-    <script src="../script/site.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administración | EcoRuta Temuco</title>
+  <link rel="icon" type="image/svg+xml" href="../img/logoecoruta.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../recursos/ecoruta/base.css">
 </head>
-<body class="pagina-interna">
-    <a class="salto-contenido" href="#contenido-principal">Saltar al contenido</a>
-    <header><nav id="cont-nav" aria-label="Navegación principal">
-        <a href="../index.html" id="logo-link"><img src="../img/logoecoruta.svg" alt="Logo EcoRuta Temuco" id="logo"></a>
-        <button type="button" id="menu-boton" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-lista"><span aria-hidden="true">☰</span></button>
-        <ul id="nav-lista" role="list">
-            <li class="boton-nav"><a href="../index.html">Inicio</a></li><li class="boton-nav"><a href="rutas.html">Rutas</a></li><li class="boton-nav"><a href="destinos.html">Destinos</a></li><li class="boton-nav"><a href="experiencias.html">Experiencias</a></li><li class="boton-nav"><a href="emprendimientos.html">Emprendimientos</a></li><li class="boton-nav"><a href="packs.html">Packs</a></li><li class="boton-nav"><a href="nosotros.html">Nosotros</a></li><li class="boton-nav"><a href="contacto.html">Contacto</a></li>
+<body class="pagina-interna tema-ecoruta" data-vista="administracion">
+  <a class="salto-contenido" href="#contenido-principal">Saltar al contenido</a>
+  <header>
+    <nav id="cont-nav" aria-label="Navegación principal">
+      <a id="logo-link" href="../index.html"><img alt="EcoRuta, inicio" width="1729" height="576" src="../recursos/ecoruta/imagenes/logo-ecoruta.png"></a>
+      <details class="menu-estatico">
+        <summary id="menu-boton" aria-label="Menú principal"><span aria-hidden="true">☰</span></summary>
+        <ul id="nav-lista-movil" role="list">
+          <li class="boton-nav"><a href="../index.html">Inicio</a></li>
+          <li class="boton-nav"><a href="./rutas.html">Rutas</a></li>
+          <li class="boton-nav"><a href="./destinos.html">Destinos</a></li>
+          <li class="boton-nav"><a href="./experiencias.html">Experiencias</a></li>
+          <li class="boton-nav"><a href="./emprendimientos.html">Emprendimientos</a></li>
+          <li class="boton-nav"><a href="./packs.html">Packs</a></li>
+          <li class="boton-nav"><a href="./nosotros.html">Nosotros</a></li>
+          <li class="boton-nav"><a href="./contacto.html">Contacto</a></li>
         </ul>
-    </nav></header>
-    <main id="contenido-principal" class="contenido" tabindex="-1">
-        <section class="encabezado-pagina" aria-labelledby="titulo-administracion">
-            <span class="presentacion-lugar">EcoRuta Temuco</span><h1 id="titulo-administracion">Administración</h1>
-            <p>Revisa solicitudes, administra los emprendimientos publicados y consulta los mensajes recibidos.</p>
-        </section>
-        <p class="nota-tarifas">Esta versión estática guarda los cambios solo en el navegador actual; no se sincronizan con otros dispositivos ni con la API.</p>
-        <section class="rejilla" aria-label="Gestión de emprendimientos">
-            <form id="form-nuevo-emprendimiento" class="formulario">
-                <h2>Nuevo emprendimiento</h2>
-                <label for="nuevo-nombre">Nombre</label><input id="nuevo-nombre" name="nombre" required>
-                <label for="nuevo-correo">Correo</label><input id="nuevo-correo" name="correo" type="email" required>
-                <label for="nuevo-descripcion">Descripción</label><textarea id="nuevo-descripcion" name="descripcion" rows="3" required></textarea>
-                <label for="nuevo-numero">Número</label><input id="nuevo-numero" name="numero" type="number" min="1" required>
-                <button class="boton" type="submit">Crear emprendimiento</button>
-                <p id="aviso-nuevo" class="estado" role="status" aria-live="polite"></p>
-            </form>
-            <section class="gestion-emprendimientos" aria-labelledby="titulo-gestion">
-                <h2 id="titulo-gestion">Emprendimientos registrados</h2><p id="estado-gestion" class="estado" role="status"></p><ul id="lista-gestion"></ul>
-            </section>
-        </section>
-        <section class="gestion-emprendimientos" aria-labelledby="titulo-solicitudes">
-            <h2 id="titulo-solicitudes">Solicitudes de emprendimientos</h2><p id="estado-solicitudes" class="estado" role="status"></p><ul id="lista-solicitudes"></ul>
-        </section>
-        <section class="gestion-emprendimientos" aria-labelledby="titulo-mensajes">
-            <h2 id="titulo-mensajes">Mensajes recibidos</h2><p id="estado-mensajes" class="estado" role="status"></p><ul id="lista-mensajes"></ul>
-        </section>
-    </main>
-    <footer id="contacto" class="pie"><div class="pie-contenedor">
-        <nav class="pie-columna" aria-label="Redes sociales"><h2>Contáctanos</h2><ul role="list"><li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><img src="../img/instagram.jpg" alt="" class="icono-red"> Instagram</a></li><li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><img src="../img/facebook.jpg" alt="" class="icono-red"> Facebook</a></li></ul></nav>
-        <nav class="pie-columna" aria-label="Enlaces del sitio"><h2>Explora</h2><ul role="list"><li><a href="rutas.html">Rutas</a></li><li><a href="rutas.html">Senderos</a></li><li><a href="experiencias.html#familia">Familia</a></li><li><a href="experiencias.html#camping">Camping</a></li><li><a href="emprendimientos.html">Emprendimientos</a></li></ul></nav>
-    </div><p class="copyright">EcoRuta Temuco</p></footer>
+      </details>
+      <ul id="nav-lista" role="list">
+        <li class="boton-nav"><a href="../index.html">Inicio</a></li>
+        <li class="boton-nav"><a href="./rutas.html">Rutas</a></li>
+        <li class="boton-nav"><a href="./destinos.html">Destinos</a></li>
+        <li class="boton-nav"><a href="./experiencias.html">Experiencias</a></li>
+        <li class="boton-nav"><a href="./emprendimientos.html">Emprendimientos</a></li>
+        <li class="boton-nav"><a href="./packs.html">Packs</a></li>
+        <li class="boton-nav"><a href="./nosotros.html">Nosotros</a></li>
+        <li class="boton-nav"><a href="./contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="contenido-principal" tabindex="-1">
+    <div class="contenido">
+      <section class="encabezado-pagina" aria-labelledby="titulo-administracion"><span class="presentacion-lugar">EcoRuta Temuco</span><h1 id="titulo-administracion">Administración</h1><p>Revisa solicitudes, administra los emprendimientos publicados y consulta los mensajes recibidos.</p></section>
+      <p class="mensaje">La gestión de emprendimientos, solicitudes y mensajes está disponible en la aplicación.</p>
+    </div>
+  </main>
+  <footer id="contacto" class="pie">
+    <div class="pie-superior">
+      <div class="pie-contenedor">
+        <nav class="pie-columna" aria-label="Redes sociales">
+          <h2>Contáctanos</h2>
+          <ul role="list">
+            <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><img alt="" class="icono-red" src="../recursos/ecoruta/imagenes/instagram.svg"> Instagram</a></li>
+            <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><img alt="" class="icono-red" src="../recursos/ecoruta/imagenes/facebook.svg"> Facebook</a></li>
+          </ul>
+        </nav>
+        <nav class="pie-columna" aria-label="Enlaces del sitio">
+          <h2>Explora</h2>
+          <ul role="list">
+            <li><a href="./rutas.html">Rutas</a></li>
+            <li><a href="./rutas.html">Senderos</a></li>
+            <li><a href="./experiencias.html#familia">Familia</a></li>
+            <li><a href="./experiencias.html#camping">Camping</a></li>
+            <li><a href="./emprendimientos.html">Emprendimientos</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+    <div class="pie-inferior">
+      <div class="pie-creditos-contenedor">
+        <p class="copyright">EcoRuta Temuco</p>
+        <div class="creditos-fotos"><p>Foto de fondo: <a href="https://commons.wikimedia.org/wiki/File:Volc%C3%A1n_Llaima_y_Laguna_Conguill%C3%ADo,_desde_Sierra_Nevada.jpg">Volcán Llaima y Laguna Conguillío, desde Sierra Nevada</a>, de <a href="https://commons.wikimedia.org/wiki/User:Mpazmarzolo">Mpazmarzolo</a>. <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>.</p></div>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

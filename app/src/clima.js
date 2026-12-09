@@ -9,6 +9,7 @@ const coordenadas = new Map([
   [3, [-38.6551, -71.6847]],
   [4, [-39.4210, -71.9396]],
   [5, [-38.9833, -71.5167]],
+  ["temuco", [-38.7359, -72.5904]],
 ]);
 
 const estadosCielo = {
@@ -88,4 +89,8 @@ export async function cargarClima(rutaId) {
     return null;
   }
   return clima;
+}
+
+export function cargarClimaTemuco() {
+  return cargarClima("temuco");
 }
