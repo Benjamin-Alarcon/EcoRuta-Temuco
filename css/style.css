@@ -203,78 +203,6 @@ body{
 .etiqueta-oferta{
     background-color:  #d64545;
 }
-.pie{
-    background-color: #1f3d2b;
-    background-position: center, center 56%;
-    background-size: cover;
-    background-repeat: no-repeat;
-    color: #ffffff;
-    padding: 30px 20px;
-}
-
-.pie-contenedor {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 60px;
-  max-width: 1100px;
-  margin: 0 auto;  
-}
-
-.pie-columna {
-  min-width: 160px;
-  flex: 1;
-}
-
-.pie h2 {
-  margin-top: 0;
-  margin-bottom: 16px;
-  color: #9fd47c;
-  font-size: 1.2rem;
-  line-height: 1.3;
-}
-
-.pie ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.pie li {
-  margin-bottom: 8px;
-}
-
-.pie a {
-  color: #ffffff;
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
-.pie a:hover {
-  color: #d4922a;
-}
-.pie h2,
-.pie a,
-.copyright {
-  text-shadow: 0 1px 3px rgba(0, 0, 0, .65);
-}
-
-.copyright {
-  text-align: center;
-  margin-top: 30px;
-  padding-top: 15px;
-  border-top: 1px solid #278030;
-  font-size: 0.9rem;
-  color: #d0d0d0;
-}
-
-.icono-red {
-  width: 18px;
-  height: 18px;
-  vertical-align: middle;
-  margin-right: 8px;
-}
-
 .presentacion-lugar {
     display: inline-block;
     grid-column: 1 / -1;
@@ -398,18 +326,6 @@ body{
         flex: 1 1 100%;
     }
 
-    .pie-contenedor{
-        flex-direction: column;
-        gap: 30px;
-        text-align: center;
-    }
-
-    .pie-columna{
-        min-width: 100%;
-    }
-    .pie {
-        background-position: center, right center;
-    }
 }
 
 @media (min-width: 769px){

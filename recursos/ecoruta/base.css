@@ -60,24 +60,77 @@
   outline-offset: 3px;
   box-shadow: 0 0 0 3px #1f3d2b;
 }
+/* Pie compartido por los documentos HTML y React. */
 .tema-ecoruta .pie {
   position: static;
   flex: none;
   margin-top: auto;
+  color: #fff;
+  text-align: left;
   background-color: var(--bosque);
-  background-image: linear-gradient(90deg, #1f3d2be8, #1f3d2bfa 52%, #1f3d2b9c), url("./imagenes/fondo-pie.webp");
+  background-image: linear-gradient(0deg, #10251bbc, #10251b33 28%, transparent 54%),
+    linear-gradient(90deg, #183526e3 0%, #183526d9 57%, #18352669 100%),
+    url("./imagenes/fondo-pie.webp");
+  background-position: center, center, center 56%;
+  background-size: cover;
+  background-repeat: no-repeat;
 }
-.tema-ecoruta .creditos-fotos {
-  max-width: var(--ancho);
-  margin: 0 auto;
-  padding: 0 1rem 1.25rem;
+.pie-contenedor, .pie-creditos-contenedor {
+  width: min(var(--ancho), calc(100% - 32px));
+  margin-inline: auto;
+}
+.pie-contenedor {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px clamp(12px, 4vw, 48px);
+  padding-block: clamp(16px, 2.5vw, 24px);
+}
+.pie-columna { min-width: 0; }
+.pie-columna h2 {
+  margin: 0 0 4px;
+  color: #c5e5ad;
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+.pie-columna ul { margin: 0; padding: 0; list-style: none; }
+.pie-columna a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  max-width: 100%;
+  color: inherit;
+  font-size: .95rem;
+  line-height: 1.4;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.pie a:hover { text-decoration: underline; }
+.pie .icono-red {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.pie-creditos-contenedor {
+  padding-block: 14px 16px;
+  border-top: 1px solid #ffffff40;
   color: #f3f7ef;
-  line-height: 1.5;
-  font-size: .85rem;
   text-align: center;
+  font-size: .85rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
-.tema-ecoruta .creditos-fotos p { margin: .25em 0; }
-.tema-ecoruta .creditos-fotos a { color: inherit; text-decoration: underline; }
+.pie .copyright { margin: 0 0 4px; font-weight: 700; }
+.creditos-fotos p { margin: 0; }
+.creditos-fotos p + p { margin-top: 4px; }
+.creditos-fotos a { color: inherit; text-underline-offset: .15em; }
+@media (max-width: 600px) {
+  .tema-ecoruta .pie { background-position: center, center, right center; }
+}
+@media (max-width: 325px) {
+  .pie-contenedor { grid-template-columns: 1fr; }
+}
 .tema-ecoruta .portada {
   display: flex;
   flex-direction: column;

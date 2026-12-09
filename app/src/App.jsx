@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { Routes, Route, matchPath, useLocation } from "react-router";
 import AvisoPublicacion from "./components/AvisoPublicacion.jsx";
 import Encabezado from "./components/Encabezado.jsx";
@@ -27,13 +27,18 @@ const titulosPorRuta = {
   "/contacto": "Contacto",
 };
 
+function mostrarInicioDeVista() {
+  document.getElementById("contenido-principal")?.focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+}
+
 function App() {
   const { pathname } = useLocation();
   const rutaAnterior = useRef(pathname);
   const ruta = pathname.toLowerCase().replace(/\/+$/, "") || "/";
   const vista = ruta === "/" ? "inicio" : ruta.slice(1);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const titulo =
       titulosPorRuta[ruta] ??
       (matchPath("/rutas/:id", ruta)
@@ -44,7 +49,7 @@ function App() {
 
     if (rutaAnterior.current !== pathname) {
       rutaAnterior.current = pathname;
-      document.getElementById("contenido-principal")?.focus();
+      mostrarInicioDeVista();
     }
   }, [pathname, ruta]);
 
@@ -60,7 +65,7 @@ function App() {
       >
         Saltar al contenido
       </a>
-      <Encabezado />
+      <Encabezado onSeleccionarVistaActual={mostrarInicioDeVista} />
       <main id="contenido-principal" tabIndex={-1}>
         <AvisoPublicacion />
         <Routes>

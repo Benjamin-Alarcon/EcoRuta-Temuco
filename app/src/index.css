@@ -312,80 +312,6 @@ body{
 .promo p{
     margin: 0 0 16px 0;
 }
-.pie{
-    background-color: #1f3d2b;
-    background-image:
-        linear-gradient(90deg, rgba(20, 45, 33, .35) 0%, rgba(20, 45, 33, .84) 21%, rgba(20, 45, 33, .91) 50%, rgba(20, 45, 33, .86) 60%, rgba(20, 45, 33, .38) 80%, rgba(20, 45, 33, .19) 100%),
-        url("./assets/paisaje-footer-araucania.png");
-    background-position: center, center 56%;
-    background-size: cover;
-    background-repeat: no-repeat;
-    color: #ffffff;
-    padding: 30px 20px;
-}
-
-.pie-contenedor {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 60px;
-  max-width: 1100px;
-  margin: 0 auto;  
-}
-
-.pie-columna {
-  min-width: 160px;
-  flex: 1;
-}
-
-.pie h2 {
-  margin-top: 0;
-  margin-bottom: 16px;
-  color: #9fd47c;
-  font-size: 1.2rem;
-  line-height: 1.3;
-}
-
-.pie ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.pie li {
-  margin-bottom: 8px;
-}
-
-.pie a {
-  color: #ffffff;
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
-.pie a:hover {
-  color: #d4922a;
-}
-.pie h2,
-.pie a,
-.copyright {
-  text-shadow: 0 1px 3px rgba(0, 0, 0, .65);
-}
-
-.copyright {
-  text-align: center;
-  margin-top: 30px;
-  padding-top: 15px;
-  border-top: 1px solid #278030;
-  font-size: 0.9rem;
-  color: #d0d0d0;
-}
-
-.icono-red {
-  width: 18px;
-  height: 18px;
-  vertical-align: middle;
-  margin-right: 8px;
-}
 /*---------------------------------NOSOTROS-----------------------------------------*/
 
 .pagina-nosotros::before {
@@ -715,21 +641,6 @@ body{
         flex: 1 1 100%;
     }
 
-    .pie-contenedor{
-        flex-direction: column;
-        gap: 30px;
-        text-align: center;
-    }
-
-    .pie-columna{
-        min-width: 100%;
-    }
-    .pie {
-        background-image:
-            linear-gradient(rgba(20, 45, 33, .88), rgba(20, 45, 33, .88)),
-            url("./assets/paisaje-footer-araucania.png");
-        background-position: center, right center;
-    }
 }
 
 @media (min-width: 769px){
@@ -1210,22 +1121,103 @@ body{
   max-width: 640px;
 }
 
-.gestion-emprendimientos {
-  max-width: 640px;
-  margin-top: 24px;
+.paneles-administracion {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 20px;
 }
 
-.gestion-emprendimientos h3 {
-  font-size: 20px;
-  color: #1f5e3b;
-  margin-bottom: 12px;
+.paneles-administracion > .panel-administracion {
+  min-width: 0;
+  padding: clamp(16px, 2vw, 24px);
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  overflow-wrap: anywhere;
 }
 
-.gestion-emprendimientos ul {
-  list-style: none;
+.panel-administracion > h2 {
+  margin: 0 0 12px;
+  color: var(--texto);
+  font-size: 1.25rem;
+}
+
+.panel-administracion > p {
+  margin: 0 0 12px;
+}
+
+.panel-administracion > p:last-child {
+  margin-bottom: 0;
+}
+
+.panel-administracion > ul {
   display: grid;
   gap: 10px;
-  margin-bottom: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.panel-administracion :is(input, textarea) {
+  width: 100%;
+  min-width: 0;
+}
+
+.panel-administracion.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.campos-emprendimiento {
+  display: grid;
+  gap: 12px;
+}
+
+.campo-emprendimiento {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 6px;
+}
+
+.campo-emprendimiento input {
+  min-height: 42px;
+}
+
+.campo-emprendimiento textarea {
+  min-height: 112px;
+  align-self: stretch;
+  resize: vertical;
+}
+
+.panel-administracion.formulario > .boton {
+  align-self: flex-start;
+  margin-top: 0;
+}
+
+.emprendimiento-admin-correo {
+  display: block;
+  margin-top: 4px;
+}
+
+@media (min-width: 769px) {
+  .paneles-administracion > .panel-administracion:nth-child(-n+2) {
+    align-self: stretch;
+  }
+
+  .campos-emprendimiento {
+    flex: 1;
+    gap: 16px;
+    grid-template-rows: auto auto minmax(min-content, 1fr) auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .paneles-administracion {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
 }
 
 .emprendimiento-admin {
@@ -1638,4 +1630,36 @@ body{
 }
 .tema-ecoruta .portada-interna a[href="#destino-osm"]:hover {
   background-color: var(--bosque);
+}
+
+/* Datos en vivo de Inicio. */
+.estado-inicio {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 24px;
+    padding: clamp(14px, 2vw, 20px);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    background: var(--panel);
+}
+
+.tema-ecoruta .estado-inicio + .destacados { margin-top: 0; }
+
+.estado-inicio h2 {
+    margin: 0 0 4px;
+    font-size: 1rem;
+}
+
+.estado-inicio-dato { margin: 0 0 4px; }
+
+.estado-inicio small {
+    display: block;
+    color: var(--secundario);
+}
+
+.estado-inicio a { color: var(--accion); }
+.estado-inicio-mapa { display: inline-block; margin: 0 0 4px; font-weight: 600; }
+
+@media (max-width: 550px) {
+    .estado-inicio { grid-template-columns: 1fr; }
 }

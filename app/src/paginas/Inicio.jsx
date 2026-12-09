@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { fotoMaqueta, imagenRuta } from "../recursosVisuales.js";
 import { obtenerRutas } from "../rutas.js";
+import DatosEnVivoInicio from "../components/DatosEnVivoInicio.jsx";
 import ListaUbicaciones from "../components/ListaUbicaciones.jsx";
 import TarjetaBienvenida from "../components/TarjetaBienvenida.jsx";
 
@@ -50,6 +51,7 @@ export default function Inicio() {
   return (
     <div className="contenido">
       <TarjetaBienvenida />
+      <DatosEnVivoInicio />
 
       {cargando ? (
         <p className="lista estado" role="status">

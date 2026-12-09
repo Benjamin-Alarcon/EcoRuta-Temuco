@@ -13,7 +13,7 @@ const enlaces = [
   { texto: "Nosotros", ruta: "/nosotros" },
   { texto: "Contacto", ruta: "/contacto" },
 ];
-export default function Encabezado() {
+export default function Encabezado({ onSeleccionarVistaActual }) {
   const [menuAbierto, setMenuAbierto] = useState(false);
   const { pathname } = useLocation();
 
@@ -30,7 +30,7 @@ export default function Encabezado() {
     setMenuAbierto(false);
 
     if (pathname === destino) {
-      document.getElementById("contenido-principal")?.focus();
+      onSeleccionarVistaActual();
     }
   }
 
