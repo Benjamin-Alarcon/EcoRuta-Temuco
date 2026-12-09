@@ -7,12 +7,13 @@
     <link rel="stylesheet" href="../css/style.css">
     <script src="../script/datos-estaticos.js" defer></script>
     <script src="../script/contacto.js" defer></script>
+    <link rel="stylesheet" href="../recursos/ecoruta/base.css">
 </head>
-<body class="pagina-interna">
+<body class="pagina-interna tema-ecoruta" data-vista="contacto">
     <a class="salto-contenido" href="#contenido-principal">Saltar al contenido</a>
     <header>
         <nav id="cont-nav" aria-label="Navegación principal">
-            <a href="../index.html" id="logo-link"><img src="../img/logoecoruta.svg" alt="Logo EcoRuta Temuco" id="logo"></a>
+            <a href="../index.html" id="logo-link"><img src="../recursos/ecoruta/imagenes/logo-ecoruta.png" alt="EcoRuta, inicio" width="1729" height="576"></a>
         <button type="button" id="menu-boton" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-lista"><span aria-hidden="true">☰</span></button>
             <ul id="nav-lista" role="list">
                 <li class="boton-nav"><a href="../index.html#inicio">Inicio</a></li>
@@ -28,7 +29,7 @@
     </header>
 
     <main id="contenido-principal" class="contenido" tabindex="-1">
-        <section class="encabezado-pagina" aria-labelledby="titulo-contacto">
+        <section class="encabezado-pagina portada-interna" aria-labelledby="titulo-contacto">
             <span class="presentacion-lugar">EcoRuta Temuco</span>
             <h1 id="titulo-contacto">Contacto</h1>
             <p>Envíanos una consulta o presenta tu emprendimiento.</p>
@@ -67,8 +68,8 @@
             <nav class="pie-columna" aria-label="Redes sociales">
                 <h2>Contáctanos</h2>
                 <ul role="list">
-                    <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><img src="../img/instagram.jpg" alt="" class="icono-red"> Instagram</a></li>
-                    <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><img src="../img/facebook.jpg" alt="" class="icono-red"> Facebook</a></li>
+                    <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><img src="../recursos/ecoruta/imagenes/instagram.jpg" alt="" class="icono-red"> Instagram</a></li>
+                    <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><img src="../recursos/ecoruta/imagenes/facebook.jpg" alt="" class="icono-red"> Facebook</a></li>
                 </ul>
             </nav>
             <nav class="pie-columna" aria-label="Enlaces del sitio">
@@ -83,6 +84,11 @@
             </nav>
         </div>
         <p class="copyright">EcoRuta Temuco</p>
+
+        <div class="creditos-fotos">
+            <p>Foto de fondo: <a href="https://commons.wikimedia.org/wiki/File:Volc%C3%A1n_Llaima_y_Laguna_Conguill%C3%ADo,_desde_Sierra_Nevada.jpg">Volcán Llaima y Laguna Conguillío, desde Sierra Nevada</a>, de <a href="https://commons.wikimedia.org/wiki/User:Mpazmarzolo">Mpazmarzolo</a>. <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>.</p>
+            <p>Foto del encabezado: <a href="https://commons.wikimedia.org/wiki/File:Temuco_Skyline.jpg">Vista urbana de Temuco</a>, de Paul Lowry. <a href="https://creativecommons.org/licenses/by/2.0/deed.es">CC BY 2.0</a>. Versión web redimensionada y encuadrada para el encabezado.</p>
+        </div>
     </footer>
     <script src="../script/site.js" defer></script>
 </body>
