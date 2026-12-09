@@ -1,0 +1,140 @@
+{
+  "global": [
+    [
+      "Foto de fondo: ",
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Volc%C3%A1n_Llaima_y_Laguna_Conguill%C3%ADo,_desde_Sierra_Nevada.jpg",
+        "texto": "Volcán Llaima y Laguna Conguillío, desde Sierra Nevada"
+      },
+      ", de ",
+      {
+        "url": "https://commons.wikimedia.org/wiki/User:Mpazmarzolo",
+        "texto": "Mpazmarzolo"
+      },
+      ". ",
+      {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+        "texto": "CC BY-SA 4.0"
+      },
+      "."
+    ]
+  ],
+  "emprendimientos": [
+    [
+      "Foto referencial de Emprendimientos: ",
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Tejido_Telar_Mapuche.jpg",
+        "texto": "Tejido Telar Mapuche"
+      },
+      ", de Catriel Puel. ",
+      {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+        "texto": "CC BY-SA 4.0"
+      },
+      ". Recorte visual para la tarjeta."
+    ],
+    [
+      "Foto del encabezado: ",
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Telar_Mapuche.jpg",
+        "texto": "Telar mapuche en la Feria Artesanal de Villarrica"
+      },
+      ", de Marco Antonio Correa Flores. ",
+      {
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/deed.es",
+        "texto": "CC BY-SA 3.0"
+      },
+      ". Versión web redimensionada y encuadrada para el encabezado."
+    ]
+  ],
+  "rutas": [
+    [
+      "Foto del encabezado: ",
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:%C3%91ielol_Temuco.jpg",
+        "texto": "Camino en Cerro Ñielol"
+      },
+      ", de Albh. ",
+      {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+        "texto": "CC BY-SA 4.0"
+      },
+      ". Versión web redimensionada y encuadrada para el encabezado."
+    ]
+  ],
+  "destinos": [
+    [
+      "Foto del encabezado: ",
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:J25_176_Lago_Tinquilco,_Volc%C3%A1n_Villarrica.jpg",
+        "texto": "Lago Tinquilco y volcán Villarrica"
+      },
+      ", de Falk Arnhold (Falk2). ",
+      {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+        "texto": "CC BY-SA 4.0"
+      },
+      ". Versión web redimensionada y encuadrada para el encabezado."
+    ]
+  ],
+  "experiencias": [
+    [
+      "Foto del encabezado: ",
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Rafting_en_R%C3%ADo_Trancura_01.JPG",
+        "texto": "Rafting en el río Trancura"
+      },
+      ", de Marco Antonio Correa Flores. ",
+      {
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/deed.es",
+        "texto": "CC BY-SA 3.0"
+      },
+      ". Versión web redimensionada y encuadrada para el encabezado."
+    ]
+  ],
+  "packs": [
+    [
+      "Foto del encabezado: ",
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:LAGUNA_ARCOIRIS_P.N._CONGUILLIO.jpg",
+        "texto": "Laguna Arcoíris en Conguillío"
+      },
+      ", de Auquinco 61. ",
+      {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+        "texto": "CC BY-SA 4.0"
+      },
+      ". Versión web redimensionada y encuadrada para el encabezado."
+    ]
+  ],
+  "nosotros": [
+    [
+      "Foto del encabezado: ",
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Entrada_principal_al_Parque_Isla_Caut%C3%ADn_en_Temuco.jpg",
+        "texto": "Entrada al Parque Isla Cautín, Temuco"
+      },
+      ", de Matias Ankatu. ",
+      {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+        "texto": "CC BY-SA 4.0"
+      },
+      ". Versión web redimensionada y encuadrada para el encabezado."
+    ]
+  ],
+  "contacto": [
+    [
+      "Foto del encabezado: ",
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Temuco_Skyline.jpg",
+        "texto": "Vista urbana de Temuco"
+      },
+      ", de Paul Lowry. ",
+      {
+        "url": "https://creativecommons.org/licenses/by/2.0/deed.es",
+        "texto": "CC BY 2.0"
+      },
+      ". Versión web redimensionada y encuadrada para el encabezado."
+    ]
+  ]
+}
