@@ -105,6 +105,7 @@ export default function Rutas() {
       <ListaUbicaciones
         ubicaciones={visibles.map(rutaParaTarjeta)}
         titulo="Rutas y senderos"
+        mostrarClima
       />
     </section>
   );

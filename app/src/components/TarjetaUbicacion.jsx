@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import ClimaRuta from "./ClimaRuta.jsx";
 
 export default function TarjetaUbicacion({
   id,
@@ -11,6 +12,7 @@ export default function TarjetaUbicacion({
   varianteEtiqueta,
   duracion,
   nivel = 2,
+  mostrarClima = false,
 }) {
   return (
     <article className="tarjeta tarjeta-ubicacion tarjeta-ruta">
@@ -22,11 +24,11 @@ export default function TarjetaUbicacion({
       </div>
       <div className="tarjeta-texto">
         {nivel === 3 ? <h3>{nombre}</h3> : <h2>{nombre}</h2>}
+        {descripcion && <p>{descripcion}</p>}
         <dl className="tarjeta-ubicacion-datos">
           <div><dt>Dificultad</dt><dd>{tipo}</dd></div>
           <div><dt>Distancia</dt><dd>{duracion}</dd></div>
         </dl>
-        {descripcion && <p>{descripcion}</p>}
         <Link
           className="tarjeta-ubicacion-enlace tarjeta-ruta-enlace"
           to={`/rutas/${id}`}
@@ -34,6 +36,7 @@ export default function TarjetaUbicacion({
         >
           Ver detalle
         </Link>
+        {mostrarClima && <ClimaRuta rutaId={id} nombre={nombre} resumen nivel={nivel + 1} />}
       </div>
     </article>
   );

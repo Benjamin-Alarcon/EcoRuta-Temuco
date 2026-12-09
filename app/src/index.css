@@ -973,6 +973,15 @@ body{
     line-height: 1.35;
 }
 
+.clima-resumen .clima-titulo {
+    margin-bottom: 4px;
+}
+
+.clima-resumen a {
+    color: var(--accion);
+    font-weight: 700;
+}
+
 .clima-datos {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 110px), 1fr));

@@ -38,13 +38,13 @@ export default function ClimaRuta({
   const Titulo = `h${nivel}`;
 
   return (
-    <section className="clima" aria-label={`Clima en ${nombre}`}>
+    <section className={resumen ? "clima clima-resumen" : "clima"} aria-label={`Clima en ${nombre}`}>
       <Titulo className="clima-titulo">Clima en la ruta</Titulo>
 
       <p className="clima-estado" role="status">
         {estado === "cargando" && "Cargando clima…"}
         {estado === "listo" && (resumen
-          ? `${clima.temperature_2m} °C · ${describirCielo(clima.weather_code)}`
+          ? `${clima.temperature_2m} °C · ${describirCielo(clima.weather_code)} · Viento ${clima.wind_speed_10m} km/h`
           : "Clima actualizado.")}
         {estado === "sin-datos" && "Sin datos de clima para esta ruta."}
         {estado === "error" && "No se pudo cargar el clima."}

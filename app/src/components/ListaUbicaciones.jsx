@@ -1,6 +1,12 @@
 import TarjetaUbicacion from "./TarjetaUbicacion.jsx";
 
-export default function ListaUbicaciones({ ubicaciones, titulo = "Rutas destacadas", nivel = 2, ariaLabelledBy }) {
+export default function ListaUbicaciones({
+  ubicaciones,
+  titulo = "Rutas destacadas",
+  nivel = 2,
+  ariaLabelledBy,
+  mostrarClima = false,
+}) {
   return (
     <section
       id="experiencias"
@@ -21,6 +27,7 @@ export default function ListaUbicaciones({ ubicaciones, titulo = "Rutas destacad
           varianteEtiqueta={ubicacion.varianteEtiqueta}
           duracion={ubicacion.duracion}
           nivel={nivel}
+          mostrarClima={mostrarClima}
         />
       ))}
     </section>
