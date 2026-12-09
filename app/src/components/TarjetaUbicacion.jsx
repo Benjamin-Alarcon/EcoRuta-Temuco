@@ -1,5 +1,4 @@
 import { Link } from "react-router";
-import ClimaRuta from "./ClimaRuta.jsx";
 
 export default function TarjetaUbicacion({
   id,
@@ -35,7 +34,6 @@ export default function TarjetaUbicacion({
         >
           Ver detalle
         </Link>
-        <ClimaRuta key={id} rutaId={id} nombre={nombre} resumen nivel={nivel + 1} />
       </div>
     </article>
   );

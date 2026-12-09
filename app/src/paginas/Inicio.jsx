@@ -4,7 +4,6 @@ import { fotoMaqueta, imagenRuta } from "../recursosVisuales.js";
 import { obtenerRutas } from "../rutas.js";
 import ListaUbicaciones from "../components/ListaUbicaciones.jsx";
 import TarjetaBienvenida from "../components/TarjetaBienvenida.jsx";
-import ClimaRuta from "../components/ClimaRuta.jsx";
 
 const fotosDestacadas = {
   1: ["inicio-cerro-nielol", "Mirador del Cerro Ñielol con vista a Temuco"],
@@ -57,13 +56,9 @@ export default function Inicio() {
           Cargando rutas…
         </p>
       ) : error ? (
-        <>
-          <h2>Clima actual en Temuco</h2>
-          <ClimaRuta rutaId={1} nombre="Temuco" />
-          <p className="lista estado error" role="alert">
-            {error}
-          </p>
-        </>
+        <p className="lista estado error" role="alert">
+          {error}
+        </p>
       ) : (
         <section className="destacados" aria-labelledby="titulo-destacados">
           <div className="destacados-cabecera">

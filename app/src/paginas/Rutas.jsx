@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { imagenRuta } from "../recursosVisuales.js";
 import { obtenerRutas } from "../rutas.js";
 import ListaUbicaciones from "../components/ListaUbicaciones.jsx";
-import ClimaRuta from "../components/ClimaRuta.jsx";
 
 const DIFICULTADES = ["todas", "baja", "media", "alta"];
 
@@ -73,8 +72,6 @@ export default function Rutas() {
     return (
       <section className="contenido">
         <EncabezadoRutas />
-        <h2>Clima actual en Temuco</h2>
-        <ClimaRuta rutaId={1} nombre="Temuco" />
         <p className="lista estado error" role="alert">
           {error}
         </p>
