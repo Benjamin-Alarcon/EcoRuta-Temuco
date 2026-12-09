@@ -18,15 +18,12 @@ export default function AdministracionEmprendimientos() {
         </p>
       </section>
 
-      <section className="rejilla" aria-label="Gestión de emprendimientos">
+      <section className="paneles-administracion" aria-label="Paneles de administración">
         <FormularioEmprendimiento onCreado={() => setVersion((actual) => actual + 1)} />
         <GestionEmprendimientos actualizar={version} />
+        <SolicitudesEmprendimiento onAprobada={() => setVersion((actual) => actual + 1)} />
+        <ListaMensajes />
       </section>
-
-      <SolicitudesEmprendimiento
-        onAprobada={() => setVersion((actual) => actual + 1)}
-      />
-      <ListaMensajes />
     </div>
   );
 }

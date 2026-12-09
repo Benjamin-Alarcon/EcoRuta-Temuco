@@ -59,49 +59,56 @@ export default function FormularioEmprendimiento({ onCreado }) {
   }
 
   return (
-    <form className="formulario" onSubmit={enviar} aria-labelledby="titulo-form-emprendimiento">
-      <h4 id="titulo-form-emprendimiento">Nuevo emprendimiento</h4>
+    <form className="formulario panel-administracion" onSubmit={enviar} aria-labelledby="titulo-form-emprendimiento">
+      <h2 id="titulo-form-emprendimiento">Nuevo emprendimiento</h2>
 
-      <label htmlFor="emp-nombre">Nombre</label>
-      <input
-        id="emp-nombre"
-        name="nombre"
-        type="text"
-        value={formulario.nombre}
-        onChange={actualizar}
-        required
-      />
-
-      <label htmlFor="emp-correo">Correo</label>
-      <input
-        id="emp-correo"
-        name="correo"
-        type="email"
-        value={formulario.correo}
-        onChange={actualizar}
-        required
-      />
-
-      <label htmlFor="emp-descripcion">Descripción</label>
-      <textarea
-        id="emp-descripcion"
-        name="descripcion"
-        rows="3"
-        value={formulario.descripcion}
-        onChange={actualizar}
-        required
-      />
-
-      <label htmlFor="emp-numero">Número</label>
-      <input
-        id="emp-numero"
-        name="numero"
-        type="number"
-        min="1"
-        value={formulario.numero}
-        onChange={actualizar}
-        required
-      />
+      <div className="campos-emprendimiento">
+        <div className="campo-emprendimiento">
+          <label htmlFor="emp-nombre">Nombre</label>
+          <input
+            id="emp-nombre"
+            name="nombre"
+            type="text"
+            value={formulario.nombre}
+            onChange={actualizar}
+            required
+          />
+        </div>
+        <div className="campo-emprendimiento">
+          <label htmlFor="emp-correo">Correo</label>
+          <input
+            id="emp-correo"
+            name="correo"
+            type="email"
+            value={formulario.correo}
+            onChange={actualizar}
+            required
+          />
+        </div>
+        <div className="campo-emprendimiento">
+          <label htmlFor="emp-descripcion">Descripción</label>
+          <textarea
+            id="emp-descripcion"
+            name="descripcion"
+            rows="3"
+            value={formulario.descripcion}
+            onChange={actualizar}
+            required
+          />
+        </div>
+        <div className="campo-emprendimiento">
+          <label htmlFor="emp-numero">Número</label>
+          <input
+            id="emp-numero"
+            name="numero"
+            type="number"
+            min="1"
+            value={formulario.numero}
+            onChange={actualizar}
+            required
+          />
+        </div>
+      </div>
 
       <button className="boton" type="submit" disabled={enviando}>
         {enviando ? "Guardando…" : "Crear emprendimiento"}

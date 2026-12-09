@@ -132,8 +132,8 @@ export default function SolicitudesEmprendimiento({ onAprobada }) {
   }
 
   return (
-    <section className="gestion-emprendimientos" aria-labelledby="titulo-solicitudes">
-      <h3 id="titulo-solicitudes">Solicitudes de emprendimientos</h3>
+    <section className="panel-administracion" aria-labelledby="titulo-solicitudes">
+      <h2 id="titulo-solicitudes">Solicitudes de emprendimientos</h2>
 
       {cargando && <p className="estado" role="status">Cargando solicitudes…</p>}
       {errorCarga && <p className="estado error" role="alert">{errorCarga}</p>}
@@ -145,7 +145,7 @@ export default function SolicitudesEmprendimiento({ onAprobada }) {
       )}
 
       {!cargando && !errorCarga && solicitudes.length > 0 && (
-        <ul>
+        <ul role="list">
           {solicitudes.map((solicitud) => (
             <li key={solicitud.id} className="emprendimiento-admin">
               <strong>{solicitud.nombre}</strong>

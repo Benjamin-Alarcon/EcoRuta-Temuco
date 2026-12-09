@@ -64,8 +64,8 @@ export default function GestionEmprendimientos({ actualizar = 0 }) {
   }
 
   return (
-    <section className="gestion-emprendimientos" aria-labelledby="titulo-gestion">
-      <h3 id="titulo-gestion">Emprendimientos registrados</h3>
+    <section className="panel-administracion" aria-labelledby="titulo-gestion">
+      <h2 id="titulo-gestion">Emprendimientos registrados</h2>
 
       {cargando && (
         <p className="estado" role="status">
@@ -86,10 +86,11 @@ export default function GestionEmprendimientos({ actualizar = 0 }) {
       )}
 
       {!cargando && !error && (
-        <ul>
+        <ul role="list">
           {emprendimientos.map((emprendimiento) => (
             <li key={emprendimiento.id} className="emprendimiento-admin">
-              <strong>{emprendimiento.nombre}</strong> <span>{emprendimiento.correo}</span>
+              <strong>{emprendimiento.nombre}</strong>
+              <span className="emprendimiento-admin-correo">{emprendimiento.correo}</span>
               <p>{emprendimiento.descripcion}</p>
               <p>Número: {emprendimiento.numero}</p>
               <button
