@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { fotoMaqueta, imagenRuta } from "../recursosVisuales.js";
-import { obtenerRutas } from "../rutas.js";
+import { ERROR_RUTAS_LOCAL, obtenerRutas } from "../rutas.js";
 import DatosEnVivoInicio from "../components/DatosEnVivoInicio.jsx";
 import ListaUbicaciones from "../components/ListaUbicaciones.jsx";
 import TarjetaBienvenida from "../components/TarjetaBienvenida.jsx";
@@ -37,9 +37,7 @@ export default function Inicio() {
         setRutas(await obtenerRutas());
       } catch {
         setError(
-          import.meta.env.PROD
-            ? "Las rutas requieren la API propia, que no forma parte de esta publicación."
-            : "No se pudieron cargar las rutas. ¿Está corriendo la API?",
+          import.meta.env.PROD ? "No se pudieron cargar las rutas publicadas." : ERROR_RUTAS_LOCAL,
         );
       } finally {
         setCargando(false);

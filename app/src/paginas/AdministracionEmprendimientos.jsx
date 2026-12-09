@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { EN_PUBLICACION } from "../api.js";
 import FormularioEmprendimiento from "../components/FormularioEmprendimiento.jsx";
 import GestionEmprendimientos from "../components/GestionEmprendimientos.jsx";
 import ListaMensajes from "../components/ListaMensajes.jsx";
@@ -18,12 +19,18 @@ export default function AdministracionEmprendimientos() {
         </p>
       </section>
 
-      <section className="paneles-administracion" aria-label="Paneles de administración">
-        <FormularioEmprendimiento onCreado={() => setVersion((actual) => actual + 1)} />
-        <GestionEmprendimientos actualizar={version} />
-        <SolicitudesEmprendimiento onAprobada={() => setVersion((actual) => actual + 1)} />
-        <ListaMensajes />
-      </section>
+      {EN_PUBLICACION ? (
+        <p className="aviso-local" role="note">
+          La administración de emprendimientos, solicitudes y mensajes está disponible en local.
+        </p>
+      ) : (
+        <section className="paneles-administracion" aria-label="Paneles de administración">
+          <FormularioEmprendimiento onCreado={() => setVersion((actual) => actual + 1)} />
+          <GestionEmprendimientos actualizar={version} />
+          <SolicitudesEmprendimiento onAprobada={() => setVersion((actual) => actual + 1)} />
+          <ListaMensajes />
+        </section>
+      )}
     </div>
   );
 }
