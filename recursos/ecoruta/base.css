@@ -180,8 +180,7 @@
   margin-bottom: 16px;
 }
 .tema-ecoruta .destacados-cabecera h2 { margin: 0; font-size: clamp(1.6rem, 3vw, 2rem); }
-.tema-ecoruta .destacados-cabecera a,
-.tema-ecoruta .destacados .tarjeta-texto > a { color: var(--accion); font-weight: 700; text-decoration: underline; }
+.tema-ecoruta .destacados-cabecera a { color: var(--accion); font-weight: 700; text-decoration: underline; }
 .tema-ecoruta .destacados .tarjeta-img { height: auto; min-height: 0; aspect-ratio: 2 / 1; }
 .tema-ecoruta .panel-mapa { margin-top: 24px; scroll-margin-top: 5rem; }
 .tema-ecoruta .panel-mapa h2 { margin-top: 0; }
@@ -217,11 +216,13 @@
 }
 .tema-ecoruta .tarjeta-ruta-enlace {
   background-color: var(--accion);
+  border-color: var(--accion);
   color: #fff;
 }
-.tema-ecoruta .destacados .tarjeta-ruta-enlace {
-  background: transparent;
-  padding-inline: 0;
+.tema-ecoruta .tarjeta-ruta-enlace:hover {
+  background-color: var(--bosque);
+  border-color: var(--bosque);
+  color: #fff;
 }
 .tema-ecoruta .portada-interna .boton { margin-top: 1rem; }
 @media (min-width: 821px) and (max-width: 1180px) {
