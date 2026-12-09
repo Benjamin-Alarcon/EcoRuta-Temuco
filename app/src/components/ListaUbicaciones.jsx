@@ -15,6 +15,7 @@ export default function ListaUbicaciones({ ubicaciones, titulo = "Rutas destacad
           nombre={ubicacion.nombre}
           imagen={ubicacion.imagen}
           alt={ubicacion.alt}
+          descripcion={ubicacion.descripcion}
           tipo={ubicacion.tipo}
           etiqueta={ubicacion.etiqueta}
           varianteEtiqueta={ubicacion.varianteEtiqueta}

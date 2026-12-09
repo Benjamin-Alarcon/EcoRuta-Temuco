@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { imagenRuta } from "../recursosVisuales.js";
 import { obtenerRutas } from "../rutas.js";
 import ListaUbicaciones from "../components/ListaUbicaciones.jsx";
 import ClimaRuta from "../components/ClimaRuta.jsx";
@@ -9,13 +10,24 @@ function rutaParaTarjeta(ruta) {
   return {
     id: ruta.id,
     nombre: ruta.nombre,
-    imagen: `${import.meta.env.BASE_URL}${String(ruta.imagen).replace(/^\//, "")}`,
+    imagen: imagenRuta(ruta.imagen),
+    descripcion: ruta.descripcion,
     alt: ruta.alt,
     tipo: ruta.dificultad,
     etiqueta: ruta.accesible ? "Accesible" : "No accesible",
     varianteEtiqueta: ruta.accesible ? "destacada" : "oferta",
     duracion: `${ruta.distanciaKm} km`,
   };
+}
+
+function EncabezadoRutas() {
+  return (
+    <header className="encabezado-pagina portada-interna">
+      <span className="presentacion-lugar">La Araucanía, Chile</span>
+      <h1>Rutas y senderos</h1>
+      <p>Explora senderos según su dificultad y distancia. Consulta el clima antes de salir.</p>
+    </header>
+  );
 }
 
 export default function Rutas() {
@@ -49,7 +61,7 @@ export default function Rutas() {
   if (cargando) {
     return (
       <section className="contenido">
-        <h1>Rutas y senderos</h1>
+        <EncabezadoRutas />
         <p className="lista estado" role="status">
           Cargando rutas…
         </p>
@@ -60,7 +72,7 @@ export default function Rutas() {
   if (error) {
     return (
       <section className="contenido">
-        <h1>Rutas y senderos</h1>
+        <EncabezadoRutas />
         <h2>Clima actual en Temuco</h2>
         <ClimaRuta rutaId={1} nombre="Temuco" />
         <p className="lista estado error" role="alert">
@@ -72,7 +84,7 @@ export default function Rutas() {
 
   return (
     <section className="contenido listado-rutas">
-      <h1>Rutas y senderos</h1>
+      <EncabezadoRutas />
 
       <div className="filtros filtros-rutas">
         <div className="filtros-grupo" role="group" aria-label="Filtrar por dificultad">

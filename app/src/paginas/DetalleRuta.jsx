@@ -1,3 +1,4 @@
+import { imagenRuta } from "../recursosVisuales.js";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 import { obtenerRuta } from "../rutas.js";
@@ -84,7 +85,7 @@ export default function DetalleRuta() {
 
       <div className="detalle-imagen-destacada">
         <img
-          src={`${import.meta.env.BASE_URL}${String(ruta.imagen).replace(/^\//, "")}`}
+          src={imagenRuta(ruta.imagen)}
           alt={ruta.alt}
         />
       </div>
@@ -123,7 +124,7 @@ export default function DetalleRuta() {
 
       <section className="detalle-datos detalle-ubicacion">
         <img
-        src={`${import.meta.env.BASE_URL}${(ruta.imagenUbicacion ?? ruta.imagen).replace(/^\/+/, "")}`}
+        src={imagenRuta(ruta.imagenUbicacion ?? ruta.imagen)}
         alt={ruta.altUbicacion ?? ""}
         loading="lazy"
         />

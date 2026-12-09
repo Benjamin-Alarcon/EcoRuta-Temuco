@@ -6,6 +6,7 @@ export default function TarjetaUbicacion({
   nombre,
   imagen,
   alt,
+  descripcion,
   tipo,
   etiqueta,
   varianteEtiqueta,
@@ -26,6 +27,7 @@ export default function TarjetaUbicacion({
           <div><dt>Dificultad</dt><dd>{tipo}</dd></div>
           <div><dt>Distancia</dt><dd>{duracion}</dd></div>
         </dl>
+        {descripcion && <p>{descripcion}</p>}
         <Link
           className="tarjeta-ubicacion-enlace tarjeta-ruta-enlace"
           to={`/rutas/${id}`}

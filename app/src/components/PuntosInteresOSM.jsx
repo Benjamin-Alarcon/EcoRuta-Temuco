@@ -199,7 +199,7 @@ export default function PuntosInteresOSM() {
   }
 
   return (
-    <section aria-labelledby="titulo-osm">
+    <section className="panel-mapa" aria-labelledby="titulo-osm">
       <h2 id="titulo-osm">Lugares en OpenStreetMap</h2>
       <div className="busqueda-destino">
         <label htmlFor="destino-osm">Elige un destino público de EcoRuta</label>

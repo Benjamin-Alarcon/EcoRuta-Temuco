@@ -1,11 +1,10 @@
 import PuntosInteresOSM from "../components/PuntosInteresOSM.jsx";
-import fotoPlayaGrande from "../assets/playa-grande.jpg";
-import fotoMuseoRegional from "../assets/museo-regional-araucania.jpg";
+import { fotoMaqueta } from "../recursosVisuales.js";
 
 const DESTINOS = [
   {
     nombre: "Playa Grande de Pucón",
-    imagen: fotoPlayaGrande,
+    imagen: fotoMaqueta("playa-grande"),
     alt: "Playa urbana de Pucón a orillas del lago Villarrica, con bañistas y el volcán nevado al fondo.",
     comuna: "Pucón",
     variante: "destacada",
@@ -20,7 +19,7 @@ const DESTINOS = [
   },
   {
     nombre: "Parque Nacional Conguillío",
-    imagen: `${import.meta.env.BASE_URL}img/conguillio-national-park.jpg`,
+    imagen: fotoMaqueta("conguillio-national-park"),
     alt: "Araucarias en primer plano y un volcán nevado al fondo, junto a un lago.",
     comuna: "Conguillío",
     variante: "destacada",
@@ -35,7 +34,7 @@ const DESTINOS = [
   },
   {
     nombre: "Termas de Huife",
-    imagen: `${import.meta.env.BASE_URL}img/termas-del-huife.jpg`,
+    imagen: fotoMaqueta("termas-del-huife"),
     alt: "Personas en una piscina termal al aire libre, rodeada de vegetación y construcciones de madera.",
     comuna: "Pucón",
     variante: "oferta",
@@ -50,7 +49,7 @@ const DESTINOS = [
   },
   {
     nombre: "Museo Regional de La Araucanía",
-    imagen: fotoMuseoRegional,
+    imagen: fotoMaqueta("museo-regional-araucania"),
     alt: "Casa Thiers, edificio claro rodeado de palmeras y jardines, sede del Museo Regional de La Araucanía.",
     comuna: "Temuco",
     variante: "destacada",
@@ -68,7 +67,7 @@ const DESTINOS = [
 export default function Destinos() {
   return (
     <section className="contenido" aria-labelledby="titulo-destinos">
-      <header className="encabezado-pagina">
+      <header className="encabezado-pagina portada-interna">
         <span className="presentacion-lugar">La Araucanía, Chile</span>
         <h1 id="titulo-destinos">Destinos y tarifas</h1>
         <p>Compara accesos, tarifas de referencia y recomendaciones para tu visita.</p>
