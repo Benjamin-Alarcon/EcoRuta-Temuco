@@ -1,7 +1,7 @@
 import { fotoMaqueta } from "../recursosVisuales.js";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { API_URL } from "../api.js";
+import { API_URL, EN_PUBLICACION } from "../api.js";
 
 const fotosEmprendimientos = new Map([
   ["Textilería Yovana Morales Huenchuman", { foto: "tejido-referencial", pie: "Imagen referencial de tejido mapuche." }],
@@ -26,6 +26,7 @@ export default function Emprendimientos() {
   const [error, setError] = useState("");
 
   useEffect(() => {
+    if (EN_PUBLICACION) return;
     let activo = true;
 
     async function cargarEmprendimientos() {
@@ -43,7 +44,7 @@ export default function Emprendimientos() {
       } catch {
         if (activo) {
           setError(
-            "No se pudieron cargar los emprendimientos. ¿Está corriendo la API?",
+            "No se pudieron cargar los emprendimientos. Ejecuta npm run api desde la carpeta app/ y recarga la página.",
           );
         }
       } finally {
@@ -70,7 +71,11 @@ export default function Emprendimientos() {
         </p>
       </section>
 
-      {cargando ? (
+      {EN_PUBLICACION ? (
+        <p className="aviso-local" role="note">
+          El listado de emprendimientos está disponible al ejecutar la aplicación y la API en local.
+        </p>
+      ) : cargando ? (
         <p className="lista estado" role="status">Cargando emprendimientos…</p>
       ) : error ? (
         <p className="lista estado error" role="alert">{error}</p>

@@ -1,5 +1,8 @@
 import { API_URL, EN_PUBLICACION } from "./api.js";
 
+export const ERROR_RUTAS_LOCAL =
+  "No se pudieron cargar las rutas. Ejecuta npm run api desde la carpeta app/ y recarga la página.";
+
 const rutasPublicadas = import.meta.env.RUTAS_PUBLICADAS;
 
 export async function obtenerRutas() {

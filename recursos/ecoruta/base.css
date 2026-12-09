@@ -296,3 +296,32 @@
 @media (max-width: 768px) {
   .tema-ecoruta #nav-lista { margin: 0; }
 }
+/* Encuadre y alineación de las tarjetas de Packs. */
+.tema-ecoruta .tarjeta-pack .tarjeta-img {
+  aspect-ratio: 16 / 9;
+  flex: none;
+}
+
+.tema-ecoruta .tarjeta-pack .tarjeta-img img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--encuadre-pack, center);
+}
+
+.tarjeta-pack[data-pack="naturaleza"] { --encuadre-pack: 50% 65%; }
+.tarjeta-pack[data-pack="montana"] { --encuadre-pack: 50% 44%; }
+.tarjeta-pack[data-pack="aventura"] { --encuadre-pack: 50% 8%; }
+
+.tema-ecoruta .tarjeta-pack .tarjeta-cuerpo { flex: 1; }
+.tema-ecoruta .tarjeta-pack .tarjeta-cuerpo > :is(p, .ficha) { color: #3f634d; }
+.tema-ecoruta .tarjeta-pack .tarjeta-cuerpo > .boton {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+@media (min-width: 900px) {
+  .tema-ecoruta .rejilla-packs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

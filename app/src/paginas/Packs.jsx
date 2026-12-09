@@ -42,7 +42,7 @@ const packs = [
 
 function TarjetaPack({ pack }) {
   return (
-    <article className="tarjeta tarjeta-pack">
+    <article className="tarjeta tarjeta-pack" data-pack={pack.id}>
       <div className="tarjeta-img">
         <img
           src={imagenRuta("img/" + pack.imagen)}
@@ -88,7 +88,7 @@ export default function Packs() {
         EcoRuta Temuco todavía no ofrece cotizaciones, pagos ni confirmación de cupos.
       </p>
 
-      <section className="rejilla" aria-label="Ideas de packs">
+      <section className="rejilla rejilla-packs" aria-label="Ideas de packs">
         {packs.map((pack) => <TarjetaPack key={pack.id} pack={pack} />)}
       </section>
 

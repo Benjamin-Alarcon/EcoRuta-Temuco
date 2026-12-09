@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { imagenRuta } from "../recursosVisuales.js";
-import { obtenerRutas } from "../rutas.js";
+import { ERROR_RUTAS_LOCAL, obtenerRutas } from "../rutas.js";
 import ListaUbicaciones from "../components/ListaUbicaciones.jsx";
 
 const DIFICULTADES = ["todas", "baja", "media", "alta"];
@@ -41,9 +41,7 @@ export default function Rutas() {
         setRutas(await obtenerRutas());
       } catch {
         setError(
-          import.meta.env.PROD
-            ? "Las rutas requieren la API propia, que no forma parte de esta publicación."
-            : "No se pudieron cargar las rutas. ¿Está corriendo la API?",
+          import.meta.env.PROD ? "No se pudieron cargar las rutas publicadas." : ERROR_RUTAS_LOCAL,
         );
       } finally {
         setCargando(false);

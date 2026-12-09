@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { API_URL } from "../api.js";
+import { API_URL, EN_PUBLICACION } from "../api.js";
 
 const VACIO = {
   nombre: "",
@@ -113,95 +113,101 @@ export default function Contacto() {
         <p>Envíanos una consulta o presenta tu emprendimiento.</p>
       </section>
 
-      <form className="formulario" onSubmit={enviar} aria-labelledby="titulo-form-contacto">
-        <h2 id="titulo-form-contacto">
-          {tipo === "mensaje" ? "Contáctanos" : "Presenta tu emprendimiento"}
-        </h2>
+      {EN_PUBLICACION ? (
+        <p className="aviso-local" role="note">
+          El formulario de contacto está disponible al ejecutar la aplicación y la API en local.
+        </p>
+      ) : (
+        <form className="formulario" onSubmit={enviar} aria-labelledby="titulo-form-contacto">
+          <h2 id="titulo-form-contacto">
+            {tipo === "mensaje" ? "Contáctanos" : "Presenta tu emprendimiento"}
+          </h2>
 
-        <label htmlFor="tipo-contacto">¿Qué deseas hacer?</label>
-        <select id="tipo-contacto" value={tipo} onChange={cambiarTipo}>
-          <option value="mensaje">Enviar un mensaje</option>
-          <option value="emprendimiento">Presentar un emprendimiento</option>
-        </select>
+          <label htmlFor="tipo-contacto">¿Qué deseas hacer?</label>
+          <select id="tipo-contacto" value={tipo} onChange={cambiarTipo}>
+            <option value="mensaje">Enviar un mensaje</option>
+            <option value="emprendimiento">Presentar un emprendimiento</option>
+          </select>
 
-        <label htmlFor="contacto-nombre">
-          {tipo === "mensaje" ? "Nombre" : "Nombre del emprendimiento o responsable"}
-        </label>
-        <input
-          id="contacto-nombre"
-          name="nombre"
-          type="text"
-          autoComplete="name"
-          value={formulario.nombre}
-          onChange={actualizar}
-          required
-        />
+          <label htmlFor="contacto-nombre">
+            {tipo === "mensaje" ? "Nombre" : "Nombre del emprendimiento o responsable"}
+          </label>
+          <input
+            id="contacto-nombre"
+            name="nombre"
+            type="text"
+            autoComplete="name"
+            value={formulario.nombre}
+            onChange={actualizar}
+            required
+          />
 
-        <label htmlFor="contacto-correo">Correo electrónico</label>
-        <input
-          id="contacto-correo"
-          name="correo"
-          type="email"
-          autoComplete="email"
-          value={formulario.correo}
-          onChange={actualizar}
-          required
-        />
+          <label htmlFor="contacto-correo">Correo electrónico</label>
+          <input
+            id="contacto-correo"
+            name="correo"
+            type="email"
+            autoComplete="email"
+            value={formulario.correo}
+            onChange={actualizar}
+            required
+          />
 
-        {tipo === "mensaje" ? (
-          <>
-            <label htmlFor="contacto-asunto">Asunto</label>
-            <input
-              id="contacto-asunto"
-              name="asunto"
-              type="text"
-              value={formulario.asunto}
-              onChange={actualizar}
-              required
-            />
+          {tipo === "mensaje" ? (
+            <>
+              <label htmlFor="contacto-asunto">Asunto</label>
+              <input
+                id="contacto-asunto"
+                name="asunto"
+                type="text"
+                value={formulario.asunto}
+                onChange={actualizar}
+                required
+              />
 
-            <label htmlFor="contacto-contenido">Contenido</label>
-            <textarea
-              id="contacto-contenido"
-              name="contenido"
-              rows="4"
-              value={formulario.contenido}
-              onChange={actualizar}
-              required
-            />
-          </>
-        ) : (
-          <>
-            <label htmlFor="contacto-telefono">Teléfono de contacto</label>
-            <input
-              id="contacto-telefono"
-              name="numero"
-              type="tel"
-              autoComplete="tel"
-              value={formulario.numero}
-              onChange={actualizar}
-              required
-            />
+              <label htmlFor="contacto-contenido">Contenido</label>
+              <textarea
+                id="contacto-contenido"
+                name="contenido"
+                rows="4"
+                value={formulario.contenido}
+                onChange={actualizar}
+                required
+              />
+            </>
+          ) : (
+            <>
+              <label htmlFor="contacto-telefono">Teléfono de contacto</label>
+              <input
+                id="contacto-telefono"
+                name="numero"
+                type="tel"
+                autoComplete="tel"
+                value={formulario.numero}
+                onChange={actualizar}
+                required
+              />
 
-            <label htmlFor="contacto-descripcion">Descripción del emprendimiento</label>
-            <textarea
-              id="contacto-descripcion"
-              name="descripcion"
-              rows="4"
-              value={formulario.descripcion}
-              onChange={actualizar}
-              required
-            />
-          </>
-        )}
+              <label htmlFor="contacto-descripcion">Descripción del emprendimiento</label>
+              <textarea
+                id="contacto-descripcion"
+                name="descripcion"
+                rows="4"
+                value={formulario.descripcion}
+                onChange={actualizar}
+                required
+              />
+            </>
+          )}
 
-        <button className="boton" type="submit" disabled={enviando}>
-          {enviando ? "Enviando…" : tipo === "mensaje" ? "Enviar mensaje" : "Enviar solicitud"}
-        </button>
+          <button className="boton" type="submit" disabled={enviando}>
+            {enviando ? "Enviando…" : tipo === "mensaje" ? "Enviar mensaje" : "Enviar solicitud"}
+          </button>
 
-        {error && <p className="estado error" role="alert">{error}</p>}
-        {confirmacion && <p className="estado" role="status">{confirmacion}</p>}
-      </form>
+          {error && <p className="estado error" role="alert">{error}</p>}
+          {confirmacion && <p className="estado" role="status">{confirmacion}</p>}
+        </form>
+      )}
     </div>
   );
 }
