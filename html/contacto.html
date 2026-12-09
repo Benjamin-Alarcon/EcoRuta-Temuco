@@ -1,95 +1,71 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es-CL">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contacto | EcoRuta Temuco</title>
-    <link rel="stylesheet" href="../css/style.css">
-    <script src="../script/datos-estaticos.js" defer></script>
-    <script src="../script/contacto.js" defer></script>
-    <link rel="stylesheet" href="../recursos/ecoruta/base.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto | EcoRuta Temuco</title>
+  <link rel="icon" type="image/svg+xml" href="../img/logoecoruta.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../recursos/ecoruta/base.css">
 </head>
 <body class="pagina-interna tema-ecoruta" data-vista="contacto">
-    <a class="salto-contenido" href="#contenido-principal">Saltar al contenido</a>
-    <header>
-        <nav id="cont-nav" aria-label="Navegación principal">
-            <a href="../index.html" id="logo-link"><img src="../recursos/ecoruta/imagenes/logo-ecoruta.png" alt="EcoRuta, inicio" width="1729" height="576"></a>
-        <button type="button" id="menu-boton" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-lista"><span aria-hidden="true">☰</span></button>
-            <ul id="nav-lista" role="list">
-                <li class="boton-nav"><a href="../index.html#inicio">Inicio</a></li>
-                <li class="boton-nav"><a href="rutas.html">Rutas</a></li>
-                <li class="boton-nav"><a href="destinos.html">Destinos</a></li>
-                <li class="boton-nav"><a href="experiencias.html">Experiencias</a></li>
-                <li class="boton-nav"><a href="emprendimientos.html">Emprendimientos</a></li>
-                <li class="boton-nav"><a href="packs.html">Packs</a></li>
-                <li class="boton-nav"><a href="nosotros.html">Nosotros</a></li>
-                <li class="boton-nav"><a href="contacto.html" aria-current="page">Contacto</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <main id="contenido-principal" class="contenido" tabindex="-1">
-        <section class="encabezado-pagina portada-interna" aria-labelledby="titulo-contacto">
-            <span class="presentacion-lugar">EcoRuta Temuco</span>
-            <h1 id="titulo-contacto">Contacto</h1>
-            <p>Envíanos una consulta o presenta tu emprendimiento.</p>
-        </section>
-        <form id="form-contacto" class="formulario" aria-labelledby="titulo-form-contacto">
-            <h2 id="titulo-form-contacto">Contáctanos</h2>
-            <label for="tipo-contacto">¿Qué deseas hacer?</label>
-            <select id="tipo-contacto" name="tipo">
-                <option value="mensaje">Enviar un mensaje</option>
-                <option value="emprendimiento">Presentar un emprendimiento</option>
-            </select>
-            <label id="etiqueta-nombre" for="contacto-nombre">Nombre</label>
-            <input id="contacto-nombre" name="nombre" type="text" autocomplete="name" required>
-            <label for="contacto-correo">Correo electrónico</label>
-            <input id="contacto-correo" name="correo" type="email" autocomplete="email" required>
-            <div id="campos-mensaje">
-                <label for="contacto-asunto">Asunto</label>
-                <input id="contacto-asunto" name="asunto" type="text" required>
-                <label for="contacto-contenido">Contenido</label>
-                <textarea id="contacto-contenido" name="contenido" rows="4" required></textarea>
-            </div>
-            <div id="campos-emprendimiento" hidden>
-                <label for="contacto-telefono">Teléfono de contacto</label>
-                <input id="contacto-telefono" name="numero" type="tel" autocomplete="tel" disabled>
-                <label for="contacto-descripcion">Descripción del emprendimiento</label>
-                <textarea id="contacto-descripcion" name="descripcion" rows="4" disabled></textarea>
-            </div>
-            <p class="formulario-ayuda">La versión estática guarda los envíos en este navegador para la demostración.</p>
-            <button class="boton" type="submit">Enviar mensaje</button>
-            <p id="aviso-contacto" class="estado" role="status" aria-live="polite"></p>
-        </form>
-    </main>
-
-    <footer id="contacto" class="pie">
-        <div class="pie-contenedor">
-            <nav class="pie-columna" aria-label="Redes sociales">
-                <h2>Contáctanos</h2>
-                <ul role="list">
-                    <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><img src="../recursos/ecoruta/imagenes/instagram.jpg" alt="" class="icono-red"> Instagram</a></li>
-                    <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><img src="../recursos/ecoruta/imagenes/facebook.jpg" alt="" class="icono-red"> Facebook</a></li>
-                </ul>
-            </nav>
-            <nav class="pie-columna" aria-label="Enlaces del sitio">
-                <h2>Explora</h2>
-                <ul role="list">
-                    <li><a href="rutas.html">Rutas</a></li>
-                    <li><a href="rutas.html">Senderos</a></li>
-                    <li><a href="experiencias.html#familia">Familia</a></li>
-                    <li><a href="experiencias.html#camping">Camping</a></li>
-                    <li><a href="emprendimientos.html">Emprendimientos</a></li>
-                </ul>
-            </nav>
-        </div>
-        <p class="copyright">EcoRuta Temuco</p>
-
-        <div class="creditos-fotos">
-            <p>Foto de fondo: <a href="https://commons.wikimedia.org/wiki/File:Volc%C3%A1n_Llaima_y_Laguna_Conguill%C3%ADo,_desde_Sierra_Nevada.jpg">Volcán Llaima y Laguna Conguillío, desde Sierra Nevada</a>, de <a href="https://commons.wikimedia.org/wiki/User:Mpazmarzolo">Mpazmarzolo</a>. <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>.</p>
-            <p>Foto del encabezado: <a href="https://commons.wikimedia.org/wiki/File:Temuco_Skyline.jpg">Vista urbana de Temuco</a>, de Paul Lowry. <a href="https://creativecommons.org/licenses/by/2.0/deed.es">CC BY 2.0</a>. Versión web redimensionada y encuadrada para el encabezado.</p>
-        </div>
-    </footer>
-    <script src="../script/site.js" defer></script>
+  <a class="salto-contenido" href="#contenido-principal">Saltar al contenido</a>
+  <header>
+    <nav id="cont-nav" aria-label="Navegación principal">
+      <a id="logo-link" href="../index.html"><img alt="EcoRuta, inicio" width="1729" height="576" src="../recursos/ecoruta/imagenes/logo-ecoruta.png"></a>
+      <details class="menu-estatico">
+        <summary id="menu-boton" aria-label="Menú principal"><span aria-hidden="true">☰</span></summary>
+        <ul id="nav-lista-movil" role="list">
+          <li class="boton-nav"><a href="../index.html">Inicio</a></li>
+          <li class="boton-nav"><a href="./rutas.html">Rutas</a></li>
+          <li class="boton-nav"><a href="./destinos.html">Destinos</a></li>
+          <li class="boton-nav"><a href="./experiencias.html">Experiencias</a></li>
+          <li class="boton-nav"><a href="./emprendimientos.html">Emprendimientos</a></li>
+          <li class="boton-nav"><a href="./packs.html">Packs</a></li>
+          <li class="boton-nav"><a href="./nosotros.html">Nosotros</a></li>
+          <li class="boton-nav"><a class="activo" href="./contacto.html" aria-current="page">Contacto</a></li>
+        </ul>
+      </details>
+      <ul id="nav-lista" role="list">
+        <li class="boton-nav"><a href="../index.html">Inicio</a></li>
+        <li class="boton-nav"><a href="./rutas.html">Rutas</a></li>
+        <li class="boton-nav"><a href="./destinos.html">Destinos</a></li>
+        <li class="boton-nav"><a href="./experiencias.html">Experiencias</a></li>
+        <li class="boton-nav"><a href="./emprendimientos.html">Emprendimientos</a></li>
+        <li class="boton-nav"><a href="./packs.html">Packs</a></li>
+        <li class="boton-nav"><a href="./nosotros.html">Nosotros</a></li>
+        <li class="boton-nav"><a class="activo" href="./contacto.html" aria-current="page">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="contenido-principal" tabindex="-1">
+    <div class="contenido">
+      <section class="encabezado-pagina portada-interna" aria-labelledby="titulo-contacto"><span class="presentacion-lugar">EcoRuta Temuco</span><h1 id="titulo-contacto">Contacto</h1><p>Envíanos una consulta o presenta tu emprendimiento.</p></section>
+      <section class="formulario" aria-labelledby="titulo-form-contacto"><h2 id="titulo-form-contacto">Contáctanos</h2><p>El formulario para enviar consultas o presentar un emprendimiento está disponible en la aplicación.</p></section>
+    </div>
+  </main>
+  <footer id="contacto" class="pie">
+    <div class="pie-contenedor">
+      <nav class="pie-columna" aria-label="Redes sociales">
+        <h2>Contáctanos</h2>
+        <ul role="list">
+          <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><img alt="" class="icono-red" src="../recursos/ecoruta/imagenes/instagram.jpg"> Instagram</a></li>
+          <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><img alt="" class="icono-red" src="../recursos/ecoruta/imagenes/facebook.jpg"> Facebook</a></li>
+        </ul>
+      </nav>
+      <nav class="pie-columna" aria-label="Enlaces del sitio">
+        <h2>Explora</h2>
+        <ul role="list">
+          <li><a href="./rutas.html">Rutas</a></li>
+          <li><a href="./rutas.html">Senderos</a></li>
+          <li><a href="./experiencias.html#familia">Familia</a></li>
+          <li><a href="./experiencias.html#camping">Camping</a></li>
+          <li><a href="./emprendimientos.html">Emprendimientos</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="copyright">EcoRuta Temuco</p>
+    <div class="creditos-fotos"><p>Foto de fondo: <a href="https://commons.wikimedia.org/wiki/File:Volc%C3%A1n_Llaima_y_Laguna_Conguill%C3%ADo,_desde_Sierra_Nevada.jpg">Volcán Llaima y Laguna Conguillío, desde Sierra Nevada</a>, de <a href="https://commons.wikimedia.org/wiki/User:Mpazmarzolo">Mpazmarzolo</a>. <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>.</p><p>Foto del encabezado: <a href="https://commons.wikimedia.org/wiki/File:Temuco_Skyline.jpg">Vista urbana de Temuco</a>, de Paul Lowry. <a href="https://creativecommons.org/licenses/by/2.0/deed.es">CC BY 2.0</a>. Versión web redimensionada y encuadrada para el encabezado.</p></div>
+  </footer>
 </body>
 </html>

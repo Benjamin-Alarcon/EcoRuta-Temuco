@@ -1,77 +1,107 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es-CL">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Emprendimientos Locales | EcoRuta Temuco</title>
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../recursos/ecoruta/base.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emprendimientos | EcoRuta Temuco</title>
+  <link rel="icon" type="image/svg+xml" href="../img/logoecoruta.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../recursos/ecoruta/base.css">
 </head>
 <body class="pagina-interna tema-ecoruta" data-vista="emprendimientos">
-    <a class="salto-contenido" href="#contenido-principal">Saltar al contenido</a>
-    <header>
-        <nav id="cont-nav" aria-label="Navegación principal">
-            <a href="../index.html" id="logo-link"><img src="../recursos/ecoruta/imagenes/logo-ecoruta.png" alt="EcoRuta, inicio" width="1729" height="576"></a>
-        <button type="button" id="menu-boton" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-lista"><span aria-hidden="true">☰</span></button>
-
-            <ul id="nav-lista" role="list">
-                <li class="boton-nav"><a href="../index.html#inicio">Inicio</a></li>
-                <li class="boton-nav"><a href="rutas.html">Rutas</a></li>
-                <li class="boton-nav"><a href="destinos.html">Destinos</a></li>
-                <li class="boton-nav"><a href="experiencias.html">Experiencias</a></li>
-                <li class="boton-nav"><a href="emprendimientos.html" aria-current="page">Emprendimientos</a></li>
-                <li class="boton-nav"><a href="packs.html">Packs</a></li>
-                <li class="boton-nav"><a href="nosotros.html">Nosotros</a></li>
-                <li class="boton-nav"><a href="contacto.html">Contacto</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <main id="contenido-principal" class="contenido" tabindex="-1">
-        <section class="encabezado-pagina portada-interna" aria-labelledby="titulo-emprendimientos">
-            <span class="presentacion-lugar">La Araucanía, Chile</span>
-            <h1 id="titulo-emprendimientos">Emprendimientos locales</h1>
-            <p>Artesanía, textiles y oficios de la región. Apoya a talleres y cooperativas que mantienen viva la cultura de La Araucanía.</p>
-        </section>
-        <section class="filtros" aria-label="Resumen de emprendimientos"><span id="contador-emprendimientos" aria-live="polite">Cargando emprendimientos…</span></section>
-        <section id="lista-emprendimientos" class="rejilla" aria-label="Listado de emprendimientos"></section>
-        <section class="mensaje">
-            <h2>¿Tienes un emprendimiento local?</h2>
-            <p>Si tienes un taller, cooperativa o pyme en La Araucanía y quieres sumarte a EcoRuta Temuco, revisa el estado de nuestro canal de contacto.</p>
-            <a href="contacto.html" class="boton">Presentar mi emprendimiento</a>
-        </section>
-    </main>
-
-    <footer id="contacto" class="pie">
-        <div class="pie-contenedor">
-            <nav class="pie-columna" aria-label="Redes sociales">
-                <h2>Contáctanos</h2>
-                <ul role="list">
-                    <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><img src="../recursos/ecoruta/imagenes/instagram.jpg" alt="" class="icono-red"> Instagram</a></li>
-                    <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><img src="../recursos/ecoruta/imagenes/facebook.jpg" alt="" class="icono-red"> Facebook</a></li>
-                </ul>
-            </nav>
-            <nav class="pie-columna" aria-label="Enlaces del sitio">
-                <h2>Explora</h2>
-                <ul role="list">
-                    <li><a href="rutas.html">Rutas</a></li>
-                    <li><a href="rutas.html">Senderos</a></li>
-                    <li><a href="experiencias.html#familia">Familia</a></li>
-                    <li><a href="experiencias.html#camping">Camping</a></li>
-                    <li><a href="emprendimientos.html">Emprendimientos</a></li>
-                </ul>
-            </nav>
-        </div>
-        <p class="copyright">EcoRuta Temuco</p>
-
-        <div class="creditos-fotos">
-            <p>Foto de fondo: <a href="https://commons.wikimedia.org/wiki/File:Volc%C3%A1n_Llaima_y_Laguna_Conguill%C3%ADo,_desde_Sierra_Nevada.jpg">Volcán Llaima y Laguna Conguillío, desde Sierra Nevada</a>, de <a href="https://commons.wikimedia.org/wiki/User:Mpazmarzolo">Mpazmarzolo</a>. <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>.</p>
-            <p>Foto referencial de Emprendimientos: <a href="https://commons.wikimedia.org/wiki/File:Tejido_Telar_Mapuche.jpg">Tejido Telar Mapuche</a>, de Catriel Puel. <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. Recorte visual para la tarjeta.</p>
-            <p>Foto del encabezado: <a href="https://commons.wikimedia.org/wiki/File:Telar_Mapuche.jpg">Telar mapuche en la Feria Artesanal de Villarrica</a>, de Marco Antonio Correa Flores. <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es">CC BY-SA 3.0</a>. Versión web redimensionada y encuadrada para el encabezado.</p>
-        </div>
-    </footer>
-    <script src="../script/datos-estaticos.js" defer></script>
-    <script src="../script/emprendimientos.js" defer></script>
-    <script src="../script/site.js" defer></script>
+  <a class="salto-contenido" href="#contenido-principal">Saltar al contenido</a>
+  <header>
+    <nav id="cont-nav" aria-label="Navegación principal">
+      <a id="logo-link" href="../index.html"><img alt="EcoRuta, inicio" width="1729" height="576" src="../recursos/ecoruta/imagenes/logo-ecoruta.png"></a>
+      <details class="menu-estatico">
+        <summary id="menu-boton" aria-label="Menú principal"><span aria-hidden="true">☰</span></summary>
+        <ul id="nav-lista-movil" role="list">
+          <li class="boton-nav"><a href="../index.html">Inicio</a></li>
+          <li class="boton-nav"><a href="./rutas.html">Rutas</a></li>
+          <li class="boton-nav"><a href="./destinos.html">Destinos</a></li>
+          <li class="boton-nav"><a href="./experiencias.html">Experiencias</a></li>
+          <li class="boton-nav"><a class="activo" href="./emprendimientos.html" aria-current="page">Emprendimientos</a></li>
+          <li class="boton-nav"><a href="./packs.html">Packs</a></li>
+          <li class="boton-nav"><a href="./nosotros.html">Nosotros</a></li>
+          <li class="boton-nav"><a href="./contacto.html">Contacto</a></li>
+        </ul>
+      </details>
+      <ul id="nav-lista" role="list">
+        <li class="boton-nav"><a href="../index.html">Inicio</a></li>
+        <li class="boton-nav"><a href="./rutas.html">Rutas</a></li>
+        <li class="boton-nav"><a href="./destinos.html">Destinos</a></li>
+        <li class="boton-nav"><a href="./experiencias.html">Experiencias</a></li>
+        <li class="boton-nav"><a class="activo" href="./emprendimientos.html" aria-current="page">Emprendimientos</a></li>
+        <li class="boton-nav"><a href="./packs.html">Packs</a></li>
+        <li class="boton-nav"><a href="./nosotros.html">Nosotros</a></li>
+        <li class="boton-nav"><a href="./contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="contenido-principal" tabindex="-1">
+    <div class="contenido">
+      <section class="encabezado-pagina portada-interna" aria-labelledby="titulo-emprendimientos"><span class="presentacion-lugar">La Araucanía, Chile</span><h1 id="titulo-emprendimientos">Emprendimientos locales</h1><p>Artesanía, textiles y oficios de la región. Apoya a talleres y cooperativas que mantienen viva la cultura de La Araucanía.</p></section>
+      <section class="filtros" aria-label="Resumen de emprendimientos"><span aria-live="polite">3 emprendimientos</span></section>
+      <section class="rejilla" aria-label="Listado de emprendimientos">
+        <article class="tarjeta tarjeta-emprendimiento">
+          <figure class="tarjeta-emprendimiento-foto"><img alt="" loading="lazy" src="../recursos/ecoruta/imagenes/tejido-referencial.webp"><figcaption>Imagen referencial de tejido mapuche.</figcaption></figure>
+          <div class="tarjeta-cuerpo">
+            <h2>Textilería Yovana Morales Huenchuman</h2>
+            <p>Prendas y artículos decorativos en lana de oveja teñida con productos naturales. Cuenta con el Sello Manos Campesinas de INDAP.</p>
+            <dl class="ficha">
+              <div><dt>Correo:</dt> <dd><a href="mailto:ejemplo1@ejemplo.cl">ejemplo1@ejemplo.cl</a></dd></div>
+              <div><dt>Número:</dt> <dd>900000001</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article class="tarjeta tarjeta-emprendimiento">
+          <figure class="tarjeta-emprendimiento-foto"><img alt="" loading="lazy" src="../recursos/ecoruta/imagenes/tainpewman.webp"></figure>
+          <div class="tarjeta-cuerpo">
+            <h2>Cooperativa Taiñ Pewman</h2>
+            <p>Agrupación de artesanas textiles de Toltén que trabaja el telar y los tintes naturales, comercializando sus creaciones de forma colectiva.</p>
+            <dl class="ficha">
+              <div><dt>Correo:</dt> <dd><a href="mailto:ejemplo2@ejemplo.cl">ejemplo2@ejemplo.cl</a></dd></div>
+              <div><dt>Número:</dt> <dd>900000002</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article class="tarjeta tarjeta-emprendimiento">
+          <figure class="tarjeta-emprendimiento-foto"><img alt="" loading="lazy" src="../recursos/ecoruta/imagenes/la-rueca.webp"></figure>
+          <div class="tarjeta-cuerpo">
+            <h2>La Rueka Gestión Creativa</h2>
+            <p>Agrupación que acompaña a mujeres artesanas del textil de Pucón, Villarrica y Loncoche con formación, catálogos y difusión de sus obras.</p>
+            <dl class="ficha">
+              <div><dt>Correo:</dt> <dd><a href="mailto:ejemplo3@ejemplo.cl">ejemplo3@ejemplo.cl</a></dd></div>
+              <div><dt>Número:</dt> <dd>900000003</dd></div>
+            </dl>
+          </div>
+        </article>
+      </section>
+      <section class="mensaje"><h2>¿Tienes un emprendimiento local?</h2><p>Si tienes un taller, cooperativa o pyme en La Araucanía y quieres sumarte a EcoRuta Temuco, revisa el estado de nuestro canal de contacto.</p><a class="boton" href="./contacto.html">presentar mi emprendimiento</a></section>
+    </div>
+  </main>
+  <footer id="contacto" class="pie">
+    <div class="pie-contenedor">
+      <nav class="pie-columna" aria-label="Redes sociales">
+        <h2>Contáctanos</h2>
+        <ul role="list">
+          <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><img alt="" class="icono-red" src="../recursos/ecoruta/imagenes/instagram.jpg"> Instagram</a></li>
+          <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><img alt="" class="icono-red" src="../recursos/ecoruta/imagenes/facebook.jpg"> Facebook</a></li>
+        </ul>
+      </nav>
+      <nav class="pie-columna" aria-label="Enlaces del sitio">
+        <h2>Explora</h2>
+        <ul role="list">
+          <li><a href="./rutas.html">Rutas</a></li>
+          <li><a href="./rutas.html">Senderos</a></li>
+          <li><a href="./experiencias.html#familia">Familia</a></li>
+          <li><a href="./experiencias.html#camping">Camping</a></li>
+          <li><a href="./emprendimientos.html">Emprendimientos</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="copyright">EcoRuta Temuco</p>
+    <div class="creditos-fotos"><p>Foto de fondo: <a href="https://commons.wikimedia.org/wiki/File:Volc%C3%A1n_Llaima_y_Laguna_Conguill%C3%ADo,_desde_Sierra_Nevada.jpg">Volcán Llaima y Laguna Conguillío, desde Sierra Nevada</a>, de <a href="https://commons.wikimedia.org/wiki/User:Mpazmarzolo">Mpazmarzolo</a>. <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>.</p><p>Foto referencial de Emprendimientos: <a href="https://commons.wikimedia.org/wiki/File:Tejido_Telar_Mapuche.jpg">Tejido Telar Mapuche</a>, de Catriel Puel. <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. Recorte visual para la tarjeta.</p><p>Foto del encabezado: <a href="https://commons.wikimedia.org/wiki/File:Telar_Mapuche.jpg">Telar mapuche en la Feria Artesanal de Villarrica</a>, de Marco Antonio Correa Flores. <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es">CC BY-SA 3.0</a>. Versión web redimensionada y encuadrada para el encabezado.</p></div>
+  </footer>
 </body>
 </html>
