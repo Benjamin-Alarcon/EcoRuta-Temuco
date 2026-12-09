@@ -6,11 +6,13 @@ export default function TarjetaUbicacion({
   nombre,
   imagen,
   alt,
+  descripcion,
   tipo,
   etiqueta,
   varianteEtiqueta,
   duracion,
   nivel = 2,
+  mostrarClima = false,
 }) {
   return (
     <article className="tarjeta tarjeta-ubicacion tarjeta-ruta">
@@ -22,6 +24,7 @@ export default function TarjetaUbicacion({
       </div>
       <div className="tarjeta-texto">
         {nivel === 3 ? <h3>{nombre}</h3> : <h2>{nombre}</h2>}
+        {descripcion && <p>{descripcion}</p>}
         <dl className="tarjeta-ubicacion-datos">
           <div><dt>Dificultad</dt><dd>{tipo}</dd></div>
           <div><dt>Distancia</dt><dd>{duracion}</dd></div>
@@ -33,7 +36,7 @@ export default function TarjetaUbicacion({
         >
           Ver detalle
         </Link>
-        <ClimaRuta key={id} rutaId={id} nombre={nombre} resumen nivel={nivel + 1} />
+        {mostrarClima && <ClimaRuta rutaId={id} nombre={nombre} resumen nivel={nivel + 1} />}
       </div>
     </article>
   );

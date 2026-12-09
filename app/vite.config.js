@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import { readFileSync } from 'node:fs'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
@@ -27,6 +28,9 @@ function obtenerRutasPublicadas() {
 export default defineConfig(({ command }) => ({
   base: './',
   plugins: [react()],
+  server: {
+    fs: { allow: [fileURLToPath(new URL('../', import.meta.url))] },
+  },
   define: command === 'build'
     ? { 'import.meta.env.RUTAS_PUBLICADAS': JSON.stringify(obtenerRutasPublicadas()) }
     : {},

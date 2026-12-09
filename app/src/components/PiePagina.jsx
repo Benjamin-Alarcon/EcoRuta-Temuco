@@ -1,8 +1,13 @@
+import { Fragment } from "react";
 import { Link } from "react-router";
-import instagram from "../assets/instagram.jpg";
-import facebook from "../assets/facebook.jpg";
+import instagram from "../../../recursos/ecoruta/imagenes/instagram.jpg";
+import facebook from "../../../recursos/ecoruta/imagenes/facebook.jpg";
 
-export default function PiePagina() {
+import creditos from "../../../recursos/ecoruta/creditos.json";
+
+export default function PiePagina({ vista }) {
+  const creditosDeVista = Object.hasOwn(creditos, vista) ? creditos[vista] : [];
+
   return (
     <footer id="contacto" className="pie">
       <div className="pie-contenedor">
@@ -43,6 +48,19 @@ export default function PiePagina() {
       </div>
 
       <p className="copyright">EcoRuta Temuco</p>
+      <div className="creditos-fotos">
+        {[...creditos.global, ...creditosDeVista].map((credito) => (
+          <p key={credito[1].url}>
+            {credito.map((parte, indice) =>
+              typeof parte === "string" ? (
+                <Fragment key={indice}>{parte}</Fragment>
+              ) : (
+                <a key={parte.url} href={parte.url}>{parte.texto}</a>
+              ),
+            )}
+          </p>
+        ))}
+      </div>
     </footer>
   );
 }

@@ -1,3 +1,4 @@
+import { imagenRuta } from "../recursosVisuales.js";
 import { Link } from "react-router";
 
 const packs = [
@@ -44,7 +45,7 @@ function TarjetaPack({ pack }) {
     <article className="tarjeta tarjeta-pack">
       <div className="tarjeta-img">
         <img
-          src={`${import.meta.env.BASE_URL}img/${pack.imagen}`}
+          src={imagenRuta("img/" + pack.imagen)}
           alt={pack.alt}
           loading="lazy"
         />
@@ -73,7 +74,7 @@ function TarjetaPack({ pack }) {
 export default function Packs() {
   return (
     <section className="contenido" aria-labelledby="titulo-packs">
-      <header className="encabezado-pagina">
+      <header className="encabezado-pagina portada-interna">
         <span className="presentacion-lugar">La Araucanía, Chile</span>
         <h1 id="titulo-packs">Packs para inspirar tu viaje</h1>
         <p>

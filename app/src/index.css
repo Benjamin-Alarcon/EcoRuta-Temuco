@@ -748,10 +748,6 @@ body{
                 url("./assets/conguillio.jpg") center / cover no-repeat;
 }
 
-.pagina-interna:has(> main .portada)::before {
-    content: none;
-}
-
 .pagina-interna > header,
 .pagina-interna > main,
 .pagina-interna > footer {
@@ -975,6 +971,15 @@ body{
     color: #5a6b60;
     font-size: 0.85rem;
     line-height: 1.35;
+}
+
+.clima-resumen .clima-titulo {
+    margin-bottom: 4px;
+}
+
+.clima-resumen a {
+    color: var(--accion);
+    font-weight: 700;
 }
 
 .clima-datos {
@@ -1616,4 +1621,21 @@ body{
     .detalle-plan {
         grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     }
+}
+/* Enlace al buscador dentro de la portada de Destinos. */
+.tema-ecoruta .portada-interna a[href="#destino-osm"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 1rem;
+  padding: 8px 20px;
+  color: #fff;
+  background-color: var(--accion);
+  border: 1px solid #ffffff80;
+  border-radius: 24px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.tema-ecoruta .portada-interna a[href="#destino-osm"]:hover {
+  background-color: var(--bosque);
 }

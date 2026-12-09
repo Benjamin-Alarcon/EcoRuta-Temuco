@@ -30,9 +30,10 @@ const titulosPorRuta = {
 function App() {
   const { pathname } = useLocation();
   const rutaAnterior = useRef(pathname);
+  const ruta = pathname.toLowerCase().replace(/\/+$/, "") || "/";
+  const vista = ruta === "/" ? "inicio" : ruta.slice(1);
 
   useEffect(() => {
-    const ruta = pathname.toLowerCase().replace(/\/+$/, "") || "/";
     const titulo =
       titulosPorRuta[ruta] ??
       (matchPath("/rutas/:id", ruta)
@@ -45,10 +46,10 @@ function App() {
       rutaAnterior.current = pathname;
       document.getElementById("contenido-principal")?.focus();
     }
-  }, [pathname]);
+  }, [pathname, ruta]);
 
   return (
-    <div className="pagina-interna">
+    <div className="pagina-interna tema-ecoruta" data-vista={vista}>
       <a
         className="salto-contenido"
         href="#contenido-principal"
@@ -76,7 +77,7 @@ function App() {
           <Route path="*" element={<NoEncontrada />} />
         </Routes>
       </main>
-      <PiePagina />
+      <PiePagina vista={vista} />
     </div>
   );
 }

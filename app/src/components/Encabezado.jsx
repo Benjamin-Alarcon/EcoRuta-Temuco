@@ -1,7 +1,7 @@
 import { Link, NavLink, useLocation } from "react-router";
 import { useState } from "react";
 
-const logoEcoruta = `${import.meta.env.BASE_URL}img/logoecoruta.svg`;
+import logoEcoruta from "../../../recursos/ecoruta/imagenes/logo-ecoruta.png";
 
 const enlaces = [
   { texto: "Inicio", ruta: "/" },
@@ -38,7 +38,7 @@ export default function Encabezado() {
     <header>
       <nav id="cont-nav" aria-label="Navegación principal">
         <Link to="/" id="logo-link" onClick={(evento) => seleccionarEnlace(evento, "/")}>
-          <img src={logoEcoruta} alt="Logo EcoRuta Temuco" id="logo" />
+          <img src={logoEcoruta} alt="EcoRuta, inicio" width="1729" height="576" />
         </Link>
 
         <button

@@ -107,7 +107,7 @@ export default function Contacto() {
 
   return (
     <div className="contenido">
-      <section className="encabezado-pagina" aria-labelledby="titulo-contacto">
+      <section className="encabezado-pagina portada-interna" aria-labelledby="titulo-contacto">
         <span className="presentacion-lugar">EcoRuta Temuco</span>
         <h1 id="titulo-contacto">Contacto</h1>
         <p>Envíanos una consulta o presenta tu emprendimiento.</p>
