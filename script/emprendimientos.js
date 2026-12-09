@@ -1,3 +1,9 @@
+const fotosEmprendimientos = {
+    "yovana-morales": { archivo: "tejido-referencial.webp", pie: "Imagen referencial de tejido mapuche." },
+    "tain-pewman": { archivo: "tainpewman.webp" },
+    "la-rueka": { archivo: "la-rueca.webp" }
+};
+
 document.addEventListener("DOMContentLoaded", () => {
     const listado = document.getElementById("lista-emprendimientos");
     const contador = document.getElementById("contador-emprendimientos");
@@ -15,6 +21,24 @@ document.addEventListener("DOMContentLoaded", () => {
     elementos.forEach((emprendimiento) => {
         const card = document.createElement("article");
         card.className = "tarjeta tarjeta-emprendimiento";
+        const foto = Object.hasOwn(fotosEmprendimientos, emprendimiento.id)
+            ? fotosEmprendimientos[emprendimiento.id]
+            : null;
+        if (foto) {
+            const figura = document.createElement("figure");
+            figura.className = "tarjeta-emprendimiento-foto";
+            const imagen = document.createElement("img");
+            imagen.src = "../recursos/ecoruta/imagenes/" + foto.archivo;
+            imagen.alt = "";
+            imagen.loading = "lazy";
+            figura.append(imagen);
+            if (foto.pie) {
+                const pie = document.createElement("figcaption");
+                pie.textContent = foto.pie;
+                figura.append(pie);
+            }
+            card.append(figura);
+        }
         const body = document.createElement("div");
         body.className = "tarjeta-cuerpo";
         const title = document.createElement("h2");

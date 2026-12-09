@@ -1,118 +1,97 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es-CL">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Experiencias | EcoRuta Temuco</title>
-    <link rel="stylesheet" href="../css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiencias | EcoRuta Temuco</title>
+  <link rel="icon" type="image/svg+xml" href="../img/logoecoruta.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../recursos/ecoruta/base.css">
 </head>
-<body class="pagina-interna">
-    <a class="salto-contenido" href="#contenido-principal">Saltar al contenido</a>
-    <header>
-        <nav id="cont-nav" aria-label="Navegación principal">
-            <a href="../index.html" id="logo-link"><img src="../img/logoecoruta.svg" alt="Logo EcoRuta Temuco" id="logo"></a>
-        <button type="button" id="menu-boton" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-lista"><span aria-hidden="true">☰</span></button>
-            <ul id="nav-lista" role="list">
-                <li class="boton-nav"><a href="../index.html#inicio">Inicio</a></li>
-                <li class="boton-nav"><a href="rutas.html">Rutas</a></li>
-                <li class="boton-nav"><a href="destinos.html">Destinos</a></li>
-                <li class="boton-nav"><a href="experiencias.html" aria-current="page">Experiencias</a></li>
-                <li class="boton-nav"><a href="emprendimientos.html">Emprendimientos</a></li>
-                <li class="boton-nav"><a href="packs.html">Packs</a></li>
-                <li class="boton-nav"><a href="nosotros.html">Nosotros</a></li>
-                <li class="boton-nav"><a href="contacto.html">Contacto</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <main id="contenido-principal" class="contenido" tabindex="-1">
-        <section class="encabezado-pagina" aria-labelledby="titulo-experiencias">
-            <span class="presentacion-lugar">La Araucanía, Chile</span>
-            <h1 id="titulo-experiencias">Experiencias para descubrir</h1>
-            <p>Explora actividades al aire libre y lugares que forman parte de EcoRuta Temuco. Elige una idea para planificar tu próxima salida.</p>
-        </section>
-
-        <section class="rejilla" aria-label="Actividades turísticas">
-            <article class="tarjeta tarjeta-experiencia" id="camping">
-                <div class="tarjeta-img"><img src="../img/images.jpg" alt="Lago y paisaje natural" loading="lazy"><span class="tarjeta-etiquetas"><span class="etiqueta etiqueta-tipo">Naturaleza</span></span></div>
-                <div class="tarjeta-cuerpo">
-                    <h2>Camping Los Lingues</h2>
-                    <p>Una idea para descansar al aire libre y conocer el entorno lacustre. Revisa el acceso, las normas del lugar y el pronóstico antes de salir.</p>
-                    <p class="detalle-experiencia">Para quienes buscan una escapada tranquila en la naturaleza.</p>
-                </div>
-            </article>
-            <article class="tarjeta tarjeta-experiencia" id="llaima">
-                <div class="tarjeta-img"><img src="../img/llaima-volcano-642125.webp" alt="Volcán Llaima rodeado de bosque" loading="lazy"><span class="tarjeta-etiquetas"><span class="etiqueta etiqueta-tipo">Montaña</span></span></div>
-                <div class="tarjeta-cuerpo">
-                    <h2>Entorno del volcán Llaima</h2>
-                    <p>Descubre paisajes volcánicos y bosques de la zona andina. Las condiciones del terreno y el acceso pueden cambiar.</p>
-                    <p class="detalle-experiencia">Antes de visitar, revisa información oficial y las <a href="rutas.html">rutas disponibles</a>.</p>
-                </div>
-            </article>
-            <article class="tarjeta tarjeta-experiencia" id="canopy">
-                <div class="tarjeta-img"><img src="../img/experiencia-canopy.jpg" alt="Persona practicando canopy con casco y arnés" loading="lazy"><span class="tarjeta-etiquetas"><span class="etiqueta etiqueta-tipo">Aventura</span></span></div>
-                <div class="tarjeta-cuerpo">
-                    <h2>Canopy</h2>
-                    <p>Una forma de observar el bosque desde otra perspectiva. Consulta condiciones, equipamiento y requisitos directamente con operadores habilitados.</p>
-                    <p class="detalle-experiencia">Actividad sujeta a condiciones del lugar y del clima.</p>
-                </div>
-            </article>
-            <article class="tarjeta tarjeta-experiencia" id="rafting">
-                <div class="tarjeta-img"><img src="../img/experiencia-rafting.jpg" alt="Grupo practicando rafting en un río" loading="lazy"><span class="tarjeta-etiquetas"><span class="etiqueta etiqueta-tipo">Agua</span></span></div>
-                <div class="tarjeta-cuerpo">
-                    <h2>Rafting</h2>
-                    <p>Explora la posibilidad de recorrer los ríos de la región acompañado por guías y con equipo apropiado.</p>
-                    <p class="detalle-experiencia">Verifica el nivel del río, las medidas de seguridad y la operación local.</p>
-                </div>
-            </article>
-            <article class="tarjeta tarjeta-experiencia" id="familia">
-                <div class="tarjeta-img"><img src="../img/experiencia-cabalgatas.jpg" alt="Persona a caballo por un sendero de montaña" loading="lazy"><span class="tarjeta-etiquetas"><span class="etiqueta etiqueta-tipo">Familia</span></span></div>
-                <div class="tarjeta-cuerpo">
-                    <h2>Cabalgatas</h2>
-                    <p>Conoce senderos y paisajes rurales a otro ritmo. Busca recorridos adecuados para la experiencia de cada integrante del grupo.</p>
-                    <p class="detalle-experiencia">Confirma acompañamiento, duración y cuidados de los animales con cada operador.</p>
-                </div>
-            </article>
-            <article class="tarjeta tarjeta-experiencia" id="paintball">
-                <div class="tarjeta-img"><img src="../img/experiencia-paintball.jpg" alt="Jugadores de paintball con máscaras de protección en un bosque" loading="lazy"><span class="tarjeta-etiquetas"><span class="etiqueta etiqueta-tipo">Grupos</span></span></div>
-                <div class="tarjeta-cuerpo">
-                    <h2>Paintball</h2>
-                    <p>Una alternativa recreativa para salir en grupo. Revisa las reglas, la protección requerida y la edad mínima con el recinto elegido.</p>
-                    <p class="detalle-experiencia">Actividad mencionada por el proyecto; no hay un proveedor publicado.</p>
-                </div>
-            </article>
-        </section>
-
-        <section class="mensaje" aria-labelledby="experiencias-planifica">
-            <h2 id="experiencias-planifica">Planifica con información actualizada</h2>
-            <p>Estas actividades son ideas para explorar la región. Las fotos ilustran cada actividad, pero no acreditan proveedores ni cupos disponibles. EcoRuta Temuco aún no publica precios ni reservas para ellas. Confirma condiciones con cada recinto u operador antes de viajar.</p>
-            <a href="packs.html" class="boton">Ver ideas de packs</a>
-        </section>
-
-    </main>
-
-    <footer id="contacto" class="pie">
-        <div class="pie-contenedor">
-            <nav class="pie-columna" aria-label="Redes sociales">
-                <h2>Contáctanos</h2>
-                <ul role="list">
-                    <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><img src="../img/instagram.jpg" alt="" class="icono-red"> Instagram</a></li>
-                    <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><img src="../img/facebook.jpg" alt="" class="icono-red"> Facebook</a></li>
-                </ul>
-            </nav>
-            <nav class="pie-columna" aria-label="Enlaces del sitio">
-                <h2>Explora</h2>
-                <ul role="list">
-                    <li><a href="rutas.html">Rutas</a></li>
-                    <li><a href="rutas.html">Senderos</a></li>
-                    <li><a href="experiencias.html#familia">Familia</a></li>
-                    <li><a href="experiencias.html#camping">Camping</a></li>
-                    <li><a href="emprendimientos.html">Emprendimientos</a></li>
-                </ul>
-            </nav>
-        </div>
-        <p class="copyright">EcoRuta Temuco</p>
-    </footer>
-    <script src="../script/site.js" defer></script>
+<body class="pagina-interna tema-ecoruta" data-vista="experiencias">
+  <a class="salto-contenido" href="#contenido-principal">Saltar al contenido</a>
+  <header>
+    <nav id="cont-nav" aria-label="Navegación principal">
+      <a id="logo-link" href="../index.html"><img alt="EcoRuta, inicio" width="1729" height="576" src="../recursos/ecoruta/imagenes/logo-ecoruta.png"></a>
+      <details class="menu-estatico">
+        <summary id="menu-boton" aria-label="Menú principal"><span aria-hidden="true">☰</span></summary>
+        <ul id="nav-lista-movil" role="list">
+          <li class="boton-nav"><a href="../index.html">Inicio</a></li>
+          <li class="boton-nav"><a href="./rutas.html">Rutas</a></li>
+          <li class="boton-nav"><a href="./destinos.html">Destinos</a></li>
+          <li class="boton-nav"><a class="activo" href="./experiencias.html" aria-current="page">Experiencias</a></li>
+          <li class="boton-nav"><a href="./emprendimientos.html">Emprendimientos</a></li>
+          <li class="boton-nav"><a href="./packs.html">Packs</a></li>
+          <li class="boton-nav"><a href="./nosotros.html">Nosotros</a></li>
+          <li class="boton-nav"><a href="./contacto.html">Contacto</a></li>
+        </ul>
+      </details>
+      <ul id="nav-lista" role="list">
+        <li class="boton-nav"><a href="../index.html">Inicio</a></li>
+        <li class="boton-nav"><a href="./rutas.html">Rutas</a></li>
+        <li class="boton-nav"><a href="./destinos.html">Destinos</a></li>
+        <li class="boton-nav"><a class="activo" href="./experiencias.html" aria-current="page">Experiencias</a></li>
+        <li class="boton-nav"><a href="./emprendimientos.html">Emprendimientos</a></li>
+        <li class="boton-nav"><a href="./packs.html">Packs</a></li>
+        <li class="boton-nav"><a href="./nosotros.html">Nosotros</a></li>
+        <li class="boton-nav"><a href="./contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="contenido-principal" tabindex="-1">
+    <div class="contenido">
+      <section class="encabezado-pagina portada-interna" aria-labelledby="titulo-experiencias"><span class="presentacion-lugar">La Araucanía, Chile</span><h1 id="titulo-experiencias">Experiencias para descubrir</h1><p>Explora actividades al aire libre y lugares que forman parte de EcoRuta Temuco. Elige una idea para planificar tu próxima salida.</p></section>
+      <section class="rejilla" aria-label="Actividades turísticas">
+        <article id="camping" class="tarjeta tarjeta-experiencia">
+          <div class="tarjeta-img"><img alt="Lago y paisaje natural" loading="lazy" src="../recursos/ecoruta/imagenes/images.webp"><span class="tarjeta-etiquetas"><span class="etiqueta etiqueta-tipo">Naturaleza</span></span></div>
+          <div class="tarjeta-cuerpo"><h2>Camping Los Lingues</h2><p>Una idea para descansar al aire libre y conocer el entorno lacustre. Revisa el acceso, las normas del lugar y el pronóstico antes de salir.</p><p class="detalle-experiencia">Para quienes buscan una escapada tranquila en la naturaleza.</p></div>
+        </article>
+        <article id="llaima" class="tarjeta tarjeta-experiencia">
+          <div class="tarjeta-img"><img alt="Volcán Llaima rodeado de bosque" loading="lazy" src="../recursos/ecoruta/imagenes/llaima-volcano-642125.webp"><span class="tarjeta-etiquetas"><span class="etiqueta etiqueta-tipo">Montaña</span></span></div>
+          <div class="tarjeta-cuerpo"><h2>Entorno del volcán Llaima</h2><p>Descubre paisajes volcánicos y bosques de la zona andina. Las condiciones del terreno y el acceso pueden cambiar.</p><p class="detalle-experiencia">Antes de visitar, revisa información oficial y las <a href="./rutas.html">rutas disponibles</a>.</p></div>
+        </article>
+        <article id="canopy" class="tarjeta tarjeta-experiencia">
+          <div class="tarjeta-img"><img alt="Persona practicando canopy con casco y arnés" loading="lazy" src="../recursos/ecoruta/imagenes/experiencia-canopy.webp"><span class="tarjeta-etiquetas"><span class="etiqueta etiqueta-tipo">Aventura</span></span></div>
+          <div class="tarjeta-cuerpo"><h2>Canopy</h2><p>Una forma de observar el bosque desde otra perspectiva. Consulta condiciones, equipamiento y requisitos directamente con operadores habilitados.</p><p class="detalle-experiencia">Actividad sujeta a condiciones del lugar y del clima.</p></div>
+        </article>
+        <article id="rafting" class="tarjeta tarjeta-experiencia">
+          <div class="tarjeta-img"><img alt="Grupo practicando rafting en un río" loading="lazy" src="../recursos/ecoruta/imagenes/experiencia-rafting.webp"><span class="tarjeta-etiquetas"><span class="etiqueta etiqueta-tipo">Agua</span></span></div>
+          <div class="tarjeta-cuerpo"><h2>Rafting</h2><p>Explora la posibilidad de recorrer los ríos de la región acompañado por guías y con equipo apropiado.</p><p class="detalle-experiencia">Verifica el nivel del río, las medidas de seguridad y la operación local.</p></div>
+        </article>
+        <article id="familia" class="tarjeta tarjeta-experiencia">
+          <div class="tarjeta-img"><img alt="Persona a caballo por un sendero de montaña" loading="lazy" src="../recursos/ecoruta/imagenes/experiencia-cabalgatas.webp"><span class="tarjeta-etiquetas"><span class="etiqueta etiqueta-tipo">Familia</span></span></div>
+          <div class="tarjeta-cuerpo"><h2>Cabalgatas</h2><p>Conoce senderos y paisajes rurales a otro ritmo. Busca recorridos adecuados para la experiencia de cada integrante del grupo.</p><p class="detalle-experiencia">Confirma acompañamiento, duración y cuidados de los animales con cada operador.</p></div>
+        </article>
+        <article id="paintball" class="tarjeta tarjeta-experiencia">
+          <div class="tarjeta-img"><img alt="Jugadores de paintball con máscaras de protección en un bosque" loading="lazy" src="../recursos/ecoruta/imagenes/experiencia-paintball.webp"><span class="tarjeta-etiquetas"><span class="etiqueta etiqueta-tipo">Grupos</span></span></div>
+          <div class="tarjeta-cuerpo"><h2>Paintball</h2><p>Una alternativa recreativa para salir en grupo. Revisa las reglas, la protección requerida y la edad mínima con el recinto elegido.</p><p class="detalle-experiencia">Actividad mencionada por el proyecto; no hay un proveedor publicado.</p></div>
+        </article>
+      </section>
+      <section class="mensaje" aria-labelledby="experiencias-planifica"><h2 id="experiencias-planifica">Planifica con información actualizada</h2><p>Estas actividades son ideas para explorar la región. Las fotos ilustran cada actividad, pero no acreditan proveedores ni cupos disponibles. EcoRuta Temuco aún no publica precios ni reservas para ellas. Confirma condiciones con cada recinto u operador antes de viajar.</p><a class="boton" href="./packs.html">Ver ideas de packs</a></section>
+    </div>
+  </main>
+  <footer id="contacto" class="pie">
+    <div class="pie-contenedor">
+      <nav class="pie-columna" aria-label="Redes sociales">
+        <h2>Contáctanos</h2>
+        <ul role="list">
+          <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><img alt="" class="icono-red" src="../recursos/ecoruta/imagenes/instagram.jpg"> Instagram</a></li>
+          <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><img alt="" class="icono-red" src="../recursos/ecoruta/imagenes/facebook.jpg"> Facebook</a></li>
+        </ul>
+      </nav>
+      <nav class="pie-columna" aria-label="Enlaces del sitio">
+        <h2>Explora</h2>
+        <ul role="list">
+          <li><a href="./rutas.html">Rutas</a></li>
+          <li><a href="./rutas.html">Senderos</a></li>
+          <li><a href="./experiencias.html#familia">Familia</a></li>
+          <li><a href="./experiencias.html#camping">Camping</a></li>
+          <li><a href="./emprendimientos.html">Emprendimientos</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="copyright">EcoRuta Temuco</p>
+    <div class="creditos-fotos"><p>Foto de fondo: <a href="https://commons.wikimedia.org/wiki/File:Volc%C3%A1n_Llaima_y_Laguna_Conguill%C3%ADo,_desde_Sierra_Nevada.jpg">Volcán Llaima y Laguna Conguillío, desde Sierra Nevada</a>, de <a href="https://commons.wikimedia.org/wiki/User:Mpazmarzolo">Mpazmarzolo</a>. <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>.</p><p>Foto del encabezado: <a href="https://commons.wikimedia.org/wiki/File:Rafting_en_R%C3%ADo_Trancura_01.JPG">Rafting en el río Trancura</a>, de Marco Antonio Correa Flores. <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es">CC BY-SA 3.0</a>. Versión web redimensionada y encuadrada para el encabezado.</p></div>
+  </footer>
 </body>
 </html>

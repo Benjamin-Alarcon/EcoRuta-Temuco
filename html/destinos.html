@@ -1,78 +1,138 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es-CL">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Destinos y Tarifas | EcoRuta Temuco</title>
-    <link rel="stylesheet" href="../css/style.css">
-    <script src="../script/destinos.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Destinos | EcoRuta Temuco</title>
+  <link rel="icon" type="image/svg+xml" href="../img/logoecoruta.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../recursos/ecoruta/base.css">
 </head>
-<body class="pagina-interna">
-    <a class="salto-contenido" href="#contenido-principal">Saltar al contenido</a>
-    <header>
-        <nav id="cont-nav" aria-label="Navegación principal">
-            <a href="../index.html" id="logo-link">
-                <img src="../img/logoecoruta.svg" alt="Logo EcoRuta Temuco" id="logo">
-            </a>
-        <button type="button" id="menu-boton" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-lista"><span aria-hidden="true">☰</span></button>
-
-            <ul id="nav-lista" role="list">
-                <li class="boton-nav"><a href="../index.html#inicio">Inicio</a></li>
-                <li class="boton-nav"><a href="rutas.html">Rutas</a></li>
-                <li class="boton-nav"><a href="destinos.html" aria-current="page">Destinos</a></li>
-                <li class="boton-nav"><a href="experiencias.html">Experiencias</a></li>
-                <li class="boton-nav"><a href="emprendimientos.html">Emprendimientos</a></li>
-                <li class="boton-nav"><a href="packs.html">Packs</a></li>
-                <li class="boton-nav"><a href="nosotros.html">Nosotros</a></li>
-                <li class="boton-nav"><a href="contacto.html">Contacto</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <main id="contenido-principal" class="contenido" tabindex="-1">
-        <h1>Destinos</h1>
-        <p>Explora los lugares de La Araucanía y consulta su ubicación en el mapa de OpenStreetMap.</p>
-        <section aria-labelledby="titulo-osm">
-            <h2 id="titulo-osm">Lugares en OpenStreetMap</h2>
-            <div class="busqueda-destino">
-                <label for="destino-osm">Elige un destino público de EcoRuta</label>
-                <select id="destino-osm">
-                    <option>Cerro Ñielol</option>
-                    <option>Parque Nacional Huerquehue</option>
-                    <option>Parque Nacional Conguillío</option>
-                    <option>Volcán Villarrica</option>
-                    <option>Nevados de Sollipulli</option>
-                </select>
-                <button class="boton" id="buscar-destino" type="button">Buscar ubicación</button>
-            </div>
-            <p id="estado-destinos" class="estado" role="status" aria-live="polite"></p>
-            <div id="resultados-destinos" class="puntos-osm" aria-live="polite"></div>
-            <p id="atribucion-osm" class="puntos-osm-atribucion" hidden>Datos © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>, disponibles bajo licencia ODbL.</p>
-        </section>
-    </main>
-
-    <footer id="contacto" class="pie">
-        <div class="pie-contenedor">
-            <nav class="pie-columna" aria-label="Redes sociales">
-                <h2>Contáctanos</h2>
-                <ul role="list">
-                    <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><img src="../img/instagram.jpg" alt="" class="icono-red"> Instagram</a></li>
-                    <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><img src="../img/facebook.jpg" alt="" class="icono-red"> Facebook</a></li>
-                </ul>
-            </nav>
-            <nav class="pie-columna" aria-label="Enlaces del sitio">
-                <h2>Explora</h2>
-                <ul role="list">
-                    <li><a href="rutas.html">Rutas</a></li>
-                    <li><a href="rutas.html">Senderos</a></li>
-                    <li><a href="experiencias.html#familia">Familia</a></li>
-                    <li><a href="experiencias.html#camping">Camping</a></li>
-                    <li><a href="emprendimientos.html">Emprendimientos</a></li>
-                </ul>
-            </nav>
-        </div>
-        <p class="copyright">EcoRuta Temuco</p>
-    </footer>
-    <script src="../script/site.js" defer></script>
+<body class="pagina-interna tema-ecoruta" data-vista="destinos">
+  <a class="salto-contenido" href="#contenido-principal">Saltar al contenido</a>
+  <header>
+    <nav id="cont-nav" aria-label="Navegación principal">
+      <a id="logo-link" href="../index.html"><img alt="EcoRuta, inicio" width="1729" height="576" src="../recursos/ecoruta/imagenes/logo-ecoruta.png"></a>
+      <details class="menu-estatico">
+        <summary id="menu-boton" aria-label="Menú principal"><span aria-hidden="true">☰</span></summary>
+        <ul id="nav-lista-movil" role="list">
+          <li class="boton-nav"><a href="../index.html">Inicio</a></li>
+          <li class="boton-nav"><a href="./rutas.html">Rutas</a></li>
+          <li class="boton-nav"><a class="activo" href="./destinos.html" aria-current="page">Destinos</a></li>
+          <li class="boton-nav"><a href="./experiencias.html">Experiencias</a></li>
+          <li class="boton-nav"><a href="./emprendimientos.html">Emprendimientos</a></li>
+          <li class="boton-nav"><a href="./packs.html">Packs</a></li>
+          <li class="boton-nav"><a href="./nosotros.html">Nosotros</a></li>
+          <li class="boton-nav"><a href="./contacto.html">Contacto</a></li>
+        </ul>
+      </details>
+      <ul id="nav-lista" role="list">
+        <li class="boton-nav"><a href="../index.html">Inicio</a></li>
+        <li class="boton-nav"><a href="./rutas.html">Rutas</a></li>
+        <li class="boton-nav"><a class="activo" href="./destinos.html" aria-current="page">Destinos</a></li>
+        <li class="boton-nav"><a href="./experiencias.html">Experiencias</a></li>
+        <li class="boton-nav"><a href="./emprendimientos.html">Emprendimientos</a></li>
+        <li class="boton-nav"><a href="./packs.html">Packs</a></li>
+        <li class="boton-nav"><a href="./nosotros.html">Nosotros</a></li>
+        <li class="boton-nav"><a href="./contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="contenido-principal" tabindex="-1">
+    <section class="contenido" aria-labelledby="titulo-destinos">
+      <header class="encabezado-pagina portada-interna"><span class="presentacion-lugar">La Araucanía, Chile</span><h1 id="titulo-destinos">Destinos y tarifas</h1><p>Compara accesos, tarifas de referencia y recomendaciones para tu visita.</p><a href="#destino-osm">Ir al buscador</a></header>
+      <section class="rejilla" aria-label="Listado de destinos">
+        <article class="tarjeta tarjeta-destino">
+          <div class="tarjeta-img">
+            <img alt="Playa urbana de Pucón a orillas del lago Villarrica, con bañistas y el volcán nevado al fondo." loading="lazy" src="../recursos/ecoruta/imagenes/playa-grande.webp">
+            <div class="tarjeta-etiquetas"><span class="etiqueta etiqueta-tipo">Pucón</span><span class="etiqueta etiqueta-destacada">Acceso gratuito</span></div>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <h2>Playa Grande de Pucón</h2>
+            <p>Playa urbana sobre el lago Villarrica, con servicios, gastronomía y actividades náuticas durante la temporada estival.</p>
+            <dl class="ficha">
+              <div><dt>Precio:</dt> <dd>acceso público gratuito; estacionamientos y servicios tienen costo</dd></div>
+              <div><dt>Acceso:</dt> <dd>Costanera de Pucón, junto al lago Villarrica. Se puede llegar por calle Lincoyán.</dd></div>
+              <div><dt>Mejor época:</dt> <dd>diciembre a marzo</dd></div>
+            </dl>
+            <p class="aviso-seguridad"><strong>Seguridad:</strong> báñate solo en zonas habilitadas, respeta las banderas y no ingreses al lago cuando haya viento o marejadas.</p>
+          </div>
+        </article>
+        <article class="tarjeta tarjeta-destino">
+          <div class="tarjeta-img">
+            <img alt="Araucarias en primer plano y un volcán nevado al fondo, junto a un lago." loading="lazy" src="../recursos/ecoruta/imagenes/conguillio-national-park.webp">
+            <div class="tarjeta-etiquetas"><span class="etiqueta etiqueta-tipo">Conguillío</span><span class="etiqueta etiqueta-destacada">Parque Nacional</span></div>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <h2>Parque Nacional Conguillío</h2>
+            <p>Bosques de araucaria, escoriales volcánicos y vistas al volcán Llaima. Cuenta con senderos y zonas de camping.</p>
+            <dl class="ficha">
+              <div><dt>Precio:</dt> <dd>Desde $6.700 CLP por adulto (referencial; el valor y los cupos pueden cambiar según la fecha). Confirma y compra en <a href="https://www.pasesparques.cl/parks/conguillio" target="_blank" rel="noreferrer">Pases Parques</a>.</dd></div>
+              <div><dt>Acceso:</dt> <dd>Captrén: todo tipo de vehículo hasta Laguna Captrén; desde ahí se requiere 4x4 para continuar hacia el lago Conguillío. Truful-Truful: vehículos 4x2 hasta el lago Conguillío. Revisa las condiciones antes de viajar en <a href="https://www.pasesparques.cl/parks/conguillio" target="_blank" rel="noreferrer">Pases Parques</a>.</dd></div>
+              <div><dt>Recomendación:</dt> <dd>vehículo alto y estanque lleno</dd></div>
+            </dl>
+            <p class="aviso-seguridad"><strong>Seguridad:</strong> los caminos son de ripio. Respeta la velocidad, no alimentes a la fauna y revisa el estado de los senderos en CONAF.</p>
+          </div>
+        </article>
+        <article class="tarjeta tarjeta-destino">
+          <div class="tarjeta-img">
+            <img alt="Personas en una piscina termal al aire libre, rodeada de vegetación y construcciones de madera." loading="lazy" src="../recursos/ecoruta/imagenes/termas-del-huife.webp">
+            <div class="tarjeta-etiquetas"><span class="etiqueta etiqueta-tipo">Pucón</span><span class="etiqueta etiqueta-oferta">Reserva previa</span></div>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <h2>Termas de Huife</h2>
+            <p>Piscinas termales naturales rodeadas de bosque, a pocos kilómetros de Pucón. Ofrece servicios de alimentación y descanso.</p>
+            <dl class="ficha">
+              <div><dt>Precio:</dt> <dd>Adulto: $40.000; adulto mayor: $32.000; niño: $25.000 CLP (valores referenciales, consultados en diciembre de 2026). <a href="https://termashuife.cl/termas" target="_blank" rel="noreferrer">Confirma tarifas y horarios en el sitio oficial</a>.</dd></div>
+              <div><dt>Acceso:</dt> <dd>Camino Huife km 33, Pucón. Desde Pucón, sigue hacia Caburgua y toma el desvío a Huife. <a href="https://termashuife.cl/como-llegar" target="_blank" rel="noreferrer">Ver indicaciones oficiales</a>.</dd></div>
+              <div><dt>Mejor época:</dt> <dd>todo el año</dd></div>
+            </dl>
+            <p class="aviso-seguridad"><strong>Seguridad:</strong> respeta los horarios y las indicaciones del recinto. Mantente hidratado y no ingreses a las termas bajo los efectos del alcohol.</p>
+          </div>
+        </article>
+        <article class="tarjeta tarjeta-destino">
+          <div class="tarjeta-img">
+            <img alt="Casa Thiers, edificio claro rodeado de palmeras y jardines, sede del Museo Regional de La Araucanía." loading="lazy" src="../recursos/ecoruta/imagenes/museo-regional-araucania.webp">
+            <div class="tarjeta-etiquetas"><span class="etiqueta etiqueta-tipo">Temuco</span><span class="etiqueta etiqueta-destacada">Entrada liberada</span></div>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <h2>Museo Regional de La Araucanía</h2>
+            <p>Espacio de conservación y difusión del patrimonio cultural y arqueológico de la región, con muestras sobre el pueblo mapuche.</p>
+            <dl class="ficha">
+              <div><dt>Precio:</dt> <dd>entrada liberada; confirma horarios de atención</dd></div>
+              <div><dt>Acceso:</dt> <dd>Av. Alemania 84, Temuco</dd></div>
+              <div><dt>Recomendación:</dt> <dd>visita en horario diurno</dd></div>
+            </dl>
+            <p class="aviso-seguridad"><strong>Seguridad:</strong> recorrido urbano. Usa estacionamientos habilitados y mantén tus pertenencias a la vista en el centro de Temuco.</p>
+          </div>
+        </article>
+      </section>
+      <p class="nota-tarifas">Confirma las tarifas referenciales y los horarios con CONAF, los recintos o los operadores antes de viajar.</p>
+      <section class="panel-mapa" aria-labelledby="titulo-osm" id="destino-osm" tabindex="-1"><h2 id="titulo-osm">Lugares en OpenStreetMap</h2><p>Abre OpenStreetMap para consultar el mapa de La Araucanía.</p><a class="boton" href="https://www.openstreetmap.org/#map=9/-38.75/-72.10">Ver mapa en OpenStreetMap</a></section>
+    </section>
+  </main>
+  <footer id="contacto" class="pie">
+    <div class="pie-contenedor">
+      <nav class="pie-columna" aria-label="Redes sociales">
+        <h2>Contáctanos</h2>
+        <ul role="list">
+          <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><img alt="" class="icono-red" src="../recursos/ecoruta/imagenes/instagram.jpg"> Instagram</a></li>
+          <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><img alt="" class="icono-red" src="../recursos/ecoruta/imagenes/facebook.jpg"> Facebook</a></li>
+        </ul>
+      </nav>
+      <nav class="pie-columna" aria-label="Enlaces del sitio">
+        <h2>Explora</h2>
+        <ul role="list">
+          <li><a href="./rutas.html">Rutas</a></li>
+          <li><a href="./rutas.html">Senderos</a></li>
+          <li><a href="./experiencias.html#familia">Familia</a></li>
+          <li><a href="./experiencias.html#camping">Camping</a></li>
+          <li><a href="./emprendimientos.html">Emprendimientos</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="copyright">EcoRuta Temuco</p>
+    <div class="creditos-fotos"><p>Foto de fondo: <a href="https://commons.wikimedia.org/wiki/File:Volc%C3%A1n_Llaima_y_Laguna_Conguill%C3%ADo,_desde_Sierra_Nevada.jpg">Volcán Llaima y Laguna Conguillío, desde Sierra Nevada</a>, de <a href="https://commons.wikimedia.org/wiki/User:Mpazmarzolo">Mpazmarzolo</a>. <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>.</p><p>Foto del encabezado: <a href="https://commons.wikimedia.org/wiki/File:J25_176_Lago_Tinquilco,_Volc%C3%A1n_Villarrica.jpg">Lago Tinquilco y volcán Villarrica</a>, de Falk Arnhold (Falk2). <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. Versión web redimensionada y encuadrada para el encabezado.</p></div>
+  </footer>
 </body>
 </html>

@@ -19,16 +19,6 @@ body {
     box-shadow: 0 8px 20px rgba(18, 40, 24, 0.35);
 }
 
-#logo {
-    display: block;
-    height: 56px;
-    width: auto;
-    max-width: 100%;
-    background-color: #9fd47c;
-    border-radius: 20px;
-    box-shadow: 0 1px 3px rgba(18, 40, 24, 0.2);
-}
-
 #menu-boton {
     display: none;
     margin-left: auto;
@@ -76,45 +66,44 @@ body{
     padding: 16px;
 }
 
-.portada{
-    padding: 60px 20px;
-    text-align: center;
+.portada {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap:20px;
+    justify-content: flex-end;
+    gap: 16px;
+    min-height: clamp(25rem, 40vw, 29rem);
+    padding: clamp(8.5rem, 19vw, 14rem) 20px 2.5rem;
+    text-align: center;
     color: antiquewhite;
     border-radius: 20px;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.6)), url("../img/araucania.jpg");
-    background-size:cover;
-    background-position:center;
+    background-color: #1f3d2b;
+    background-size: cover;
+    background-position: center top;
     box-shadow: 0 12px 28px rgba(18, 40, 24, 0.45);
 }
 
-
-.portada h1{
-    font-size: 2rem;
+.portada h1 {
+    max-width: 28ch;
+    margin: 0;
+    font-size: clamp(1.8rem, 4.5vw, 3rem);
     line-height: 1.2;
-    margin: 0 0 16px 0;
-    background-color: #196d003d;
+    text-wrap: balance;
 }
 
-.portada h1 span{
-    display: block;
-}
-
-.portada p{
+.portada p {
     max-width: 600px;
-    font-size: 1.1rem;
+    margin: 0;
+    font-size: clamp(1rem, 2vw, 1.1rem);
     line-height: 1.5;
-    background-color: #196d003d;
+}
+
+.portada .boton:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 4px;
 }
 
 .boton{
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
     padding: 12px 22px;
     background-color:green;
     color: #ffffff;
@@ -122,10 +111,6 @@ body{
     text-decoration: none;
     border: none;
     border-radius: 24px;
-    font: inherit;
-    font-weight: 700;
-    text-align: center;
-    cursor: pointer;
     box-shadow: 0 4px 10px rgba(18, 40, 24, 0.3);
     transition: box-shadow 0.2s, transform 0.2s, background-color 0.2s;
 }
@@ -139,33 +124,6 @@ body{
 .boton:active{
     box-shadow: 0 1px 3px rgba(18, 40, 24, 0.2);
     transform: translateY(1px);
-}
-
-.datos{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.caja{
-    flex: 1 1 140px;
-    padding: 16px;
-    background-color: #ffffff;
-    border-radius: 16px;
-    text-align: center;
-    box-shadow: 0 1px 3px rgba(18, 40, 24, 0.2);
-    transition: box-shadow 0.2s, transform 0.2s;
-}
-
-.caja:hover{
-    box-shadow: 0 4px 10px rgba(18, 40, 24, 0.25);
-    transform: translateY(-2px);
-}
-
-.caja strong{
-    display: block;
-    font-size: 1.5rem;
-    color: #1f3d2b;
 }
 
 .tours{
@@ -245,75 +203,8 @@ body{
 .etiqueta-oferta{
     background-color:  #d64545;
 }
-
-.etiqueta-duracion{
-    position: absolute;
-    bottom: 12px;
-    left: 12px;
-    background-color:  rgb(0 0 0 / 55%);
-    border-radius: 14px;
-}
-
-.lateral h2{
-    margin: 0 0 12px 0;
-    font-size: 1rem;
-}
-
-.menu-explorar{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 0 0 20px 0;
-    padding: 0;
-    list-style: none;
-}
-
-.menu-explorar a{
-    display: block;
-    padding: 10px 16px;
-    background-color: #d4922a;
-    color: #ffffff;
-    font-weight: 600;
-    text-decoration: none;
-    border-radius: 14px;
-    box-shadow: 0 1px 3px rgba(18, 40, 24, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-    transition: box-shadow 0.2s, transform 0.2s, background-color 0.2s;
-}
-
-.menu-explorar a:hover{
-    background-color: #e0a23c;
-    box-shadow: 0 4px 10px rgba(18, 40, 24, 0.3);
-    transform: translateY(-2px);
-}
-
-.promo{
-    max-width: 580px;
-    padding: 20px;
-    background-color:#1f3d2b;
-    color: #ffffff;
-    border-radius: 20px;
-    box-shadow: 0 8px 20px rgba(18, 40, 24, 0.35);
-    transition: box-shadow 0.2s, transform 0.2s, background-color 0.2s;
-}
-
-.promo:hover{
-    background-color: #254a34;
-    box-shadow: 0 4px 10px rgba(18,40,24,0.3);
-    transform:translateY(-2px);
-}
-
-.promo h3{
-    margin: 0 0 8px 0;
-}
-
-.promo p{
-    margin: 0 0 16px 0;
-}
 .pie{
     background-color: #1f3d2b;
-    background-image:
-        linear-gradient(90deg, rgba(20, 45, 33, .35) 0%, rgba(20, 45, 33, .84) 21%, rgba(20, 45, 33, .91) 50%, rgba(20, 45, 33, .86) 60%, rgba(20, 45, 33, .38) 80%, rgba(20, 45, 33, .19) 100%),
-        url("../img/paisaje-footer-araucania.png");
     background-position: center, center 56%;
     background-size: cover;
     background-repeat: no-repeat;
@@ -383,77 +274,6 @@ body{
   vertical-align: middle;
   margin-right: 8px;
 }
-/*---------------------------------NOSOTROS-----------------------------------------*/
-
-.pagina-nosotros::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background: linear-gradient(rgba(246, 248, 239, 0.42), rgba(246, 248, 239, 0.42)),
-                url("../img/araucania.jpg") center / cover no-repeat;
-}
-
-.pagina-nosotros > header,
-.pagina-nosotros > main,
-.pagina-nosotros > footer {
-    position: relative;
-    z-index: 1;
-}
-
-.pagina-nosotros > header {
-    z-index: 10;
-}
-
-.portada-nosotros{
-    padding: 60px 20px;
-    display: flex;
-    text-align: center;
-    flex-direction: column;
-    align-items: center;
-    gap:20px;
-    color: black;
-    border-radius: 20px;
-    background-size: cover;
-    background-position: center;
-    box-shadow: 0 12px 28px rgba(18, 40, 24, 0.45);
-}
-
-.nosotros-contenedor {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 60px;
-  max-width: 1100px;
-  margin: 0 auto;  
-}
-
-.nosotros-div{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 40px 20px;
-    }
-
-.pagina-clara {
-    background-color: #f5f5dc;
-}
-
-.presentacion {
-    padding: 28px clamp(24px, 4vw, 44px);
-    border: 1px solid rgba(39, 128, 48, 0.18);
-    border-radius: 20px;
-    background-color: rgba(255, 255, 255, 0.88);
-    box-shadow: 0 6px 20px rgba(18, 40, 24, 0.13);
-}
-
-.presentacion-contenido {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    column-gap: 28px;
-}
 
 .presentacion-lugar {
     display: inline-block;
@@ -468,77 +288,6 @@ body{
     font-weight: 700;
     letter-spacing: 0.04em;
 }
-
-.presentacion h1 {
-    grid-column: 1;
-    margin: 0 0 6px;
-    color: #1f3d2b;
-    font-size: clamp(2rem, 4vw, 3rem);
-    line-height: 1.1;
-}
-
-.presentacion p {
-    grid-column: 1;
-    margin: 0;
-    color: #3d5a47;
-    font-size: 1rem;
-    line-height: 1.5;
-}
-
-.presentacion .boton {
-    grid-column: 2;
-    grid-row: 2 / span 2;
-    display: inline-block;
-    background-color: #278030;
-    color: #ffffff;
-    white-space: nowrap;
-}
-
-.presentacion .boton:hover {
-    background-color: #1f7a24;
-}
-.presentacion-unificada {
-    background-color: rgba(255, 255, 255, .94);
-}
-
-.presentacion-unificada .presentacion-contenido {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    text-align: center;
-}
-
-.presentacion-unificada .presentacion-lugar,
-.presentacion-unificada h1 {
-    margin: 0;
-}
-
-.presentacion-unificada p {
-    max-width: 760px;
-}
-
-.presentacion-resumen {
-    width: min(100%, 760px);
-    margin-top: 8px;
-    padding-top: 18px;
-    border-top: 1px solid rgba(39, 128, 48, .22);
-}
-
-.presentacion-resumen strong {
-    color: #1f3d2b;
-    font-weight: 700;
-}
-
-.presentacion-unificada .boton {
-    margin-top: 10px;
-}
-
-.ventana-paisaje {
-    min-height: 210px;
-}
-
-/*body*/
 .fila {
     display: flex;
     flex-wrap: wrap;
@@ -616,42 +365,6 @@ body{
     color: #1f3d2b;
 }
 
-.mensaje-form {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.mensaje-form label {
-    font-weight: 600;
-    color: #1f3d2b;
-}
-
-.mensaje-form textarea {
-    width: 100%;
-    padding: 12px;
-    font-family: inherit;
-    font-size: 1rem;
-    border: 1px solid #c5dbb3;
-    border-radius: 14px;
-    resize: vertical;
-}
-
-.mensaje-form .boton {
-    align-self: flex-start;
-    border: none;
-    font-family: inherit;
-    font-size: 1rem;
-    cursor: pointer;
-}
-
-.mensaje-aviso {
-    margin: 0;
-    min-height: 1.2em;
-    font-weight: 600;
-    color: #278030;
-}
-
 @media (max-width: 768px){
     #cont-nav{
         flex-wrap: wrap;
@@ -672,52 +385,13 @@ body{
         margin: 0;
     }
 
-    #menu-boton[aria-expanded="true"] + #nav-lista {
-    display: flex;
-    }
-
     .boton-nav a{
         width: 100%;
         text-align: center;
     }
 
-    #reservaboton{
-        width: 100%;
-    }
-
     .contenido{
         padding: 16px;
-    }
-
-    .portada{
-        padding: 40px 16px;
-    }
-
-    .portada h1{
-        font-size: 1.8rem;
-    }
-
-    .portada p{
-        font-size: 1rem;
-    }
-
-    .presentacion {
-        padding: 24px;
-    }
-
-    .presentacion-contenido {
-        display: block;
-    }
-    .ventana-paisaje {
-        min-height: 150px;
-    }
-
-    .presentacion .boton {
-        margin-top: 20px;
-    }
-
-    .caja{
-        flex: 1 1 100%;
     }
 
     .tarjeta{
@@ -734,9 +408,6 @@ body{
         min-width: 100%;
     }
     .pie {
-        background-image:
-            linear-gradient(rgba(20, 45, 33, .88), rgba(20, 45, 33, .88)),
-            url("../img/paisaje-footer-araucania.png");
         background-position: center, right center;
     }
 }
@@ -745,24 +416,13 @@ body{
     .contenido{
         padding: 32px 24px;
     }
-
-    .portada{
-        padding: 80px 40px;
-    }
-
-    .portada h1{
-        font-size: 3rem;
-    }
 }
-/*---------------------------------PÁGINAS INTERNAS-----------------------------------------*/
 .pagina-interna::before {
     content: "";
     position: fixed;
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    background: linear-gradient(rgba(246, 248, 239, 0.55), rgba(246, 248, 239, 0.55)),
-                url("../img/araucania.jpg") center / cover no-repeat;
 }
 
 .pagina-interna > header,
@@ -781,7 +441,6 @@ body{
     text-align: center;
     color: #ffffff;
     border-radius: 20px;
-    background-image: linear-gradient(rgba(20, 45, 33, 0.55), rgba(20, 45, 33, 0.78)), url("../img/araucania.jpg");
     background-size: cover;
     background-position: center;
     box-shadow: 0 12px 28px rgba(18, 40, 24, 0.45);
@@ -819,53 +478,6 @@ body{
     box-shadow: 0 4px 12px rgba(18, 40, 24, 0.12);
 }
 
-.filtros-grupo {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-}
-
-.filtros-etiqueta {
-    color: #1f3d2b;
-    font-weight: 700;
-}
-
-.filtro {
-    min-height: 44px;
-    padding: 8px 16px;
-    color: #1f3d2b;
-    font-family: inherit;
-    font-size: 0.95rem;
-    font-weight: 600;
-    background-color: #e3efd8;
-    border: 1px solid #c5dbb3;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: background-color 0.2s, color 0.2s;
-}
-
-.filtro:hover {
-    background-color: #d4e7c4;
-}
-
-.filtro.activo {
-    color: #ffffff;
-    background-color: #278030;
-    border-color: #278030;
-}
-
-.filtro-select {
-    min-height: 44px;
-    padding: 8px 12px;
-    font-family: inherit;
-    font-size: 0.95rem;
-    color: #1f3d2b;
-    background-color: #ffffff;
-    border: 1px solid #c5dbb3;
-    border-radius: 12px;
-}
-
 .rejilla {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -875,11 +487,6 @@ body{
 .tarjeta-ruta .tarjeta-img img,
 .tarjeta-destino .tarjeta-img img {
     height: 220px;
-    object-fit: cover;
-}
-
-.tarjeta-emprendimiento .tarjeta-img img {
-    height: 200px;
     object-fit: cover;
 }
 
@@ -931,10 +538,6 @@ body{
     line-height: 1.4;
 }
 
-.ficha strong {
-    color: #1f3d2b;
-}
-
 .ficha dt {
     display: inline;
     color: #1f3d2b;
@@ -970,68 +573,6 @@ body{
     color: #8a5a12;
 }
 
-.clima {
-    padding: 14px 16px;
-    background-color: #eef6e8;
-    border: 1px solid #c5dbb3;
-    border-left: 4px solid #278030;
-    border-radius: 12px;
-}
-
-.clima h3 {
-    margin: 0 0 8px;
-    color: #1f3d2b;
-    font-size: 1rem;
-    line-height: 1.25;
-}
-
-.clima-estado {
-    margin: 0 0 10px;
-    color: #5a6b60;
-    font-size: 0.85rem;
-    line-height: 1.35;
-}
-
-.clima-datos {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(86px, 1fr));
-    gap: 10px;
-    margin: 0;
-}
-
-.clima-datos div {
-    padding: 8px 10px;
-    background-color: rgba(255, 255, 255, 0.75);
-    border-radius: 10px;
-}
-
-.clima-datos dt {
-    margin: 0;
-    color: #5a6b60;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-}
-
-.clima-datos dd {
-    margin: 2px 0 0;
-    color: #1f3d2b;
-    font-size: 0.95rem;
-    font-weight: 700;
-}
-
-.clima-aviso {
-    margin: 10px 0 0;
-    padding: 10px 12px;
-    color: #5a4a1f;
-    font-size: 0.9rem;
-    line-height: 1.4;
-    background-color: #fdf4df;
-    border-left: 4px solid #d4922a;
-    border-radius: 8px;
-}
-
 .nota-tarifas {
     margin: 0;
     padding: 14px 18px;
@@ -1041,33 +582,6 @@ body{
     background-color: rgba(255, 255, 255, 0.9);
     border-radius: 14px;
     box-shadow: 0 1px 3px rgba(18, 40, 24, 0.2);
-}
-
-.sin-resultados {
-    margin: 0;
-    padding: 16px;
-    text-align: center;
-    font-weight: 600;
-    color: #1f3d2b;
-    background-color: rgba(255, 255, 255, 0.92);
-    border-radius: 14px;
-}
-
-.tarjeta[hidden] {
-    display: none !important;
-}
-
-.tarjeta-texto,
-.tarjeta-cuerpo,
-.ficha,
-.detalle-descripcion,
-.detalle-datos {
-    min-width: 0;
-    overflow-wrap: anywhere;
-}
-
-html {
-    scroll-padding-top: 96px;
 }
 
 .mensaje > p {
@@ -1086,77 +600,108 @@ html {
         align-items: stretch;
     }
 
-    .filtros-grupo {
-        justify-content: flex-start;
-    }
-
-    .filtro-select {
-        flex: 1;
-    }
-
     .rejilla {
         grid-template-columns: 1fr;
     }
 }
 
-.filtros button[aria-pressed="true"] {
-  font-weight: bold;
-  outline: 2px solid currentColor;
+.listado-rutas h1 {
+    margin: 0;
+    color: #1f3d2b;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
 }
 
-/* ---------- API propia (semana 12, integrador) ---------- */
-.estado {
-  color: #33443a;
+.listado-rutas .tours {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
 }
 
-.estado.error {
-  color: #a3261b;
-  font-weight: 700;
+.filtros-rutas {
+    gap: 12px;
+    padding: 12px 16px;
 }
 
-.tarjeta.detalle {
-  max-width: 640px;
+.rutas-contador {
+    color: #3d5a47;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
 }
 
-.gestion-emprendimientos {
-  max-width: 640px;
-  margin-top: 24px;
+.tarjeta-ubicacion .tarjeta-img img {
+    height: 200px;
+    object-fit: cover;
 }
 
-.gestion-emprendimientos h3 {
-  font-size: 20px;
-  color: #1f5e3b;
-  margin-bottom: 12px;
+.tarjeta-ubicacion .etiqueta {
+    color: #1f3d2b;
+    background-color: #e3efd8;
 }
 
-.gestion-emprendimientos ul {
-  list-style: none;
-  display: grid;
-  gap: 10px;
-  margin-bottom: 20px;
+.tarjeta-ubicacion .etiqueta-oferta {
+    color: #732b24;
+    background-color: #f9e6e2;
 }
 
-.emprendimiento-admin {
-  background-color: white;
-  padding: 12px 14px;
-  border: 1px solid #e3e8e3;
-  border-radius: 10px;
+.tarjeta-ubicacion .tarjeta-texto {
+    padding: 16px;
 }
 
-.emprendimiento-admin span {
-  color: #b7791f;
+.tarjeta-ubicacion .tarjeta-texto > :is(h2, h3) {
+    margin: 0;
+    font-size: 1.125rem;
 }
 
-.borrar {
-  min-height: 44px;
-  margin-top: 6px;
-  padding: 4px 10px;
-  border: 1.5px solid #a3261b;
-  border-radius: 16px;
-  background: #bb1414;
-  color: white;
-  font-weight: 700;
-  cursor: pointer;
+.tarjeta-ubicacion-datos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 12px 0;
+    padding: 10px 0;
+    border-block: 1px solid #dce7d6;
+}
+
+.tarjeta-ubicacion-datos dt {
+    color: #506555;
+    font-size: 0.875rem;
+}
+
+.tarjeta-ubicacion-datos dd {
+    margin: 0;
+    color: #1f3d2b;
+    font-weight: 700;
+}
+
+.tarjeta-ubicacion-datos div:first-child dd {
+    text-transform: capitalize;
+}
+
+.tarjeta-ubicacion-enlace {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: 12px;
+    padding: 0 14px;
+    border: 1px solid #c5dbb3;
+    border-radius: 10px;
+    color: #1b5c22;
+    background-color: #eef6e8;
+    font-weight: 700;
+    text-underline-offset: 3px;
+}
+
+.tarjeta-ubicacion-enlace:hover {
+    background-color: #d4e7c4;
+}
+
+.tarjeta-ubicacion-enlace:focus-visible {
+    outline: 2px solid #1f3d2b;
+    outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+    .filtros-rutas {
+        padding: 12px;
+    }
 }
 
 .formulario {
@@ -1167,155 +712,9 @@ html {
   background: #f2f7f3;
 }
 
-.formulario h4 {
-  font-size: 17px;
-  margin-bottom: 4px;
-}
-
-.formulario label {
-  font-weight: 600;
-  font-size: 14px;
-}
-
-.formulario input,
-.formulario select,
-.formulario textarea {
-  width: 100%;
-  min-width: 0;
-  min-height: 44px;
-  padding: 8px 10px;
-  border: 1px solid #b9c7bc;
-  border-radius: 8px;
-  font: inherit;
-}
-
-.formulario textarea {
-  min-height: 120px;
-  resize: vertical;
-}
-
-.formulario .boton {
-  justify-self: start;
-  margin-top: 8px;
-  background: #176b2c;
-  color: #ffffff;
-  cursor: pointer;
-  border: none;
-}
-
-.formulario .boton:hover:not(:disabled) {
-  background: #125522;
-}
-
-.formulario .boton:focus-visible {
-  outline: 3px solid #f9a826;
-  outline-offset: 3px;
-}
-
-.formulario .boton:disabled {
-  background: #587a60;
-  cursor: not-allowed;
-  transform: none;
-}
-
-.formulario select:focus-visible,
-.formulario textarea:focus-visible {
-  outline: 3px solid #f9a826;
-  outline-offset: 2px;
-}
-
-.formulario .estado {
-  min-height: 1.4em;
-  font-size: 14px;
-}
-
-.puntos-osm {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 16px;
-}
-
-.busqueda-destino {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-}
-
-.busqueda-destino label {
-  font-weight: 600;
-}
-
-.busqueda-destino select {
-  min-width: min(100%, 280px);
-    min-height: 44px;
-  padding: 10px 12px;
-  border: 1px solid #b9c7bc;
-  border-radius: 8px;
-  font: inherit;
-}
-
-.busqueda-destino .boton {
-  border: 0;
-  cursor: pointer;
-}
-
-.busqueda-destino .boton:disabled {
-  cursor: wait;
-  opacity: 0.65;
-}
-
-.tarjeta-osm .tarjeta-texto {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  flex: 1;
-}
-
-.tarjeta-osm h3 {
-  margin: 0;
-  font-size: 1rem;
-  color: #1f3d2b;
-}
-
-.tarjeta-osm p {
-  font-size: 0.9rem;
-  line-height: 1.4;
-}
-
-.puntos-osm-coords {
-  font-weight: 700;
-}
-
-.tarjeta-osm a {
-  margin-top: auto;
-  color: #1b5c22;
-  font-weight: 700;
-}
-
-.puntos-osm-atribucion {
-  margin: 12px 0 0;
-  color: #5a6b60;
-  font-size: 0.8rem;
-}
-
-/* ---------- API externa y publicación (semana 13) ---------- */
-.aviso-publicacion {
-  margin: 1rem auto;
-  width: min(calc(100% - 2rem), 70rem);
-  padding: 0.875rem 1rem;
-  border: 1px solid #d6a447;
-  border-radius: 0.625rem;
-  background: #fff4ce;
-  color: #513600;
-  line-height: 1.5;
-}
-
 #menu-boton {
     background: transparent;
     border: 0;
-    min-width: 44px;
-    min-height: 44px;
     padding: 6px;
 }
 
@@ -1415,19 +814,6 @@ html {
     font-weight: 700;
 }
 
-.detalle-datos dd {
-    margin: 0;
-    color: #5a6b60;
-}
-
-.detalle-aviso {
-    padding: 24px;
-    border-radius: 16px;
-    background-color: #ffffff;
-    color: #1f3d2b;
-    text-align: center;
-}
-
 @media (max-width: 768px) {
     .detalle-imagen-destacada {
         max-height: 260px;
@@ -1438,24 +824,156 @@ html {
     }
 }
 
-.boton-nav a.activo {
-    background-color: rgba(0, 0, 0, 0.22);
+.tarjeta-ruta .tarjeta-texto {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 12px;
 }
 
-.ruta-ver {
-    display: inline-block;
+.tarjeta-ruta-enlace {
     align-self: flex-start;
-    margin-top: 8px;
+    margin-top: 0;
+    background-color: #1b5c22;
+    color: #ffffff;
+    border: 1px solid #1b5c22;
+    text-decoration: none;
 }
 
-.estado-vacio {
-    padding: 14px 18px;
+.tarjeta-ruta-enlace:hover {
+    background-color: #123f18;
+    border-color: #123f18;
+    color: #ffffff;
+}
+
+.tarjeta-ruta-enlace:focus-visible {
+    outline: 3px solid #1b4721;
+    outline-offset: 3px;
+}
+
+.tours.tours-rutas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+}
+
+.detalle-ubicacion {
+    gap: 16px;
+    align-items: center;
+}
+
+.detalle-ubicacion img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
     border-radius: 12px;
-    background: rgba(255, 255, 255, 0.92);
 }
 
-@media (max-width: 768px) {
-    #nav-lista.menu-abierto {
-        display: flex;
+.detalle-ubicacion h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: #1f3d2b;
+}
+
+.detalle-ubicacion p {
+    margin: 8px 0 14px;
+}
+
+.detalle-ubicacion .boton {
+    display: inline-block;
+}
+
+.detalle-resumen {
+    gap: 12px;
+}
+
+.detalle-resumen .detalle-titulo,
+.detalle-resumen .detalle-descripcion {
+    margin: 0;
+}
+
+.detalle-ficha {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+    gap: 12px;
+    margin: 0;
+    padding-top: 14px;
+    border-top: 1px solid #c5dbb3;
+}
+
+.detalle-ficha dd {
+    margin: 4px 0 0;
+    color: #1f3d2b;
+    font-weight: 600;
+}
+
+.detalle-plan {
+    display: grid;
+    gap: 16px;
+    align-items: start;
+    margin-bottom: 24px;
+}
+
+.detalle-plan .detalle-visitas h2 {
+    margin: 0 0 8px;
+    color: #1f3d2b;
+    font-size: 1.25rem;
+}
+
+.detalle-plan .detalle-visitas p {
+    margin: 0;
+}
+
+@media (min-width: 769px) {
+    .detalle-ubicacion {
+        grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
     }
+    .detalle-plan {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+}
+.tema-ecoruta .portada-interna a[href="#destino-osm"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 1rem;
+  padding: 8px 20px;
+  color: #fff;
+  background-color: var(--accion);
+  border: 1px solid #ffffff80;
+  border-radius: 24px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.tema-ecoruta .portada-interna a[href="#destino-osm"]:hover {
+  background-color: var(--bosque);
+}
+
+
+/* El detalle estático conserva la tarjeta de visitas; el clima queda en React. */
+.detalle-plan > .detalle-visitas { grid-column: 1 / -1; }
+
+/* Menú nativo del sitio HTML y enlace independiente a React. */
+.menu-estatico { display: none; }
+.acceso-aplicacion { margin: 0; text-align: center; }
+@media (max-width: 768px) {
+    #cont-nav > #nav-lista { display: none; }
+    .menu-estatico { display: contents; }
+    .menu-estatico summary {
+        list-style: none;
+        border: 2px solid transparent;
+        padding: 1px 6px;
+    }
+    .menu-estatico summary::-webkit-details-marker { display: none; }
+    #nav-lista-movil {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 6px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    #nav-lista-movil a { color: #eef4eb; border-radius: 8px; }
+    #nav-lista-movil a[aria-current] { background-color: #ffffff21; }
 }

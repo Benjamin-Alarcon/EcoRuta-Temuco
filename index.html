@@ -1,62 +1,118 @@
 <!doctype html>
 <html lang="es-CL">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Explora rutas, naturaleza y experiencias de La Araucanía con EcoRuta Temuco.">
-    <title>EcoRuta Temuco</title>
-    <link rel="icon" type="image/svg+xml" href="img/logoecoruta.svg">
-    <link rel="stylesheet" href="css/style.css">
-    <script src="script/clima.js" defer></script>
-    <script src="script/site.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio | EcoRuta Temuco</title>
+  <link rel="icon" type="image/svg+xml" href="./img/logoecoruta.svg">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./recursos/ecoruta/base.css">
 </head>
-<body class="pagina-interna">
-    <a class="salto-contenido" href="#contenido-principal">Saltar al contenido</a>
-    <header>
-        <nav id="cont-nav" aria-label="Navegación principal">
-            <a href="index.html" id="logo-link"><img src="img/logoecoruta.svg" alt="Logo EcoRuta Temuco" id="logo"></a>
-            <button type="button" id="menu-boton" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-lista"><span aria-hidden="true">☰</span></button>
-            <ul id="nav-lista" role="list">
-                <li class="boton-nav"><a href="#inicio">Inicio</a></li>
-                <li class="boton-nav"><a href="html/rutas.html">Rutas</a></li>
-                <li class="boton-nav"><a href="html/destinos.html">Destinos</a></li>
-                <li class="boton-nav"><a href="html/experiencias.html">Experiencias</a></li>
-                <li class="boton-nav"><a href="html/emprendimientos.html">Emprendimientos</a></li>
-                <li class="boton-nav"><a href="html/packs.html">Packs</a></li>
-                <li class="boton-nav"><a href="html/nosotros.html">Nosotros</a></li>
-                <li class="boton-nav"><a href="html/contacto.html">Contacto</a></li>
-                <li class="boton-nav"><a href="./aplicacion/">Abrir aplicación</a></li>
-            </ul>
-        </nav>
-    </header>
-    <main id="contenido-principal" class="contenido" tabindex="-1">
-        <section id="inicio" class="portada" aria-labelledby="titulo-inicio">
-            <h1 id="titulo-inicio"><span>Vive la Araucanía</span><span>de una forma diferente</span></h1>
-            <p>Canopy, rafting, cabalgatas, paintball y más experiencias en Pucón, Villarrica, Temuco y alrededores.</p>
-            <a href="#experiencias" class="boton">Ver todos los tours</a>
+<body class="pagina-interna tema-ecoruta" data-vista="inicio">
+  <a class="salto-contenido" href="#contenido-principal">Saltar al contenido</a>
+  <header>
+    <nav id="cont-nav" aria-label="Navegación principal">
+      <a id="logo-link" href="./index.html"><img alt="EcoRuta, inicio" width="1729" height="576" src="./recursos/ecoruta/imagenes/logo-ecoruta.png"></a>
+      <details class="menu-estatico">
+        <summary id="menu-boton" aria-label="Menú principal"><span aria-hidden="true">☰</span></summary>
+        <ul id="nav-lista-movil" role="list">
+          <li class="boton-nav"><a aria-current="page" class="activo" href="./index.html">Inicio</a></li>
+          <li class="boton-nav"><a href="./html/rutas.html">Rutas</a></li>
+          <li class="boton-nav"><a href="./html/destinos.html">Destinos</a></li>
+          <li class="boton-nav"><a href="./html/experiencias.html">Experiencias</a></li>
+          <li class="boton-nav"><a href="./html/emprendimientos.html">Emprendimientos</a></li>
+          <li class="boton-nav"><a href="./html/packs.html">Packs</a></li>
+          <li class="boton-nav"><a href="./html/nosotros.html">Nosotros</a></li>
+          <li class="boton-nav"><a href="./html/contacto.html">Contacto</a></li>
+        </ul>
+      </details>
+      <ul id="nav-lista" role="list">
+        <li class="boton-nav"><a aria-current="page" class="activo" href="./index.html">Inicio</a></li>
+        <li class="boton-nav"><a href="./html/rutas.html">Rutas</a></li>
+        <li class="boton-nav"><a href="./html/destinos.html">Destinos</a></li>
+        <li class="boton-nav"><a href="./html/experiencias.html">Experiencias</a></li>
+        <li class="boton-nav"><a href="./html/emprendimientos.html">Emprendimientos</a></li>
+        <li class="boton-nav"><a href="./html/packs.html">Packs</a></li>
+        <li class="boton-nav"><a href="./html/nosotros.html">Nosotros</a></li>
+        <li class="boton-nav"><a href="./html/contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="contenido-principal" tabindex="-1">
+    <div class="contenido">
+      <section id="inicio" class="portada" aria-labelledby="titulo-inicio"><h1 id="titulo-inicio"><span>Vive la Araucanía</span> <span>de una forma diferente</span></h1><p>Explora experiencias al aire libre en La Araucanía: canopy, rafting, cabalgatas y más.</p><a class="boton" href="./html/experiencias.html">Explorar experiencias</a></section>
+      <section class="destacados" aria-labelledby="titulo-destacados">
+        <div class="destacados-cabecera"><h2 id="titulo-destacados">Lugares destacados</h2><a href="./html/rutas.html">Ver todas las rutas</a></div>
+        <section id="experiencias" class="tours tours-rutas" aria-labelledby="titulo-destacados">
+          <article class="tarjeta tarjeta-ubicacion tarjeta-ruta">
+            <div class="tarjeta-img">
+              <img alt="Mirador del Cerro Ñielol con vista a Temuco" src="./recursos/ecoruta/imagenes/inicio-cerro-nielol.webp">
+              <div class="tarjeta-etiquetas"><span class="etiqueta etiqueta-destacada">Accesible</span></div>
+            </div>
+            <div class="tarjeta-texto">
+              <h3>Cerro Ñielol</h3>
+              <dl class="tarjeta-ubicacion-datos">
+                <div><dt>Dificultad</dt><dd>baja</dd></div>
+                <div><dt>Distancia</dt><dd>4.5 km</dd></div>
+              </dl>
+              <a class="tarjeta-ubicacion-enlace tarjeta-ruta-enlace" aria-label="Ver detalle de Cerro Ñielol" href="./html/detalle-ruta.html">Ver detalle</a>
+            </div>
+          </article>
+          <article class="tarjeta tarjeta-ubicacion tarjeta-ruta">
+            <div class="tarjeta-img">
+              <img alt="Laguna rodeada de bosque en Huerquehue" src="./recursos/ecoruta/imagenes/inicio-huerquehue.webp">
+              <div class="tarjeta-etiquetas"><span class="etiqueta etiqueta-destacada">Accesible</span></div>
+            </div>
+            <div class="tarjeta-texto">
+              <h3>Parque Nacional Huerquehue</h3>
+              <dl class="tarjeta-ubicacion-datos">
+                <div><dt>Dificultad</dt><dd>media</dd></div>
+                <div><dt>Distancia</dt><dd>12 km</dd></div>
+              </dl>
+              <a class="tarjeta-ubicacion-enlace tarjeta-ruta-enlace" aria-label="Ver detalle de Parque Nacional Huerquehue" href="./html/detalle-huerquehue.html">Ver detalle</a>
+            </div>
+          </article>
+          <article class="tarjeta tarjeta-ubicacion tarjeta-ruta">
+            <div class="tarjeta-img">
+              <img alt="Volcán Llaima y bosque otoñal en Conguillío" src="./recursos/ecoruta/imagenes/inicio-conguillio.webp">
+              <div class="tarjeta-etiquetas"><span class="etiqueta etiqueta-destacada">Accesible</span></div>
+            </div>
+            <div class="tarjeta-texto">
+              <h3>Parque Nacional Conguillío</h3>
+              <dl class="tarjeta-ubicacion-datos">
+                <div><dt>Dificultad</dt><dd>alta</dd></div>
+                <div><dt>Distancia</dt><dd>8 km</dd></div>
+              </dl>
+              <a class="tarjeta-ubicacion-enlace tarjeta-ruta-enlace" aria-label="Ver detalle de Parque Nacional Conguillío" href="./html/detalle-conguillio.html">Ver detalle</a>
+            </div>
+          </article>
         </section>
-        <h2 id="titulo-destacados">Lugares destacados</h2>
-        <section id="experiencias" class="tours" aria-labelledby="titulo-destacados">
-            <article class="tarjeta" data-id="1" data-lat="-38.7236" data-lon="-72.5883">
-                <div class="tarjeta-img"><img src="img/cerro-nielol.jpg" alt="Bosque nativo y mirador del Cerro Ñielol" loading="lazy"><div class="tarjeta-etiquetas"><span class="etiqueta etiqueta-tipo">baja</span><span class="etiqueta etiqueta-destacada">Accesible</span></div><span class="etiqueta etiqueta-duracion">4.5 km</span></div>
-                <div class="tarjeta-texto"><h2>Cerro Ñielol</h2><p>baja · 4.5 km</p><section class="clima" aria-label="Clima en Cerro Ñielol"><h3>Clima en la ruta</h3><p class="clima-estado" role="status">Cargando clima…</p><dl class="clima-datos"><div><dt>Temperatura</dt><dd><strong class="clima-temperatura">--</strong></dd></div><div><dt>Viento</dt><dd><strong class="clima-viento">--</strong></dd></div><div><dt>Cielo</dt><dd><strong class="clima-cielo">--</strong></dd></div></dl><p class="clima-aviso" hidden></p><small>Datos de <a href="https://open-meteo.com/">Open-Meteo</a>.</small></section><a href="html/detalle-ruta.html?id=1">Ver Cerro Ñielol</a></div>
-            </article>
-            <article class="tarjeta" data-id="2" data-lat="-39.1371" data-lon="-71.6591">
-                <div class="tarjeta-img"><img src="img/llaima-volcano-642125.webp" alt="Volcán y bosque de la zona andina" loading="lazy"><div class="tarjeta-etiquetas"><span class="etiqueta etiqueta-tipo">media</span><span class="etiqueta etiqueta-destacada">Accesible</span></div><span class="etiqueta etiqueta-duracion">12 km</span></div>
-                <div class="tarjeta-texto"><h2>Parque Nacional Huerquehue</h2><p>media · 12 km</p><section class="clima" aria-label="Clima en Parque Nacional Huerquehue"><h3>Clima en la ruta</h3><p class="clima-estado" role="status">Cargando clima…</p><dl class="clima-datos"><div><dt>Temperatura</dt><dd><strong class="clima-temperatura">--</strong></dd></div><div><dt>Viento</dt><dd><strong class="clima-viento">--</strong></dd></div><div><dt>Cielo</dt><dd><strong class="clima-cielo">--</strong></dd></div></dl><p class="clima-aviso" hidden></p><small>Datos de <a href="https://open-meteo.com/">Open-Meteo</a>.</small></section><a href="html/detalle-ruta.html?id=2">Ver Parque Nacional Huerquehue</a></div>
-            </article>
-            <article class="tarjeta" data-id="3" data-lat="-38.6551" data-lon="-71.6847">
-                <div class="tarjeta-img"><img src="img/familia-camping.jpg" alt="Bosque y camping en la precordillera" loading="lazy"><div class="tarjeta-etiquetas"><span class="etiqueta etiqueta-tipo">alta</span><span class="etiqueta etiqueta-destacada">Accesible</span></div><span class="etiqueta etiqueta-duracion">8 km</span></div>
-                <div class="tarjeta-texto"><h2>Parque Nacional Conguillío</h2><p>alta · 8 km</p><section class="clima" aria-label="Clima en Parque Nacional Conguillío"><h3>Clima en la ruta</h3><p class="clima-estado" role="status">Cargando clima…</p><dl class="clima-datos"><div><dt>Temperatura</dt><dd><strong class="clima-temperatura">--</strong></dd></div><div><dt>Viento</dt><dd><strong class="clima-viento">--</strong></dd></div><div><dt>Cielo</dt><dd><strong class="clima-cielo">--</strong></dd></div></dl><p class="clima-aviso" hidden></p><small>Datos de <a href="https://open-meteo.com/">Open-Meteo</a>.</small></section><a href="html/detalle-ruta.html?id=3">Ver Parque Nacional Conguillío</a></div>
-            </article>
-        </section>
-        <p><a class="boton" href="html/rutas.html">Ver todas las rutas</a></p>
-    </main>
-    <footer id="contacto" class="pie">
-        <div class="pie-contenedor">
-            <nav class="pie-columna" aria-label="Redes sociales"><h2>Contáctanos</h2><ul role="list"><li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><img src="img/instagram.jpg" alt="" class="icono-red"> Instagram</a></li><li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><img src="img/facebook.jpg" alt="" class="icono-red"> Facebook</a></li></ul></nav>
-            <nav class="pie-columna" aria-label="Enlaces del sitio"><h2>Explora</h2><ul role="list"><li><a href="html/rutas.html">Rutas</a></li><li><a href="html/rutas.html">Senderos</a></li><li><a href="html/experiencias.html#familia">Familia</a></li><li><a href="html/experiencias.html#camping">Camping</a></li><li><a href="html/emprendimientos.html">Emprendimientos</a></li></ul></nav>
-        </div><p class="copyright">EcoRuta Temuco</p>
-    </footer>
+      </section>
+      <p class="acceso-aplicacion"><a class="boton" href="./aplicacion/">Abrir aplicación</a></p>
+    </div>
+  </main>
+  <footer id="contacto" class="pie">
+    <div class="pie-contenedor">
+      <nav class="pie-columna" aria-label="Redes sociales">
+        <h2>Contáctanos</h2>
+        <ul role="list">
+          <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><img alt="" class="icono-red" src="./recursos/ecoruta/imagenes/instagram.jpg"> Instagram</a></li>
+          <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><img alt="" class="icono-red" src="./recursos/ecoruta/imagenes/facebook.jpg"> Facebook</a></li>
+        </ul>
+      </nav>
+      <nav class="pie-columna" aria-label="Enlaces del sitio">
+        <h2>Explora</h2>
+        <ul role="list">
+          <li><a href="./html/rutas.html">Rutas</a></li>
+          <li><a href="./html/rutas.html">Senderos</a></li>
+          <li><a href="./html/experiencias.html#familia">Familia</a></li>
+          <li><a href="./html/experiencias.html#camping">Camping</a></li>
+          <li><a href="./html/emprendimientos.html">Emprendimientos</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="copyright">EcoRuta Temuco</p>
+    <div class="creditos-fotos"><p>Foto de fondo: <a href="https://commons.wikimedia.org/wiki/File:Volc%C3%A1n_Llaima_y_Laguna_Conguill%C3%ADo,_desde_Sierra_Nevada.jpg">Volcán Llaima y Laguna Conguillío, desde Sierra Nevada</a>, de <a href="https://commons.wikimedia.org/wiki/User:Mpazmarzolo">Mpazmarzolo</a>. <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>.</p></div>
+  </footer>
 </body>
 </html>
