@@ -189,7 +189,7 @@ Al crear un mensaje, el frontend envía `nombre`, `correo`, `asunto`, `contenido
 
 #### `solicitudesEmprendimiento`
 
-Las propuestas recibidas desde el formulario de `/Contacto` quedan pendientes en esta colección. No aparecen en el catálogo público hasta que se aprueban desde `/administracion`.
+Las propuestas recibidas desde el formulario de `/contacto` quedan pendientes en esta colección. No aparecen en el catálogo público hasta que se aprueban desde `/administracion`.
 
 | Campo         | Tipo   | Notas                                         |
 | ------------- | ------ | --------------------------------------------- |
@@ -230,7 +230,7 @@ laboratorio pero no pertenecen a este proyecto.
 - `AdministracionEmprendimientos.jsx` integra el formulario y la gestión de
   emprendimientos. Al crear uno, `onCreado` incrementa un estado que recarga el
   listado; la ruta `/administracion` se enlaza desde el pie de página.
-- `/Contacto` permite elegir entre enviar un mensaje (`POST /mensajes`) y proponer
+- `/contacto` permite elegir entre enviar un mensaje (`POST /mensajes`) y proponer
   un emprendimiento (`POST /solicitudesEmprendimiento`). `/administracion` muestra
   los mensajes y permite revisar, aprobar o rechazar propuestas.
 - `app/db.json` conserva los datos originales; las pruebas de escritura se hacen
