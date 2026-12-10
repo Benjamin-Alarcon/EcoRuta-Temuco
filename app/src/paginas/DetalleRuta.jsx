@@ -63,16 +63,19 @@ export default function DetalleRuta() {
     );
   }
 
-  if (noEncontrada || !ruta) {
-    return (
-      <section className="contenido">
-        <h1>Ruta no encontrada</h1>
-        <Link to="/rutas" className="boton">
-          Volver a rutas
-        </Link>
-      </section>
-    );
-  }
+if (noEncontrada || !ruta) {
+  return (
+    <section className="contenido">
+      <h1>Ruta no encontrada</h1>
+      <p className="detalle-aviso" role="status">
+        La ruta solicitada no existe o ya no está disponible.
+      </p>
+      <Link to="/rutas" className="boton">
+        Volver a rutas
+      </Link>
+    </section>
+  );
+}
 
   return (
     <section className="contenido detalle-ruta">
