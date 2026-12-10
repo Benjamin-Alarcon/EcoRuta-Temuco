@@ -249,13 +249,13 @@ El proyecto consulta la API de clima **Open-Meteo**:
 
 - Servicio: geocodificación de Nominatim (OpenStreetMap). No es la API del clima.
 - Vista elegida: `Destinos`, sección "Lugares en OpenStreetMap" del componente `PuntosInteresOSM`.
-- - Uso: en **Inicio**, la aplicación consulta automáticamente las coordenadas de Cerro Ñielol al cargar la vista; en **Destinos** (sección "Lugares en OpenStreetMap" de `PuntosInteresOSM`), la persona elige uno de los destinos públicos de EcoRuta y pulsa «Buscar ubicación» (cambiar la selección o cargar la vista no dispara consultas hasta pulsar el botón).
+- Uso: en **Inicio**, la aplicación consulta automáticamente las coordenadas de Cerro Ñielol al cargar la vista; en **Destinos** (sección "Lugares en OpenStreetMap" de `PuntosInteresOSM`), la persona elige uno de los destinos públicos de EcoRuta y pulsa «Buscar ubicación» (cambiar la selección o cargar la vista no consulta el servicio hasta pulsar el botón).
 - Endpoint por defecto: `https://nominatim.openstreetmap.org/search`; el proveedor compatible se cambia con `VITE_NOMINATIM_URL` en `app/.env.local`.
 - Parámetros: `format=jsonv2`, `countrycodes=cl`, `q=<destino>, Región de La Araucanía, Chile` y `limit=10`.
 - No requiere clave ni token. La respuesta incluye `display_name`, `lat`, `lon`, `osm_type`, `osm_id` y `name`.
 - Los resultados se guardan por destino mientras la aplicación está abierta y se reutilizan al repetir la búsqueda. Las solicitudes se espacian al menos 1,1 segundos para respetar el máximo de una solicitud por segundo.
 - Los datos se muestran con la atribución `© OpenStreetMap contributors`, enlazada a `https://www.openstreetmap.org/copyright`, y bajo licencia ODbL.
-- La búsqueda externa no depende de json-server; solo se ejecuta después de pulsar el botón.
+- La búsqueda externa no depende del servidor json; en **Destinos** solo se ejecuta después de pulsar el botón (en **Inicio**, la consulta de Cerro Ñielol se inicia automáticamente al cargar).
 
 Prueba realizada desde el navegador (consola de la app local con Vite en marcha): la petición devolvió **HTTP 200**, sin errores de CORS (`Access-Control-Allow-Origin: *`), y el `fetch` pudo leer el JSON con 3 resultados:
 
