@@ -189,7 +189,7 @@ Al crear un mensaje, el frontend envía `nombre`, `correo`, `asunto`, `contenido
 
 #### `solicitudesEmprendimiento`
 
-Las propuestas recibidas desde el formulario de `/nosotros` quedan pendientes en esta colección. No aparecen en el catálogo público hasta que se aprueban desde `/administracion`.
+Las propuestas recibidas desde el formulario de `/contacto` quedan pendientes en esta colección. No aparecen en el catálogo público hasta que se aprueban desde `/administracion`.
 
 | Campo         | Tipo   | Notas                                         |
 | ------------- | ------ | --------------------------------------------- |
@@ -212,9 +212,9 @@ Cada propuesta recibe una `solicitudKey` única al enviarse. Al aprobar, Adminis
 | POST   | `/emprendimientos`               | `nombre`, `correo`, `descripcion`, `numero` y opcionalmente `solicitudKey` | Emprendimiento creado con su `id` | 201       | `FormularioEmprendimiento.jsx`, `SolicitudesEmprendimiento.jsx` |
 | DELETE | `/emprendimientos/:id`           | Nada                                                                       | `{}`                              | 200 o 404 | `GestionEmprendimientos.jsx`                                    |
 | GET    | `/mensajes`                      | Nada                                                                       | Arreglo de mensajes               | 200       | `ListaMensajes.jsx` en Administración                           |
-| POST   | `/mensajes`                      | `nombre`, `correo`, `asunto`, `contenido`, `fecha`                         | Mensaje creado con su `id`        | 201       | `Nosotros.jsx`                                                  |
+| POST | /mensajes | nombre, correo, asunto, contenido, fecha | Mensaje creado con su id | 201 | Contacto.jsx |     
 | GET    | `/solicitudesEmprendimiento`     | Nada                                                                       | Arreglo de solicitudes            | 200       | `SolicitudesEmprendimiento.jsx`                                 |
-| POST   | `/solicitudesEmprendimiento`     | `nombre`, `correo`, `descripcion`, `numero`, `solicitudKey`, `fecha`       | Solicitud creada con su `id`      | 201       | `Nosotros.jsx`                                                  |
+| POST | /solicitudesEmprendimiento | nombre, correo, descripcion, numero, solicitudKey, fecha | Solicitud creada con su id | 201 | Contacto.jsx|
 | PATCH  | `/solicitudesEmprendimiento/:id` | `solicitudKey`                                                             | Solicitud actualizada             | 200       | `SolicitudesEmprendimiento.jsx` (solicitudes antiguas)          |
 | DELETE | `/solicitudesEmprendimiento/:id` | Nada                                                                       | `{}`                              | 200 o 404 | `SolicitudesEmprendimiento.jsx`                                 |
 
@@ -229,8 +229,8 @@ laboratorio pero no pertenecen a este proyecto.
   #32, #33, #34 y #35.
 - `AdministracionEmprendimientos.jsx` integra el formulario y la gestión de
   emprendimientos. Al crear uno, `onCreado` incrementa un estado que recarga el
-  listado; la ruta `/administracion` se enlaza desde el pie de página.
-- `/nosotros` permite elegir entre enviar un mensaje (`POST /mensajes`) y proponer
+  listado;`/administracion` (accesible ingresando directamente a `/#/administracion` en el navegador) muestra los mensajes y permite revisar, aprobar o rechazar propuestas de emprendimiento.
+- `/contacto` permite elegir entre enviar un mensaje (`POST /mensajes`) y proponer
   un emprendimiento (`POST /solicitudesEmprendimiento`). `/administracion` muestra
   los mensajes y permite revisar, aprobar o rechazar propuestas.
 - `app/db.json` conserva los datos originales; las pruebas de escritura se hacen
@@ -249,13 +249,13 @@ El proyecto consulta la API de clima **Open-Meteo**:
 
 - Servicio: geocodificación de Nominatim (OpenStreetMap). No es la API del clima.
 - Vista elegida: `Destinos`, sección "Lugares en OpenStreetMap" del componente `PuntosInteresOSM`.
-- Uso: la persona elige uno de los destinos públicos de EcoRuta y pulsa «Buscar ubicación». Cambiar la selección y cargar la vista no consultan el servicio.
+- Uso: en **Inicio**, la aplicación consulta automáticamente las coordenadas de Cerro Ñielol al cargar la vista; en **Destinos** (sección "Lugares en OpenStreetMap" de `PuntosInteresOSM`), la persona elige uno de los destinos públicos de EcoRuta y pulsa «Buscar ubicación» (cambiar la selección o cargar la vista no consulta el servicio hasta pulsar el botón).
 - Endpoint por defecto: `https://nominatim.openstreetmap.org/search`; el proveedor compatible se cambia con `VITE_NOMINATIM_URL` en `app/.env.local`.
-- Parámetros: `format=jsonv2`, `countrycodes=cl`, `q=<destino>, Región de La Araucanía, Chile` y `limit=5`.
+- Parámetros: `format=jsonv2`, `countrycodes=cl`, `q=<destino>, Región de La Araucanía, Chile` y `limit=10`.
 - No requiere clave ni token. La respuesta incluye `display_name`, `lat`, `lon`, `osm_type`, `osm_id` y `name`.
 - Los resultados se guardan por destino mientras la aplicación está abierta y se reutilizan al repetir la búsqueda. Las solicitudes se espacian al menos 1,1 segundos para respetar el máximo de una solicitud por segundo.
 - Los datos se muestran con la atribución `© OpenStreetMap contributors`, enlazada a `https://www.openstreetmap.org/copyright`, y bajo licencia ODbL.
-- La búsqueda externa no depende de json-server; solo se ejecuta después de pulsar el botón.
+- La búsqueda externa no depende del servidor json; en **Destinos** solo se ejecuta después de pulsar el botón (en **Inicio**, la consulta de Cerro Ñielol se inicia automáticamente al cargar).
 
 Prueba realizada desde el navegador (consola de la app local con Vite en marcha): la petición devolvió **HTTP 200**, sin errores de CORS (`Access-Control-Allow-Origin: *`), y el `fetch` pudo leer el JSON con 3 resultados:
 

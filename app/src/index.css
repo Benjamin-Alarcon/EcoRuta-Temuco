@@ -1246,7 +1246,7 @@ body{
 }
 
 .emprendimiento-admin span {
-  color: #b7791f;
+  color: #7a4b12;
 }
 
 .borrar {
@@ -1282,7 +1282,7 @@ body{
 .formulario select,
 .formulario textarea {
   padding: 8px 10px;
-  border: 1px solid #b9c7bc;
+  border: 1px solid #697c70;
   border-radius: 8px;
   font: inherit;
 }
@@ -1342,7 +1342,7 @@ body{
 .busqueda-destino select {
   min-width: min(100%, 280px);
   padding: 10px 12px;
-  border: 1px solid #b9c7bc;
+  border: 1px solid #697c70;
   border-radius: 8px;
   font: inherit;
 }

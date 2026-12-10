@@ -1,5 +1,5 @@
 import { imagenRuta } from "../recursosVisuales.js";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import { obtenerRuta } from "../rutas.js";
 import ClimaRuta from "../components/ClimaRuta.jsx";
@@ -10,6 +10,13 @@ export default function DetalleRuta() {
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
   const [noEncontrada, setNoEncontrada] = useState(false);
+  const tituloNoEncontradaRef = useRef(null);
+
+useEffect(() => {
+  if (!cargando && (noEncontrada || !ruta)) {
+    tituloNoEncontradaRef.current?.focus();
+  }
+}, [cargando, noEncontrada, ruta]);
 
   useEffect(() => {
     let activo = true;
@@ -52,6 +59,7 @@ export default function DetalleRuta() {
   if (error) {
     return (
       <section className="contenido">
+        <h1>Detalle de ruta</h1>
         <p className="detalle-aviso estado error" role="alert">
           {error}
         </p>
@@ -62,20 +70,23 @@ export default function DetalleRuta() {
     );
   }
 
-  if (noEncontrada || !ruta) {
-    return (
-      <section className="contenido">
-        <p className="detalle-aviso" role="status">
-          Ruta no encontrada
-        </p>
-        <Link to="/rutas" className="boton">
-          Volver a rutas
-        </Link>
-      </section>
-    );
-  }
-
+if (noEncontrada || !ruta) {
   return (
+    <section className="contenido">
+      <h1 ref={tituloNoEncontradaRef} tabIndex={-1}>
+        Ruta no encontrada
+      </h1>
+      <p className="detalle-aviso" role="status">
+        La ruta solicitada no existe o ya no está disponible.
+      </p>
+      <Link to="/rutas" className="boton">
+        Volver a rutas
+      </Link>
+    </section>
+  );
+}
+
+return (
     <section className="contenido detalle-ruta">
       <nav className="detalle-navegacion">
         <Link to="/rutas" className="boton-volver">

@@ -47,31 +47,31 @@ export default function Inicio() {
   }, []);
 
   return (
-    <div className="contenido">
-      <TarjetaBienvenida />
-      <DatosEnVivoInicio />
+<div className="contenido">
+  <TarjetaBienvenida />
+  <DatosEnVivoInicio />
 
-      {cargando ? (
-        <p className="lista estado" role="status">
-          Cargando rutas…
-        </p>
-      ) : error ? (
-        <p className="lista estado error" role="alert">
-          {error}
-        </p>
-      ) : (
-        <section className="destacados" aria-labelledby="titulo-destacados">
-          <div className="destacados-cabecera">
-            <h2 id="titulo-destacados">Lugares destacados</h2>
-            <Link to="/rutas">Ver todas las rutas</Link>
-          </div>
-          <ListaUbicaciones
-            ubicaciones={rutas.slice(0, 3).map(rutaParaTarjeta)}
-            ariaLabelledBy="titulo-destacados"
-            nivel={3}
-          />
-        </section>
-      )}
+  {cargando ? (
+    <p className="lista estado" role="status">
+      Cargando rutas...
+    </p>
+  ) : error ? (
+    <p className="lista estado error" role="alert">
+      {error}
+    </p>
+  ) : (
+    <div className="destacados">
+      <div className="destacados-cabecera">
+        <h2 id="titulo-destacados">Lugares destacados</h2>
+        <Link to="/rutas">Ver todas las rutas</Link>
+      </div>
+      <ListaUbicaciones
+        ubicaciones={rutas.slice(0, 3).map(rutaParaTarjeta)}
+        ariaLabelledBy="titulo-destacados"
+        nivel={3}
+      />
     </div>
+  )}
+</div>
   );
 }
