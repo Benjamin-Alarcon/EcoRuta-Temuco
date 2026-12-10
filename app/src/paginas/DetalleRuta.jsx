@@ -52,6 +52,7 @@ export default function DetalleRuta() {
   if (error) {
     return (
       <section className="contenido">
+        <h1>Detalle de ruta</h1>
         <p className="detalle-aviso estado error" role="alert">
           {error}
         </p>
@@ -65,9 +66,7 @@ export default function DetalleRuta() {
   if (noEncontrada || !ruta) {
     return (
       <section className="contenido">
-        <p className="detalle-aviso" role="status">
-          Ruta no encontrada
-        </p>
+        <h1>Ruta no encontrada</h1>
         <Link to="/rutas" className="boton">
           Volver a rutas
         </Link>
