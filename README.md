@@ -229,7 +229,7 @@ laboratorio pero no pertenecen a este proyecto.
   #32, #33, #34 y #35.
 - `AdministracionEmprendimientos.jsx` integra el formulario y la gestión de
   emprendimientos. Al crear uno, `onCreado` incrementa un estado que recarga el
-  listado; la ruta `/administracion` se enlaza desde el pie de página.
+  listado;`/administracion` (accesible ingresando directamente a `/#/administracion` en el navegador) muestra los mensajes y permite revisar, aprobar o rechazar propuestas de emprendimiento.
 - `/contacto` permite elegir entre enviar un mensaje (`POST /mensajes`) y proponer
   un emprendimiento (`POST /solicitudesEmprendimiento`). `/administracion` muestra
   los mensajes y permite revisar, aprobar o rechazar propuestas.
